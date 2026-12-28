@@ -7,7 +7,7 @@ export const COMMUNITY_API = '/api/v1/community';
 export interface Post {
   id: number;
   author_username: string;
-  author_rank?: string | null;
+  author_rating?: number | null;
   title: string;
   content: string;
   summary?: string;

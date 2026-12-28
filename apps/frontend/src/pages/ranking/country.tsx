@@ -4,7 +4,7 @@ import type { PageMeta } from '@/lib/page';
 
 export const meta: PageMeta = { title: 'Bảng xếp hạng Quốc gia - CodeProOJ / Codeforces', bodyClass: 'ranking-page', css: RANKING_CSS_LATE_NAV };
 
-interface Country { country: string; users_count: number; total_solved: number; avg_rating: number; top_user: string | null }
+interface Country { country: string; users_count: number; total_solved: number; avg_rating: number | null; top_user: string | null }
 
 export default function CountryRanking() {
   return (

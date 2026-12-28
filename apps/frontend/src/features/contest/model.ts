@@ -63,7 +63,7 @@ export interface ContestSubmissionRow {
 export interface RankCell { status: 'AC' | 'WA' | 'none'; tries: number; time: number }
 export interface Ranking {
   contest: { key: string; name: string; problems: { letter: string; code: string; points: number }[] };
-  scoreboard: { rank: number; user: string; rank_title: string; solved: number; total_score: number; penalty: number; problems: Record<string, RankCell> }[];
+  scoreboard: { rank: number; user: string; rating: number; solved: number; total_score: number; penalty: number; problems: Record<string, RankCell> }[];
 }
 
 /** /api/v2/clarifications (ClarificationSerializer). */

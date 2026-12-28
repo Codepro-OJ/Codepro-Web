@@ -695,7 +695,7 @@ class ContestRankingAPIView(ContestAPIView):
             for cp in cps
         ]
 
-        participants = ContestParticipation.objects.filter(contest=c).select_related('user__user')
+        participants = ContestParticipation.objects.filter(contest=c).select_related('user__user__rating_profile')
         scoreboard = []
 
         for part in participants:
@@ -740,8 +740,8 @@ class ContestRankingAPIView(ContestAPIView):
             scoreboard.append({
                 'user': u.username,
                 'name': u.get_full_name() or u.username,
-                'rating': part.user.rating or 1500,
-                'rank_title': part.user.display_rank,
+                'rating': part.user.earned_rating,
+                'rank_title': part.user.earned_rank,
                 'solved': total_solved,
                 'total_score': total_pts,
                 'penalty': total_penalty,

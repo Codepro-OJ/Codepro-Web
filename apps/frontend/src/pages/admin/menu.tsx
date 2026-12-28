@@ -202,7 +202,7 @@ function sections(ongoing: Ongoing[], org: { select: ReactNode; slug: string; st
           keywords: 'bao mat waf chong ddos anti bot anti-dos ip jail whitelist', tint: purple,
           icon: svg(<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />),
           title: 'Bảo Mật & Chống DDoS (WAF)', badge: ['Phòng Thủ', 'purple'],
-          desc: 'Theo dõi hệ thống tường lửa ứng dụng (WAF v2.4), quản lý danh sách IP bị khóa (Jail), cấu hình Whitelist và bảo vệ chống tấn công Bot.',
+          desc: 'Theo dõi hệ thống tường lửa ứng dụng (WAF), quản lý danh sách IP bị khóa (Jail), cấu hình Whitelist và bảo vệ chống tấn công Bot.',
           footer: 'WAF Engine', action: ['Xem Tường Lửa →', '/admin/security'],
         },
       ],

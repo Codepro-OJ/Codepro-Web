@@ -9,12 +9,12 @@ class ScoreService:
             return {'error': 'Problem not found', 'solvers': []}
 
         # Best submissions: AC, sorted by time (runtime) ASC, memory ASC, date ASC
-        ac_subs = Submission.objects.filter(problem=problem, result='AC').select_related('user__user').order_by('time', 'memory', 'date')[:limit]
+        ac_subs = Submission.objects.filter(problem=problem, result='AC').select_related('user__user__rating_profile', 'language').order_by('time', 'memory', 'date')[:limit]
 
         solvers = []
         for idx, s in enumerate(ac_subs, 1):
             user = s.user.user
-            rating_val = s.user.rating or 1500
+            rating_val = s.user.earned_rating
             tier_info = UserRating.get_tier_info(rating_val)
             solvers.append({
                 'rank': idx,
@@ -25,7 +25,7 @@ class ScoreService:
                 'tier_color': tier_info['color'],
                 'time': s.time or 0.0,
                 'memory': s.memory or 0.0,
-                'language': s.language.name if s.language else 'C++',
+                'language': s.language.name if s.language else '',
                 'date': s.date.strftime('%Y-%m-%d %H:%M'),
             })
 

@@ -62,17 +62,21 @@ class Profile(models.Model):
     def __str__(self):
         return self.user.username
 
+    # `rating` and `display_rank` can be typed in by hand; pages show these two instead.
+    @property
+    def earned_rating(self):
+        """Rating from rated contests, 0 for a user who has never competed."""
+        record = getattr(self.user, 'rating_profile', None)
+        return record.current_rating if record and record.contests_participated > 0 else 0
+
+    @property
+    def earned_rank(self):
+        from backend.ranking.models.rating import UserRating
+        return UserRating.get_tier_info(self.earned_rating)['tier']
+
     def update_rating_rank(self):
-        r = self.rating or 0
-        if r == 0: self.display_rank = 'Unrated'
-        elif r >= 3000: self.display_rank = 'Legendary Grandmaster'
-        elif r >= 2400: self.display_rank = 'Grandmaster'
-        elif r >= 2100: self.display_rank = 'Master'
-        elif r >= 1900: self.display_rank = 'Candidate Master'
-        elif r >= 1600: self.display_rank = 'Expert'
-        elif r >= 1400: self.display_rank = 'Specialist'
-        elif r >= 1200: self.display_rank = 'Pupil'
-        else: self.display_rank = 'Newbie'
+        from backend.ranking.models.rating import UserRating
+        self.display_rank = UserRating.get_tier_info(self.rating)['tier']
         self.save(update_fields=['display_rank'])
 
 class ProblemType(models.Model):

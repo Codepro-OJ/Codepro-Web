@@ -4,7 +4,7 @@ from backend.community.models import Thread, ThreadPost
 class ThreadRepository:
     @staticmethod
     def get_by_category(category_slug=None, search=None):
-        qs = Thread.objects.select_related('author__user', 'category').filter(is_hidden=False)
+        qs = Thread.objects.select_related('author__user__rating_profile', 'category').filter(is_hidden=False)
         if category_slug:
             qs = qs.filter(category__slug=category_slug)
         if search:
@@ -13,7 +13,7 @@ class ThreadRepository:
 
     @staticmethod
     def get_by_id(thread_id):
-        return Thread.objects.select_related('author__user', 'category').filter(id=thread_id, is_hidden=False).first()
+        return Thread.objects.select_related('author__user__rating_profile', 'category').filter(id=thread_id, is_hidden=False).first()
 
     @staticmethod
     def create_thread(category, author, title, content, is_pinned=False):

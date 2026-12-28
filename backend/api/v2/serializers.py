@@ -9,9 +9,14 @@ from backend.judge.models import (
 from backend.judge.permissions.submissions import can_view_submission_details
 
 class OrganizationSerializer(serializers.ModelSerializer):
+    member_count = serializers.SerializerMethodField()
+
     class Meta:
         model = Organization
         fields = ['id', 'name', 'slug', 'short_name', 'about', 'is_open', 'member_count']
+
+    def get_member_count(self, obj):
+        return obj.org_members.filter(status='active').count()
 
 class UserProfileSerializer(serializers.ModelSerializer):
     username   = serializers.CharField(source='user.username', read_only=True)
@@ -23,6 +28,8 @@ class UserProfileSerializer(serializers.ModelSerializer):
     is_superuser = serializers.BooleanField(source='user.is_superuser', read_only=True)
     is_active  = serializers.BooleanField(source='user.is_active', read_only=True)
     is_verified = serializers.BooleanField(read_only=True)
+    rating     = serializers.IntegerField(source='earned_rating', read_only=True)
+    display_rank = serializers.CharField(source='earned_rank', read_only=True)
     role       = serializers.SerializerMethodField()
     date_joined = serializers.DateTimeField(source='user.date_joined', read_only=True)
     organizations = OrganizationSerializer(many=True, read_only=True)
@@ -215,7 +222,7 @@ class BlogPostSerializer(serializers.ModelSerializer):
 
 class CommentSerializer(serializers.ModelSerializer):
     author_name = serializers.CharField(source='author.user.username', read_only=True)
-    author_rank = serializers.CharField(source='author.display_rank', read_only=True)
+    author_rank = serializers.CharField(source='author.earned_rank', read_only=True)
 
     class Meta:
         model = Comment
@@ -228,6 +235,8 @@ class RankingUserSerializer(serializers.ModelSerializer):
     username = serializers.CharField(source='user.username')
     display_name = serializers.SerializerMethodField()
     solved_count = serializers.IntegerField(source='problem_count')
+    rating = serializers.IntegerField(source='earned_rating', read_only=True)
+    display_rank = serializers.CharField(source='earned_rank', read_only=True)
     is_verified = serializers.BooleanField(read_only=True)
 
     class Meta:

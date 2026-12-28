@@ -2,11 +2,9 @@
 export const PHRASE_PAIRS: [string, string][] = [
   ["Tải Client", "Download Client"],
   // Long Sentences & Paragraphs
-  ["Hệ thống thi đấu trực tuyến và máy chấm bài tự động chuẩn quốc tế. Cung cấp kho đề thi phong phú từ HSG Tỉnh, HSG Quốc Gia, Olympic Tin học đến ICPC.", "International standard online competitive programming judge platform. Offering rich problem sets from Provincial & National Olympiads to ICPC."],
   ["Hệ thống bài giảng và code mẫu chuẩn C++ các thuật toán kinh điển trong lập trình thi đấu.", "Lectures and standard C++ code templates for classic algorithms in competitive programming."],
   ["Luyện tập thuật toán chuẩn Olympic Tin học và ICPC với hệ thống máy chấm CodeProOJ tự động.", "Practice Olympiad and ICPC algorithms with the automated CodeProOJ judge system."],
   ["Nền tảng thi đấu lập trình trực tuyến & cộng đồng Olympic Tin học Việt Nam.", "Online competitive programming platform & Vietnamese Informatics Olympiad community."],
-  ["Thống kê thứ hạng thành viên dựa trên kỹ năng, điểm số và cấp bậc Elo/Codeforces.", "Member ranking statistics based on skill, points, and Elo rating tiers."],
   ["Luyện Tập Thuật Toán • Chinh Phục Olympic", "Algorithmic Practice • Conquer Olympiad"],
   ["Không thể tải dữ liệu bài nộp. Vui lòng thử lại sau.", "Failed to load submissions. Please try again later."],
   ["Đang tải dữ liệu bài tập từ máy chủ...", "Loading problem set from server..."],

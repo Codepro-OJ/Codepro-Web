@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useApi, type ApiError } from '@/lib/api';
 import { contestApi, contestUrl, type ContestProblemRow, type Dashboard, type ContestSubmissionRow, type ProblemStatus, type Ranking, type V1 } from './model';
+import { getTier } from '@/lib/rating';
 
 const muted = { color: 'var(--color-text-muted)' };
 export const errorStyle = { textAlign: 'center' as const, color: 'var(--color-danger)', padding: '2rem' };
@@ -86,8 +87,8 @@ export function RankingTable({ contestKey, ranking, full = false }: { contestKey
               {full && row.rank <= 3 ? `${['🥇', '🥈', '🥉'][row.rank - 1]} ${row.rank}` : row.rank}
             </td>
             <td>
-              <div style={{ fontWeight: 700, color: 'var(--color-primary)', fontSize: full ? '1rem' : undefined }} translate="no">{row.user}</div>
-              <div style={{ fontSize: '0.75rem', ...muted }}>{row.rank_title || 'Thí sinh'}</div>
+              <div style={{ fontWeight: 700, color: getTier(row.rating).color, fontSize: full ? '1rem' : undefined }} translate="no">{row.user}</div>
+              <div style={{ fontSize: '0.75rem', ...muted }}>{getTier(row.rating).name}</div>
             </td>
             <td style={{ textAlign: 'center', fontWeight: 800, color: 'var(--color-success)', fontSize: '1.1rem' }}>{row.solved}</td>
             <td style={{ textAlign: 'center', fontWeight: 800, color: 'var(--color-text)', fontSize: '1.1rem' }}>{row.total_score}</td>

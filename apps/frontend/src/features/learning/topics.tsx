@@ -42,7 +42,7 @@ export const getSections = (): Section[] => [
     iconStyle: { background: 'rgba(220, 38, 38, 0.15)', color: 'var(--color-danger)' },
     icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>,
     topics: [
-      intro('about_oj', 'Tổng quan', 'level-medium', { background: 'rgba(220,38,38,0.15)', color: 'var(--color-danger)' }, 'Online Judge v2.4',
+      intro('about_oj', 'Tổng quan', 'level-medium', { background: 'rgba(220,38,38,0.15)', color: 'var(--color-danger)' }, 'Online Judge',
         'CodeProOJ là gì? Sứ mệnh & Tính năng cốt lõi',
         'Nền tảng thi đấu lập trình trực tuyến và luyện tập thuật toán chuẩn Olympic Tin học và ICPC. Khám phá hệ thống máy chấm, kỳ thi trực tiếp và mô hình tổ chức trường học / CLB.',
         'Đọc giới thiệu chi tiết'),
@@ -138,14 +138,14 @@ export const getDetails = (): Record<string, { title: string; badge: string; con
   about_oj: {
     title: 'Giới thiệu nền tảng CodeProOJ', badge: 'Tổng quan • Online Judge',
     content: <>
-      <p><strong>CodeProOJ</strong> là hệ thống chấm bài lập trình thi đấu trực tuyến (Online Judge), lấy cảm hứng từ các nền tảng thi đấu như Codeforces và ClueOJ. Hệ thống phục vụ học sinh chuyên Tin, sinh viên và cộng đồng yêu thích thuật toán trên toàn quốc.</p>
+      <p><strong>CodeProOJ</strong> là hệ thống chấm bài lập trình thi đấu trực tuyến (Online Judge), lấy cảm hứng từ các nền tảng thi đấu như Codeforces và ClueOJ. Hệ thống phục vụ học sinh chuyên Tin, sinh viên và cộng đồng yêu thích thuật toán.</p>
       <h4>Các tính năng cốt lõi:</h4>
       <ul>
-        <li><strong>Máy chấm tự động thời gian thực (Judge Server):</strong> Đánh giá mã nguồn trong môi trường Sandbox cô lập an toàn, đo lường chính xác thời gian chạy (Time Limit) và dung lượng RAM (Memory Limit).</li>
-        <li><strong>Hỗ trợ đa ngôn ngữ:</strong> C++17/20, Python 3, Java, Pascal/FreePascal... với trình biên dịch cập nhật mới nhất.</li>
+        <li><strong>Máy chấm tự động thời gian thực (Judge Server):</strong> Đánh giá mã nguồn trong thư mục riêng cho từng bài nộp, đo thời gian chạy (Time Limit) và dung lượng RAM (Memory Limit).</li>
+        <li><strong>Hỗ trợ đa ngôn ngữ:</strong> C++17/20, Python 3, Java, Pascal/FreePascal...</li>
         <li><strong>Đa dạng thể thức kỳ thi:</strong> Hỗ trợ thể thức ICPC (xếp hạng theo số bài AC và thời gian phạt Penalty) và thể thức IOI-style (chấm điểm chi tiết theo từng Subtask/Testcase).</li>
         <li><strong>Mô hình Tổ chức (Organizations):</strong> Cho phép các trường THPT Chuyên, trường Đại học và Câu lạc bộ Tin học tạo không gian học tập riêng, quản lý thành viên và tổ chức các kỳ thi nội bộ.</li>
-        <li><strong>Hệ thống Elo Rating phân cấp:</strong> Xếp hạng trực quan qua các cấp bậc Newbie, Pupil, Specialist, Candidate Master, Master, Grandmaster cùng biểu đồ biến động lịch sử chi tiết.</li>
+        <li><strong>Hệ thống Elo Rating phân cấp:</strong> Xếp hạng trực quan qua các cấp bậc Newbie, Pupil, Specialist, Expert, Candidate Master, Master, Grandmaster cùng biểu đồ biến động lịch sử chi tiết.</li>
       </ul>
     </>,
   },

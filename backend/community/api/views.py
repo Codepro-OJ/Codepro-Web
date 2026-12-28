@@ -5,7 +5,7 @@ from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnl
 from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
-from django.db.models import Q, F
+from django.db.models import Count, Q, F
 from django.utils import timezone
 
 from backend.judge.models import Profile
@@ -306,7 +306,7 @@ class ForumThreadPinView(CommunityAPIView):
 # ── 5. GROUPS ───────────────────────────────────────────────────────────────
 class GroupListView(CommunityAPIView):
     def get(self, request):
-        qs = Group.objects.all().select_related('owner__user').order_by('-member_count')
+        qs = Group.objects.select_related('owner__user').annotate(joined=Count('members')).order_by('-joined', 'name')
         return api_response({'objects': GroupSerializer(qs, many=True).data})
 
     def post(self, request):

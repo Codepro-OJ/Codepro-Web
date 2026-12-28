@@ -1,31 +1,17 @@
 import { Icon } from '@/components/Icon';
 import { ProfileLayout } from '@/features/profile/ProfileLayout';
-import { profileCss, rankColor, type Overview } from '@/features/profile/model';
+import { profileCss, type Overview } from '@/features/profile/model';
 import { useApi } from '@/lib/api';
 import type { PageMeta } from '@/lib/page';
+import { getTier, tierRange, TIERS } from '@/lib/rating';
 
 export const meta: PageMeta = { title: 'Biểu đồ Rating | CodeProOJ', css: profileCss({ css: 'profile-rating', afterTheme: true }) };
 
 interface HistoryPoint { contest_id: string; contest_name: string; old_rating: number; new_rating: number; change: number; rank: number | null; date: string }
 
-/** Chart bands; the page keeps its own tiers (with upper bounds) as the legacy chart did. */
-const BANDS = [
-  { min: 2400, max: 3500, name: 'Grandmaster', color: '#ef4444', bg: 'rgba(239, 68, 68, 0.12)' },
-  { min: 2100, max: 2399, name: 'Master', color: '#f97316', bg: 'rgba(249, 115, 22, 0.12)' },
-  { min: 1900, max: 2099, name: 'Candidate Master', color: '#a855f7', bg: 'rgba(168, 85, 247, 0.12)' },
-  { min: 1600, max: 1899, name: 'Expert', color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.12)' },
-  { min: 1400, max: 1599, name: 'Specialist', color: '#10b981', bg: 'rgba(16, 185, 129, 0.12)' },
-  { min: 1200, max: 1399, name: 'Pupil', color: '#06b6d4', bg: 'rgba(6, 182, 212, 0.12)' },
-  { min: 0, max: 1199, name: 'Newbie', color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.08)' },
-];
-const band = (rating: number) => BANDS.find(item => rating >= item.min) || BANDS[BANDS.length - 1];
+/** Bands of the chart; the top tier has no upper bound. */
+const BANDS = TIERS.map((tier, i) => ({ ...tier, max: i ? TIERS[i - 1].min : Infinity }));
 const signed = (value: number) => (value > 0 ? `+${value}` : `${value}`);
-
-const LEGEND: [string, string, string][] = [
-  ['var(--color-text-muted)', 'var(--color-text-muted)', '< 1200 Newbie'], ['var(--color-info)', 'var(--color-primary)', '1200-1399 Pupil'],
-  ['var(--color-success)', 'var(--color-success)', '1400-1599 Specialist'], ['var(--color-primary)', 'var(--color-primary)', '1600-1899 Expert'],
-  ['var(--color-accent)', 'var(--color-accent)', '1900-2099 Candidate Master'], ['var(--color-warning)', 'var(--color-warning)', '2100-2399 Master'], ['var(--color-danger)', 'var(--color-danger)', '2400+ Grandmaster'],
-];
 
 function Chart({ history }: { history: HistoryPoint[] }) {
   const ratings = history.map(item => item.new_rating);
@@ -37,7 +23,7 @@ function Chart({ history }: { history: HistoryPoint[] }) {
   const chartH = h - top - bottom;
   const y = (rating: number) => top + chartH - ((rating - minR) / range) * chartH;
   const x = (i: number) => left + (ratings.length === 1 ? chartW / 2 : (i / (ratings.length - 1)) * chartW);
-  const points = ratings.map((rating, i) => ({ x: x(i), y: y(rating), rating, tier: band(rating), item: history[i] }));
+  const points = ratings.map((rating, i) => ({ x: x(i), y: y(rating), rating, tier: getTier(rating), item: history[i] }));
 
   return (
     <div style={{ width: '100%', overflowX: 'auto', padding: '0.5rem 0' }}>
@@ -53,7 +39,7 @@ function Chart({ history }: { history: HistoryPoint[] }) {
         {BANDS.map(tier => {
           const topValue = Math.min(maxR, tier.max);
           const bottomValue = Math.max(minR, tier.min);
-          return topValue > bottomValue && <rect key={tier.name} x={left} y={y(topValue)} width={chartW} height={y(bottomValue) - y(topValue)} fill={tier.bg} />;
+          return topValue > bottomValue && <rect key={tier.name} x={left} y={y(topValue)} width={chartW} height={y(bottomValue) - y(topValue)} fill={tier.color} fillOpacity="0.1" />;
         })}
         <line x1={left} y1={top} x2={left} y2={top + chartH} stroke="#475569" strokeWidth="1.5" />
         <line x1={left} y1={top + chartH} x2={left + chartW} y2={top + chartH} stroke="#475569" strokeWidth="1.5" />
@@ -88,11 +74,8 @@ function Chart({ history }: { history: HistoryPoint[] }) {
 
 function Rating({ data, username }: { data: Overview; username: string }) {
   const r = data.rating;
-  const contests = Number(r.contest_count || data.statistics.contests || 0);
-  const rating = contests > 0 ? (r.rating != null ? Number(r.rating) : Number(data.profile.rating) || 0) : 0;
-  const rank = contests > 0 ? r.rank || data.profile.rank || 'Newbie' : 'Unrated';
-  const color = contests > 0 ? rankColor(rank, rating) : 'var(--color-text-muted)';
-  const max = contests > 0 ? (r.max_rating != null ? Number(r.max_rating) : rating) : 0;
+  const { rating, max_rating: max, contest_count: contests } = r;
+  const { name: rank, color } = getTier(rating);
   const history = useApi<{ history: HistoryPoint[] }>(`/api/v1/users/${encodeURIComponent(username)}/rating/history`);
   // Without a rated contest the account is Unrated, so any stored history is not shown.
   const points = contests === 0 || rating === 0 ? [] : history.data?.history;
@@ -101,9 +84,9 @@ function Rating({ data, username }: { data: Overview; username: string }) {
     <>
       <div className="stats-grid">
         <div className="stat-box"><div className="num" style={{ color }}>{rating}</div><div className="desc">Rating hiện tại</div></div>
-        <div className="stat-box"><div className="num" style={{ color: contests > 0 ? rankColor(null, max) : 'var(--color-text-muted)' }}>{max}</div><div className="desc">Rating cao nhất</div></div>
+        <div className="stat-box"><div className="num" style={{ color: getTier(max).color }}>{max}</div><div className="desc">Rating cao nhất</div></div>
         <div className="stat-box"><div className="num" style={{ color, fontSize: '1.35rem' }}>{rank}</div><div className="desc">Cấp bậc Elo</div></div>
-        <div className="stat-box"><div className="num" style={{ color: 'var(--color-accent)' }}>{contests}</div><div className="desc">Số kỳ thi đã tham gia</div></div>
+        <div className="stat-box"><div className="num" style={{ color: 'var(--color-accent)' }}>{contests}</div><div className="desc">Số kỳ thi tính rating</div></div>
       </div>
       <div className="profile-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: '0.75rem' }}>
@@ -111,8 +94,8 @@ function Rating({ data, username }: { data: Overview; username: string }) {
         </div>
         <div className="rating-tier-legend">
           <span style={{ color: 'var(--color-text-muted)', fontWeight: 700, marginRight: 4 }}>Hệ thống màu:</span>
-          {LEGEND.map(([dot, text, label]) => (
-            <div key={label} className="legend-tier-item"><span className="legend-tier-dot" style={{ background: dot }} /> <span style={{ color: text }}>{label}</span></div>
+          {[...TIERS].reverse().map(tier => (
+            <div key={tier.name} className="legend-tier-item"><span className="legend-tier-dot" style={{ background: tier.color }} /> <span style={{ color: tier.color }}>{`${tierRange(tier)} ${tier.name}`}</span></div>
           ))}
         </div>
         <div style={{ width: '100%', minHeight: 280, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -152,7 +135,7 @@ function Rating({ data, username }: { data: Overview; username: string }) {
                     <td style={{ textAlign: 'center', color: 'var(--color-text-muted)' }}>{i + 1}</td>
                     <td style={{ fontWeight: 700, color: 'var(--color-text)' }} translate="no">{item.contest_name || 'Kỳ thi'}</td>
                     <td style={{ textAlign: 'center', color: 'var(--color-text-muted)', fontFamily: 'monospace' }}>{item.old_rating}</td>
-                    <td style={{ textAlign: 'center', fontWeight: 800, color: band(item.new_rating).color, fontFamily: 'monospace' }}>{item.new_rating}</td>
+                    <td style={{ textAlign: 'center', fontWeight: 800, color: getTier(item.new_rating).color, fontFamily: 'monospace' }}>{item.new_rating}</td>
                     <td style={{ textAlign: 'center', fontWeight: 800, color: change > 0 ? 'var(--color-success)' : change < 0 ? 'var(--color-danger)' : 'var(--color-text-muted)', fontFamily: 'monospace' }}>{signed(change)}</td>
                     <td style={{ textAlign: 'center', color: 'var(--color-warning)', fontWeight: 700 }}>{item.rank ? `#${item.rank}` : '—'}</td>
                     <td style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem' }}>{item.date || '—'}</td>

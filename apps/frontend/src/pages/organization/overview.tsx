@@ -7,6 +7,7 @@ import {
 } from '@/features/organization/model';
 import { useApi } from '@/lib/api';
 import type { PageMeta } from '@/lib/page';
+import { getTier } from '@/lib/rating';
 
 export const meta: PageMeta = { title: 'Tổng quan Tổ chức | CodeProOJ', css: orgCss({ extra: ['/frontend/css/organization/overview.css'] }) };
 
@@ -112,7 +113,7 @@ function Overview({ slug, org }: { slug: string; org: Organization }) {
                   </div>
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontWeight: 800, color: 'var(--color-text)', fontSize: '.88rem' }}>{user.rating}</div>
+                  <div style={{ fontWeight: 800, color: getTier(user.rating).color, fontSize: '.88rem' }}>{user.rating}</div>
                   <div style={{ fontSize: '.75rem', color: 'var(--color-text-muted)' }}>{`${user.solved_count} bài`}</div>
                 </div>
               </div>

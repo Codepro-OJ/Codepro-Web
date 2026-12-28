@@ -6,6 +6,7 @@ import { orgApi, orgCss, orgWrite, type Envelope, type Member, type Role } from 
 import { useApi } from '@/lib/api';
 import { t } from '@/lib/i18n';
 import type { PageMeta } from '@/lib/page';
+import { getTier } from '@/lib/rating';
 
 export const meta: PageMeta = { title: 'Quản lý Thành viên Tổ chức | CodeProOJ', css: orgCss({ table: true, admin: true }) };
 
@@ -77,7 +78,7 @@ function MemberRow({ slug, member, roles, onChange }: { slug: string; member: Me
       <td style={{ textAlign: 'center' }}>
         <span style={{ fontSize: '.76rem', fontWeight: 700, padding: '2px 8px', borderRadius: 4, ...(active ? { background: 'rgba(16,185,129,.15)', color: 'var(--color-success)' } : { background: 'rgba(239,68,68,.15)', color: 'var(--color-danger)' }) }}>{member.status.toUpperCase()}</span>
       </td>
-      <td style={{ textAlign: 'center', fontWeight: 700 }}>{member.rating}</td>
+      <td style={{ textAlign: 'center', fontWeight: 700, color: getTier(member.rating).color }}>{member.rating}</td>
       <td style={{ textAlign: 'right' }}>
         <button type="button" onClick={toggleBan} disabled={busy} className="btn-org-outline" style={{ ...small, marginRight: '.35rem', color: active ? 'var(--color-warning)' : 'var(--color-success)' }}>{active ? 'Cấm' : 'Gỡ cấm'}</button>
         <button type="button" onClick={remove} disabled={busy} className="btn-org-outline" style={{ ...small, color: 'var(--color-danger)' }}>Xóa</button>

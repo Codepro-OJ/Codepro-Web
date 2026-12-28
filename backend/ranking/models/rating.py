@@ -1,5 +1,14 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django.db.models import Case, F, Value, When
+
+def earned_rating_expr(user_path='user'):
+    """Query twin of Profile.earned_rating, for sorting."""
+    record = f'{user_path}__rating_profile'
+    return Case(
+        When(**{f'{record}__contests_participated__gt': 0}, then=F(f'{record}__current_rating')),
+        default=Value(0), output_field=models.IntegerField(),
+    )
 
 class UserRating(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='rating_profile')
@@ -40,9 +49,9 @@ class UserRating(models.Model):
         elif r >= 1600:
             return {'tier': 'Expert', 'color': '#3b82f6', 'badge': 'EXP', 'hex': '#3b82f6'}
         elif r >= 1400:
-            return {'tier': 'Specialist', 'color': '#10b981', 'badge': 'SPEC', 'hex': '#10b981'}
+            return {'tier': 'Specialist', 'color': '#06b6d4', 'badge': 'SPEC', 'hex': '#06b6d4'}
         elif r >= 1200:
-            return {'tier': 'Pupil', 'color': '#06b6d4', 'badge': 'PUP', 'hex': '#06b6d4'}
+            return {'tier': 'Pupil', 'color': '#22c55e', 'badge': 'PUP', 'hex': '#22c55e'}
         else:
             return {'tier': 'Newbie', 'color': '#94a3b8', 'badge': 'NEW', 'hex': '#94a3b8'}
 

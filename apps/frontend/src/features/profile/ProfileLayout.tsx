@@ -4,7 +4,8 @@ import { Navbar } from '@/components/Navbar';
 import { useApi } from '@/lib/api';
 import { getUser, getUsername, isPlatformAdmin, loginUrl } from '@/lib/auth';
 import { usePageTitle } from '@/lib/page';
-import { profileUsername, rankColor, type Overview } from './model';
+import { getTier } from '@/lib/rating';
+import { profileUsername, type Overview } from './model';
 
 export type ProfileTab = 'overview' | 'submissions' | 'contests' | 'problems' | 'rating' | 'organizations' | 'achievements' | 'activity' | 'blog' | 'settings';
 
@@ -40,10 +41,7 @@ function Metric({ icon, iconColor, label, value, color, small }: { icon: string;
 
 function ProfileHeader({ data, tab, owner }: { data: Overview; tab: ProfileTab; owner: boolean }) {
   const { profile: p, statistics: s, rating: r } = data;
-  const ratingValue = typeof r.rating === 'number' ? r.rating : typeof p.rating === 'number' ? p.rating : null;
-  const color = rankColor(p.rank, ratingValue);
-  const rated = s.contests > 0 || r.contest_count > 0;
-  const rank = rated ? p.rank || r.rank || 'Newbie' : 'Unrated';
+  const { name: rank, color } = getTier(r.rating);
   const avatar = safeAvatar(p.avatar);
   const github = /^[A-Za-z0-9-]{1,39}$/.test(p.github || '') ? p.github : '';
   const base = `/profile/${encodeURIComponent(p.username)}`;
@@ -86,7 +84,7 @@ function ProfileHeader({ data, tab, owner }: { data: Overview; tab: ProfileTab; 
           )}
         </div>
         <div className="profile-metrics-row">
-          <Metric icon="star" iconColor="var(--color-warning)" label="Rating" value={rated ? r.rating || p.rating || 0 : 0} color={color} />
+          <Metric icon="star" iconColor="var(--color-warning)" label="Rating" value={r.rating} color={color} />
           <Metric icon="trophy" iconColor="var(--color-warning)" label="Cấp bậc" value={rank} color={color} small />
           <Metric icon="check" iconColor="var(--color-success)" label="Đã giải" value={s.solved_problems ?? p.solved_count ?? 0} color="var(--color-success)" />
           <Metric icon="document" iconColor="var(--color-primary)" label="Tổng bài nộp" value={s.total_submissions ?? 0} color="var(--color-primary)" />

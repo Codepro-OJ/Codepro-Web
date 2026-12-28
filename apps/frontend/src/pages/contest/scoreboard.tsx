@@ -5,6 +5,7 @@ import { contestCss } from '@/features/contest/model';
 import { useApi } from '@/lib/api';
 import { query } from '@/lib/format';
 import type { PageMeta } from '@/lib/page';
+import { getTier } from '@/lib/rating';
 
 export const meta: PageMeta = {
   title: 'Bảng xếp hạng Kỳ thi | Coding Platform',
@@ -12,7 +13,7 @@ export const meta: PageMeta = {
 };
 
 /** /api/v2/contest/<key>/scoreboard. While frozen for this viewer, rank/score/penalty are null. */
-interface Standing { rank: number | null; user: string; score: number | null; penalty: number | null }
+interface Standing { rank: number | null; user: string; rating: number; score: number | null; penalty: number | null }
 interface Scoreboard { data: { name: string; frozen: boolean; standings: Standing[] } }
 
 const REFRESH_MS = 15000;
@@ -97,7 +98,7 @@ export default function ContestScoreboard() {
                   aria-label={changed[row.user] ? `${row.user}: hạng ${row.rank}` : undefined}
                   onPointerEnter={() => notice(row.user)} onFocus={() => notice(row.user)} onClick={() => notice(row.user)}>
                   <td className={`rank-cell${row.rank && row.rank <= 3 ? ` rank-top rank-${row.rank}` : ''}`}>{row.rank ?? '—'}</td>
-                  <td><a className="user-link" href={`/profile/${encodeURIComponent(row.user)}`} translate="no">{row.user}</a></td>
+                  <td><a className={`user-link ${getTier(row.rating).className}`} href={`/profile/${encodeURIComponent(row.user)}`} translate="no">{row.user}</a></td>
                   <td className="score-cell">{row.score ?? '—'}</td>
                   <td className="penalty-cell">{row.penalty == null ? '—' : `${row.penalty} phút`}</td>
                   <td><span className="badge badge-ac">Tham gia</span></td>

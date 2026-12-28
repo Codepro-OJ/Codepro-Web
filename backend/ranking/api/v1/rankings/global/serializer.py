@@ -8,7 +8,7 @@ class GlobalRankingItemSerializer(serializers.Serializer):
     score = serializers.FloatField()
     solved = serializers.IntegerField()
     submissions = serializers.IntegerField()
-    country = serializers.CharField()
+    country = serializers.CharField(allow_blank=True)
     school = serializers.CharField(allow_blank=True)
     organization = serializers.CharField(allow_null=True)
     tier = serializers.CharField()

@@ -1,41 +1,29 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from django.db.models import Count, Sum, Avg
-from backend.ranking.models.ranking import GlobalRanking
+from backend.ranking.services.ranking_service import RankingService
 
 class SchoolRankingController(APIView):
     def get(self, request, school_name=None):
         if school_name:
-            qs = GlobalRanking.objects.filter(school__icontains=school_name).order_by('rank')[:100]
-            items = []
-            for r in qs:
-                items.append({
-                    'rank': r.rank,
-                    'username': r.user.username,
-                    'rating': r.rating,
-                    'solved': r.solved,
-                    'tier': r.tier,
-                    'school': r.school
-                })
-            return Response({'school': school_name, 'students': items}, status=status.HTTP_200_OK)
+            keys = ('rank', 'username', 'rating', 'solved', 'tier', 'school')
+            students = [{key: row[key] for key in keys} for row in RankingService.rows(school=school_name)[:100]]
+            return Response({'school': school_name, 'students': students}, status=status.HTTP_200_OK)
 
-        stats = GlobalRanking.objects.exclude(school='').values('school').annotate(
-            students_count=Count('id'),
-            total_solved=Sum('solved'),
-            avg_rating=Avg('rating')
-        ).order_by('-avg_rating')
+        groups = {}
+        for row in RankingService.rows():
+            if row['school']:
+                groups.setdefault(row['school'], []).append(row)
 
         results = []
-        for s in stats:
-            school = s['school']
-            top = GlobalRanking.objects.filter(school=school).order_by('rank').first()
+        for school, rows in groups.items():
+            summary = RankingService.summarize(rows)
             results.append({
                 'school': school,
-                'students_count': s['students_count'],
-                'total_solved': s['total_solved'] or 0,
-                'avg_rating': round(s['avg_rating'] or 1500.0, 1),
-                'top_student': top.user.username if top else None
+                'students_count': len(rows),
+                'total_solved': summary['total_solved'],
+                'avg_rating': summary['avg_rating'],
+                'top_student': summary['top']
             })
-
+        results.sort(key=lambda item: (-(item['avg_rating'] or 0), -item['total_solved'], item['school']))
         return Response({'schools': results}, status=status.HTTP_200_OK)

@@ -33,6 +33,15 @@
   --color-alert: #d4520a;
   --color-alert-bg: rgba(212, 82, 10, 0.12);
 
+  /* Rating tiers, in the Codeforces order of colours */
+  --tier-new: #5a6570;
+  --tier-pup: #17702f;
+  --tier-spec: #0a6e6a;
+  --tier-exp: #1d4ed8;
+  --tier-cm: #8a1fa8;
+  --tier-m: #a34a00;
+  --tier-gm: #c01818;
+
   /* Chart-paper background & surfaces */
   --color-bg: #eef3f5;
   --color-bg-secondary: #e3ecef;
@@ -98,6 +107,16 @@
   --color-warning: #fbbf24;
   --color-warning-bg: rgba(251, 191, 36, 0.15);
   --color-info: #38bdf8;
+
+  /* Rating tiers, in the Codeforces order of colours */
+  --tier-new: #a3adb7;
+  --tier-pup: #4ade80;
+  --tier-spec: #2dd4bf;
+  --tier-exp: #8ab0ff;
+  --tier-cm: #d79bff;
+  --tier-m: #fbab3c;
+  --tier-gm: #ff8585;
+
   --color-alert: #ff8a3d;
   --color-alert-bg: rgba(255, 138, 61, 0.16);
 
@@ -563,3 +582,12 @@ tr.rank-changed > td:first-child { box-shadow: inset 3px 0 0 var(--color-alert);
 tr.rank-changed[data-change="up"] > td:first-child::before { content: "▲"; color: var(--color-alert); margin-right: 0.3rem; font-size: 0.7em; }
 tr.rank-changed[data-change="down"] > td:first-child::before { content: "▼"; color: var(--color-alert); margin-right: 0.3rem; font-size: 0.7em; }
 tr[data-user]:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+
+/* Rating tier classes, used by getTier() in lib/rating.ts */
+.tier-new { color: var(--tier-new) !important; }
+.tier-pup { color: var(--tier-pup) !important; }
+.tier-spec { color: var(--tier-spec) !important; }
+.tier-exp { color: var(--tier-exp) !important; }
+.tier-cm { color: var(--tier-cm) !important; }
+.tier-m { color: var(--tier-m) !important; }
+.tier-gm { color: var(--tier-gm) !important; }

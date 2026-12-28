@@ -16,17 +16,8 @@ class UserRating(models.Model):
         return f"{self.user.username} - {self.current_rating} ({self.rank})"
 
     def calculate_rank(self):
-        if self.contest_count == 0 or self.current_rating == 0:
-            return 'Unrated'
-        r = self.current_rating
-        if r >= 3000: return 'Legendary Grandmaster'
-        if r >= 2400: return 'Grandmaster'
-        if r >= 2100: return 'Master'
-        if r >= 1900: return 'Candidate Master'
-        if r >= 1600: return 'Expert'
-        if r >= 1400: return 'Specialist'
-        if r >= 1200: return 'Pupil'
-        return 'Newbie'
+        from backend.ranking.models.rating import UserRating as RankingRating
+        return RankingRating.get_tier_info(self.current_rating, self.contest_count)['tier']
 
 
 class RatingHistory(models.Model):

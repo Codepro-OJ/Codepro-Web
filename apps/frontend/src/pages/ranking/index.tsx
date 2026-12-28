@@ -36,7 +36,7 @@ export default function GlobalRanking() {
   const { data, error } = useApi<{ total: number; items: GlobalItem[] }>(`/api/v1/rankings/global/?${params}`);
 
   return (
-    <RankingLayout page="index" icon="trophy" title="Xếp hạng" subtitle="Thứ hạng thành viên theo điểm và số bài đã giải.">
+    <RankingLayout page="index" icon="trophy" title="Xếp hạng" subtitle="Xếp theo rating, sau đó theo số bài đã giải.">
       <main className="ranking-card">
         <div className="ranking-controls">
           <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
@@ -63,18 +63,18 @@ export default function GlobalRanking() {
                 : !data ? <MessageRow span={6}>Đang tải bảng xếp hạng...</MessageRow>
                   : !data.items.length ? <MessageRow span={6}>Không có dữ liệu xếp hạng.</MessageRow>
                     : data.items.map(item => {
-                      const badge = item.badge || (item.rating ? 'NEW' : 'UR');
+                      const tier = getTier(item.rating);
                       return (
                         <tr key={item.username}>
                           <td><RankBadge rank={item.rank} /></td>
                           <td><UserCell username={item.username} rating={item.rating} school={item.school} verified={item.is_verified} /></td>
                           <td>
-                            <UserRating rating={item.rating} />
-                            <span className={`rating-pill pill-${badge.toLowerCase()}`} style={{ marginLeft: 6 }}>{badge}</span>
+                            <span className={tier.className} style={{ fontWeight: 700 }}>{item.rating}</span>
+                            <span className={`rating-pill ${tier.className}`} style={{ marginLeft: 6 }}>{tier.badge}</span>
                           </td>
                           <td><strong>{item.solved}</strong></td>
                           <td><strong style={{ color: 'var(--color-primary)' }}>{item.score}</strong></td>
-                          <td>{item.country || 'Vietnam'}</td>
+                          <td>{item.country || '—'}</td>
                         </tr>
                       );
                     })}
@@ -85,8 +85,4 @@ export default function GlobalRanking() {
       </main>
     </RankingLayout>
   );
-}
-
-function UserRating({ rating }: { rating: number }) {
-  return <span className={getTier(rating).className} style={{ fontWeight: 700 }}>{rating}</span>;
 }

@@ -26,6 +26,7 @@ from backend.judge.models import (
 from backend.judge.bridge import grade_submission
 from backend.judge.contest_visibility import contest_visible, request_surface, valid_display_target, visible_contests
 from backend.judge import problem_package
+from backend.ranking.models.rating import earned_rating_expr
 from backend.judge.api.admin_views import JudgeAdminView
 from backend.judge.permissions.authentication import BearerTokenAuthentication, JudgeCookieAuthentication
 from backend.submissions.validators.source import SourceCodeValidator
@@ -176,7 +177,7 @@ class APIUserList(V2APIView):
     def get(self, request):
         is_admin = bool(request.user.is_authenticated and request.user.is_active and
                         (request.user.is_staff or request.user.is_superuser))
-        qs = Profile.objects.select_related('user').all()
+        qs = Profile.objects.select_related('user__rating_profile')
         q = request.GET.get('q', '').strip()
         if q:
             search = Q(user__username__icontains=q)
@@ -243,7 +244,6 @@ class APIUserDetail(V2APIView):
         first_name = request.data.get('first_name')
         last_name = request.data.get('last_name')
         password = request.data.get('password')
-        rating = request.data.get('rating')
         is_verified = request.data.get('is_verified')
 
         if about is not None:
@@ -270,12 +270,6 @@ class APIUserDetail(V2APIView):
         if password and password.strip():
             revoke_all_user_sessions(u)
 
-        if rating is not None:
-            try:
-                prof.rating = int(rating)
-                prof.update_rating_rank()
-            except (ValueError, TypeError):
-                pass
         if is_verified is not None:
             prof.is_verified = bool(is_verified)
 
@@ -287,11 +281,11 @@ class APIUserDetail(V2APIView):
 class APIRankings(V2APIView):
     def get(self, request):
         sort_by = request.GET.get('sort', 'rating') # rating or points
-        qs = Profile.objects.select_related('user').all()
+        qs = Profile.objects.select_related('user__rating_profile')
         if sort_by == 'points':
             qs = qs.order_by('-points', '-problem_count')
         else:
-            qs = qs.order_by('-rating', '-problem_count')
+            qs = qs.order_by(earned_rating_expr().desc(), '-problem_count')
 
         page = max(1, int(request.GET.get('page', 1)))
         page_size = min(100, max(1, int(request.GET.get('page_size', 50))))
@@ -305,8 +299,8 @@ class APIRankings(V2APIView):
                 'rank': rank_idx,
                 'username': p.user.username,
                 'display_name': p.user.get_full_name() or p.user.username,
-                'rating': p.rating if p.rating is not None else 0,
-                'display_rank': p.display_rank or ('Unrated' if not p.rating else 'Newbie'),
+                'rating': p.earned_rating,
+                'display_rank': p.earned_rank,
                 'points': p.points,
                 'solved_count': p.problem_count,
                 'is_verified': getattr(p, 'is_verified', False),
@@ -961,7 +955,7 @@ class APIContestScoreboard(V2APIView):
             return dmoj_response(error={'message': err_msg}, status_code=403)
         # Stored standings are live; while frozen we cannot rebuild them at the freeze time, so hide the scores.
         frozen_for_viewer = public_results_cutoff(viewer, ct) is not None
-        parts = ContestParticipation.objects.filter(contest=ct).select_related('user__user').order_by(
+        parts = ContestParticipation.objects.filter(contest=ct).select_related('user__user__rating_profile').order_by(
             *(('user__user__username',) if frozen_for_viewer else ('-score', 'cumulative_time')))
 
         # Contest problems list for table columns
@@ -975,7 +969,8 @@ class APIContestScoreboard(V2APIView):
             standings.append({
                 'rank': None if frozen_for_viewer else rank,
                 'user': p.user.user.username,
-                'display_rank': p.user.display_rank,
+                'rating': p.user.earned_rating,
+                'display_rank': p.user.earned_rank,
                 'score': None if frozen_for_viewer else p.score,
                 'penalty': None if frozen_for_viewer else p.cumulative_time,
                 'problems': {} if frozen_for_viewer else p.format_data
@@ -1238,8 +1233,8 @@ class APILoginView(V2APIView):
                     'email': user.email,
                     'is_staff': False,
                     'role': eff_role,
-                    'rating': prof.rating if prof.rating is not None else 0,
-                    'rank': prof.display_rank or ('Unrated' if (prof.rating is None or prof.rating == 0) else 'Newbie')
+                    'rating': prof.earned_rating,
+                    'rank': prof.earned_rank
                 }
             })
         return dmoj_response(error={'message': 'Tên đăng nhập hoặc mật khẩu không chính xác.'}, status_code=401)
@@ -1333,7 +1328,7 @@ class APIAdminJudgeWorkersView(V2APIView):
             'health': {
                 'queue_size': 0,
                 'completed_results': 0,
-                'status': 'OPERATIONAL'
+                'status': 'UNAVAILABLE'
             }
         }
         try:
@@ -1358,23 +1353,7 @@ class APIAdminJudgeWorkersView(V2APIView):
                 result_data['count'] = data.get('count', len(raw_workers))
                 return dmoj_response(result_data)
         except Exception:
-            result_data['count'] = 7
-            result_data['workers'] = [
-                {
-                    'id': f'judge-worker-{i}',
-                    'worker_id': f'judge-worker-{i}',
-                    'status': 'ONLINE',
-                    'load': 0,
-                    'metadata': {
-                        'name': f'Judge Worker Node #{i}',
-                        'role': 'General Purpose High-Speed Worker',
-                        'capacity': 2,
-                        'max_memory_mb': 2048,
-                        'supported_languages': ['cpp', 'c', 'py', 'java', 'rust']
-                    }
-                }
-                for i in range(1, 8)
-            ]
+            # Judge unreachable: report no workers.
             return dmoj_response(result_data)
 
 
@@ -1405,7 +1384,6 @@ class APIAdminOverviewView(V2APIView):
 
         # Judge health
         queue_size = 0
-        workers_count = 7
         try:
             import urllib.request
             req = urllib.request.Request('http://127.0.0.1:9999/api/v1/health')
@@ -1426,8 +1404,7 @@ class APIAdminOverviewView(V2APIView):
             'total_contests': total_contests,
             'total_blogs': BlogPost.objects.count(),
             'pending_clarifications': pending_clarifications,
-            'queue_size': queue_size,
-            'workers_count': workers_count
+            'queue_size': queue_size
         })
 
 
@@ -1441,7 +1418,6 @@ class APIAdminUserRoleView(V2APIView):
         new_role = request.data.get('role') # 'admin', 'setter', 'user'
         is_active = request.data.get('is_active')
         password = request.data.get('password')
-        rating = request.data.get('rating')
         is_verified = request.data.get('is_verified')
         email = request.data.get('email')
         display_name = request.data.get('display_name')
@@ -1495,13 +1471,6 @@ class APIAdminUserRoleView(V2APIView):
         if password and password.strip():
             revoke_all_user_sessions(user)
 
-        if rating is not None:
-            try:
-                prof.rating = int(rating)
-                prof.update_rating_rank()
-            except (ValueError, TypeError):
-                pass
-
         if is_verified is not None:
             prof.is_verified = bool(is_verified)
 
@@ -1520,8 +1489,8 @@ class APIAdminUserRoleView(V2APIView):
             'is_staff': user.is_staff,
             'is_active': user.is_active,
             'is_verified': prof.is_verified,
-            'rating': prof.rating,
-            'display_rank': prof.display_rank,
+            'rating': prof.earned_rating,
+            'display_rank': prof.earned_rank,
             'role': eff_role
         })
 
@@ -1907,7 +1876,7 @@ class APISearchUnifiedView(V2APIView):
             'query': q,
             'problems': [{'code': p.code, 'name': p.name, 'points': p.points} for p in problems],
             'contests': [{'key': c.key, 'name': c.name, 'format': c.format_name} for c in contests],
-            'users': [{'username': u.user.username, 'display_name': getattr(u, 'display_name', '') or u.user.username, 'rating': u.rating} for u in users],
+            'users': [{'username': u.user.username, 'display_name': getattr(u, 'display_name', '') or u.user.username, 'rating': u.earned_rating} for u in users],
             'blogs': [{'slug': b.slug, 'title': b.title, 'author': b.author.user.username, 'publish_on': b.publish_on.strftime('%d/%m/%Y')} for b in blogs]
         })
 

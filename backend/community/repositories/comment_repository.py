@@ -3,7 +3,7 @@ from backend.community.models import Comment
 class CommentRepository:
     @staticmethod
     def get_by_post(post_id, include_hidden=False):
-        qs = Comment.objects.filter(post_id=post_id).select_related('author__user', 'parent')
+        qs = Comment.objects.filter(post_id=post_id).select_related('author__user__rating_profile', 'parent')
         if not include_hidden:
             qs = qs.filter(is_hidden=False)
         return qs

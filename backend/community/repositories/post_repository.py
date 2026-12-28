@@ -4,7 +4,7 @@ from backend.community.models import Post
 class PostRepository:
     @staticmethod
     def get_all(tag=None, search=None, author=None, include_hidden=False):
-        qs = Post.objects.select_related('author__user').all()
+        qs = Post.objects.select_related('author__user__rating_profile').all()
         if not include_hidden:
             qs = qs.filter(is_hidden=False)
         if tag:
@@ -17,14 +17,14 @@ class PostRepository:
 
     @staticmethod
     def get_by_id(post_id, include_hidden=False):
-        qs = Post.objects.select_related('author__user')
+        qs = Post.objects.select_related('author__user__rating_profile')
         if not include_hidden:
             qs = qs.filter(is_hidden=False)
         return qs.filter(id=post_id).first()
 
     @staticmethod
     def get_by_slug(slug, include_hidden=False):
-        qs = Post.objects.select_related('author__user')
+        qs = Post.objects.select_related('author__user__rating_profile')
         if not include_hidden:
             qs = qs.filter(is_hidden=False)
         return qs.filter(slug=slug).first()
