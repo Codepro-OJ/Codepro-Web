@@ -37,7 +37,7 @@ Chấm bài thật, không mô phỏng: mã của thí sinh không bao giờ ch�
 ## Brand Commitments
 
 - Tên sản phẩm: **CodeProOJ** (Codepro trên logo và repo).
-- Logo hiện có: `docs/branding/codepro-logo.png`.
+- Logo hiện có: `docs/branding/codepro-logo.png` (nền sáng) và `docs/branding/codepro-logo-dark.png` (nền tối).
 - Ngôn ngữ giao diện và tài liệu: tiếng Việt.
 - Chủ đề: nền tảng luyện thi Olympic Tin học, HSG Quốc gia và ICPC.
 - Người dùng chọn: thí sinh là ưu tiên; hỗ trợ đầy đủ chế độ sáng và tối, với chế độ sáng là mặc định.
@@ -45,7 +45,7 @@ Chấm bài thật, không mô phỏng: mã của thí sinh không bao giờ ch�
 
 ## Evidence on Hand
 
-- Logo: `docs/branding/codepro-logo.png`.
+- Logo: `docs/branding/codepro-logo.png` (nền sáng) và `docs/branding/codepro-logo-dark.png` (nền tối).
 - Tài liệu sản phẩm: `README.md`, `AGENTS.md`, `docs/`.
 - Chưa có: số liệu người dùng, lời chứng thực, khách hàng, hay case study. Không được bịa các con số này.
 
