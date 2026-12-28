@@ -14,8 +14,8 @@
 }
 
 .org-admin-sidebar {
-  background: var(--color-surface, #111827);
-  border: 1px solid var(--color-card-border, #1e293b);
+  background: var(--color-surface, var(--color-bg-secondary));
+  border: 1px solid var(--color-card-border, var(--color-border-subtle));
   border-radius: var(--radius-md, 10px);
   padding: 0.75rem;
   display: flex;
@@ -29,7 +29,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--color-text-muted, #94a3b8);
+  color: var(--color-text-muted, var(--color-text-muted));
 }
 
 .org-admin-nav-item {
@@ -40,26 +40,26 @@
   border-radius: 8px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--color-text-secondary, #cbd5e1);
+  color: var(--color-text-secondary, var(--color-text-secondary));
   text-decoration: none !important;
   transition: all 0.15s;
 }
 
 .org-admin-nav-item:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--color-text, #f8fafc);
+  background: var(--pill-bg);
+  color: var(--color-text, var(--color-text));
 }
 
 .org-admin-nav-item.active {
-  background: linear-gradient(135deg, #8b5cf6, #6366f1);
-  color: #ffffff !important;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent));
+  color: var(--color-on-primary) !important;
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
 .org-admin-content {
-  background: var(--color-surface, #111827);
-  border: 1px solid var(--color-card-border, #1e293b);
+  background: var(--color-surface, var(--color-bg-secondary));
+  border: 1px solid var(--color-card-border, var(--color-border-subtle));
   border-radius: var(--radius-md, 10px);
   padding: 1.75rem;
 }
@@ -69,7 +69,7 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--color-border-subtle, #1e293b);
+  border-bottom: 1px solid var(--color-border-subtle, var(--color-border-subtle));
   padding-bottom: 1rem;
   flex-wrap: wrap;
   gap: 1rem;
@@ -83,17 +83,17 @@
   display: block;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--color-text-secondary, #cbd5e1);
+  color: var(--color-text-secondary, var(--color-text-secondary));
   margin-bottom: 0.4rem;
 }
 
 .org-admin-input, .org-admin-select, .org-admin-textarea {
   width: 100%;
-  background: #0b0f19;
-  border: 1px solid var(--color-card-border, #334155);
+  background: var(--color-bg);
+  border: 1px solid var(--color-card-border, var(--color-border));
   border-radius: 8px;
   padding: 0.65rem 0.9rem;
-  color: var(--color-text, #f8fafc);
+  color: var(--color-text, var(--color-text));
   font-size: 0.9rem;
   outline: none;
   font-family: inherit;
@@ -101,8 +101,8 @@
 }
 
 .org-admin-input:focus, .org-admin-select:focus, .org-admin-textarea:focus {
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 20%, transparent);
 }
 
 /* Modal */
@@ -126,8 +126,8 @@
 }
 
 .org-modal-box {
-  background: var(--color-surface, #111827);
-  border: 1px solid var(--color-card-border, #334155);
+  background: var(--color-surface, var(--color-bg-secondary));
+  border: 1px solid var(--color-card-border, var(--color-border));
   border-radius: 12px;
   width: 90%;
   max-width: 520px;

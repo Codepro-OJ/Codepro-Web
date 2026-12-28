@@ -14,6 +14,7 @@ from .compiler import WorkerCompiler
 from .runner import WorkerRunner
 from testcase.manager import TestcaseManager
 from testcase.versioned import materialize_version
+from checker.custom import CheckerError
 from judging.score import Scorer
 from judging.subtasks import SubtaskJudge
 from judging.verdict import Verdict
@@ -88,6 +89,20 @@ class JobExecutor:
                 error_message=f"No testcases available for problem '{job.problem_code}'."
             )
 
+        checker_path = job.checker_path
+        if job.checker_type == "custom" and not checker_path:
+            try:
+                checker_path = self.compiler.compile_checker(os.path.join(self.problem_base_dir, job.problem_code))
+            except CheckerError as error:
+                logger.error(f"Checker of problem {job.problem_code} is unusable: {error}")
+                return JudgeResult(
+                    job_id=job.job_id,
+                    verdict=Verdict.SE,
+                    score=0.0,
+                    error_message="Checker của bài bị lỗi nên chưa thể chấm. Vui lòng báo cho người ra đề.",
+                    checker_output=str(error)
+                )
+
         # Apply job-level time/memory limit overrides if specified
         for tc in testcases:
             if job.time_limit_sec:
@@ -105,7 +120,7 @@ class JobExecutor:
                 binary_or_script=binary_path,
                 testcase=tc,
                 checker_type=job.checker_type,
-                checker_path=job.checker_path,
+                checker_path=checker_path,
                 float_epsilon=job.float_epsilon
             )
             tc_results.append(res)

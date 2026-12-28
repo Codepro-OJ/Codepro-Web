@@ -24,13 +24,13 @@
 
   <main class="profile-container">
     <div id="profileHeaderContainer">
-      <div style="text-align: center; color: #94a3b8; padding: 3rem;">Đang tải thông tin hồ sơ...</div>
+      <div style="text-align: center; color: var(--color-text-muted); padding: 3rem;">Đang tải thông tin hồ sơ...</div>
     </div>
 
     <div class="profile-card">
       <h3 class="profile-card-title"><cp-icon name="bolt" size="sm"></cp-icon> Dòng hoạt động (Activity Timeline)</h3>
       <div class="activity-list" id="activityList">
-        <div style="color: #94a3b8; padding: 1.5rem 0;">Đang tải hoạt động...</div>
+        <div style="color: var(--color-text-muted); padding: 1.5rem 0;">Đang tải hoạt động...</div>
       </div>
     </div>
   </main>
@@ -54,7 +54,7 @@
         const container = document.getElementById('activityList');
 
         if (list.length === 0) {
-          container.innerHTML = '<div style="color: #94a3b8; padding: 1rem 0;">Chưa ghi nhận hoạt động nào gần đây.</div>';
+          container.innerHTML = '<div style="color: var(--color-text-muted); padding: 1rem 0;">Chưa ghi nhận hoạt động nào gần đây.</div>';
           return;
         }
 
@@ -66,9 +66,9 @@
 
           return `
             <div class="activity-item">
-              <span class="activity-dot" style="background:${dotColor};"></span>
+              <span class="activity-dot" style="background: ${dotColor};"></span>
               <div class="activity-title">
-                ${a.link ? `<a href="${a.link}" style="color:#f8fafc; text-decoration:none;">${a.title}</a>` : a.title}
+                ${a.link ? `<a href="${a.link}" style="color: var(--color-text); text-decoration:none;">${a.title}</a>` : a.title}
               </div>
               <div class="activity-time">🕒 ${a.time_display || 'Vừa xong'}</div>
               ${a.description ? `<div class="activity-desc">${a.description}</div>` : ''}

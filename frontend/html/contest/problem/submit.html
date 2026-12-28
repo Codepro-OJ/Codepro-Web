@@ -30,31 +30,32 @@
   <main class="container" style="padding-top: 1.5rem; padding-bottom: 4rem;">
     <!-- Top breadcrumb / navigation -->
     <div style="margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
-      <a id="btnBackToProblem" href="#" style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.95rem;">
+      <a id="btnBackToProblem" href="#" style="color: var(--color-primary); text-decoration: none; font-weight: 600; font-size: 0.95rem;">
         &larr; Quay lại đề bài: <span id="backProbName">Bài A</span>
       </a>
-      <span style="font-size: 0.85rem; color: #94a3b8;" id="contestLabel">HSG TIN HỌC 2026</span>
+      <span style="font-size: 0.85rem; color: var(--color-text-muted);" id="contestLabel">HSG TIN HỌC 2026</span>
     </div>
 
     <!-- Submit Editor Card -->
     <div class="submit-editor-card">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
         <div>
-          <span class="badge" style="background:#1e293b; color:#38bdf8; font-size: 0.85rem;" id="taskBadge">TASK A</span>
-          <h2 id="taskHeading" style="font-size: 1.5rem; color: #f8fafc; font-weight: 800; margin-top: 0.25rem;">
+          <span class="badge" style="background: var(--color-card); color: var(--color-primary); font-size: 0.85rem;" id="taskBadge">TASK A</span>
+          <h2 id="taskHeading" style="font-size: 1.5rem; color: var(--color-text); font-weight: 800; margin-top: 0.25rem;">
             Nộp bài: A - Tổng hai số
           </h2>
         </div>
 
         <!-- Language Selector -->
         <div>
-          <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.35rem; text-transform: uppercase;">
+          <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--color-text-muted); margin-bottom: 0.35rem; text-transform: uppercase;">
             Ngôn ngữ lập trình
           </label>
-          <select id="langSelect" class="btn btn-secondary" style="height: 42px; font-weight: 600; background: #0f172a; border-color: #334155; color: #f8fafc;">
+          <select id="langSelect" class="btn btn-secondary" style="height: 42px; font-weight: 600; background: var(--color-bg-secondary); border-color: var(--color-border); color: var(--color-text);">
             <option value="CPP17" selected>C++17 (GNU G++ 11.2)</option>
             <option value="CPP20">C++20 (GNU G++ 13)</option>
             <option value="PY3">Python 3.12 (CPython)</option>
+            <option value="PYPY3">PyPy 3</option>
             <option value="JAVA17">Java 17 (OpenJDK)</option>
             <option value="PAS">Free Pascal 3.2</option>
           </select>
@@ -232,6 +233,9 @@ end.
 `
     };
 
+    templates.PYPY3 = `a, b = map(int, input().split())
+print(a + b)`;
+
     const langSelect = document.getElementById('langSelect');
     const textarea = document.getElementById('sourceCodeArea');
 
@@ -288,7 +292,7 @@ end.
       alertBox.style.display = 'block';
       alertBox.style.background = 'rgba(59, 130, 246, 0.15)';
       alertBox.style.color = '#60a5fa';
-      alertBox.style.border = '1px solid rgba(59, 130, 246, 0.3)';
+      alertBox.style.border = '1px solid color-mix(in srgb, var(--color-primary) 30%, transparent)';
       alertBox.textContent = 'Đang gửi bài nộp vào hàng đợi máy chấm...';
       submitBtn.disabled = true;
       submitBtn.innerText = 'Đang nộp...';

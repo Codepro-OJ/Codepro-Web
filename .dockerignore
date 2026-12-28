@@ -12,6 +12,7 @@ node_modules/
 **/node_modules/
 apps/client/dist/
 frontend/downloads/*.exe
+frontend/dist/
 venv/
 .venv/
 database/

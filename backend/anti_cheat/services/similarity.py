@@ -39,15 +39,20 @@ def normalize_tokens(source, language=''):
     return normalized
 
 
-def fingerprint(tokens, ngram_size=7, window_size=4):
+def fingerprint_hashes(tokens, ngram_size=7, window_size=4):
+    """Return distinct hashes in first-seen order."""
     if len(tokens) < ngram_size:
-        return set()
+        return []
     hashes = [int.from_bytes(hashlib.blake2b(
         '\x1f'.join(tokens[i:i + ngram_size]).encode(), digest_size=8
     ).digest(), 'big') for i in range(len(tokens) - ngram_size + 1)]
     if len(hashes) <= window_size:
-        return set(hashes)
-    return {min(hashes[i:i + window_size]) for i in range(len(hashes) - window_size + 1)}
+        return list(dict.fromkeys(hashes))
+    return list(dict.fromkeys(min(hashes[i:i + window_size]) for i in range(len(hashes) - window_size + 1)))
+
+
+def fingerprint(tokens, ngram_size=7, window_size=4):
+    return set(fingerprint_hashes(tokens, ngram_size, window_size))
 
 
 def similarity_score(first, second):

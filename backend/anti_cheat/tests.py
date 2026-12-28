@@ -9,8 +9,12 @@ from rest_framework.test import APIClient
 
 from backend.judge.models import Contest, ContestParticipation, Language, Problem, Profile, Submission
 from backend.contest_admin.models.models import ContestAdminRole
-from .models import AntiCheatAppeal, AntiCheatCase, AntiCheatPenalty, ScanJob, SimilarityResult
-from .services.scanner import process_scan
+from .models import (
+    AntiCheatAppeal, AntiCheatCase, AntiCheatPenalty, AntiCheatSettings, ScanJob, SimilarityResult,
+    SubmissionFingerprint,
+)
+from .services.scanner import _save_fingerprints, process_scan
+from .services.similarity import MAX_SOURCE_LENGTH, fingerprint, normalize_tokens
 
 
 SOURCE = '''#include <bits/stdc++.h>
@@ -161,3 +165,72 @@ class AntiCheatFlowTests(TestCase):
                 }, format='json')
         case.refresh_from_db()
         self.assertEqual(case.status, 'OPEN')
+
+    def _scan(self):
+        """Run a scan; return its outcome and how many sources were tokenized."""
+        job = ScanJob.objects.create(contest=self.contest, status='RUNNING')
+        with patch('backend.anti_cheat.services.scanner.normalize_tokens', wraps=normalize_tokens) as tokenizer:
+            process_scan(job.pk)
+        job.refresh_from_db()
+        results = list(SimilarityResult.objects.order_by('pk').values(
+            'submission_a', 'submission_b', 'score', 'algorithm_version',
+            'source_a_sha256', 'source_b_sha256', 'evidence',
+        ))
+        return (job.status, job.processed, job.total, job.matches, results), tokenizer.call_count
+
+    def test_warm_scan_reuses_fingerprints_with_equal_results(self):
+        cold, tokenized = self._scan()
+        self.assertEqual(tokenized, 2)
+        self.assertEqual(cold[:4], ('COMPLETED', 2, 2, 1))
+        SimilarityResult.objects.all().delete()
+        warm, tokenized = self._scan()
+        self.assertEqual(tokenized, 0)
+        self.assertEqual(warm, cold)
+
+        row = SubmissionFingerprint.objects.get(submission=self.a)
+        stored = {int.from_bytes(row.hashes[i:i + 8], 'big') for i in range(0, len(row.hashes), 8)}
+        expected = fingerprint(normalize_tokens(SOURCE, self.language.key))
+        self.assertEqual(stored, expected)
+        self.assertTrue(any(value >= 2 ** 63 for value in expected))
+
+    def test_changed_inputs_recompute_fingerprint(self):
+        self._scan()
+        Submission.objects.filter(pk=self.b.pk).update(source='x = [1, 2, 3]; print(x)\n' * 10)
+        SimilarityResult.objects.all().delete()
+        outcome, tokenized = self._scan()
+        self.assertEqual(tokenized, 1)
+        self.assertEqual(outcome, ('COMPLETED', 2, 2, 0, []))
+        self.assertEqual(self._scan()[1], 0)
+
+        Language.objects.filter(pk=self.language.pk).update(key='PY_AC')
+        self.assertEqual(self._scan()[1], 2)
+        with patch('backend.anti_cheat.services.scanner.ALGORITHM_VERSION', 'next'):
+            self.assertEqual(self._scan()[1], 2)
+        self.assertEqual(SubmissionFingerprint.objects.count(), 2)
+
+    def test_min_tokens_applies_to_warm_cache(self):
+        self._scan()
+        SimilarityResult.objects.all().delete()
+        config = AntiCheatSettings.objects.get(contest=self.contest)
+        for minimum, matches in ((1000, 0), (30, 1)):
+            config.min_tokens = minimum
+            config.save()
+            outcome, tokenized = self._scan()
+            self.assertEqual(tokenized, 0)
+            self.assertEqual(outcome[:4], ('COMPLETED', 2, 2, matches))
+
+    def test_oversized_source_is_processed_but_not_cached(self):
+        Submission.objects.filter(pk=self.b.pk).update(source='x' * (MAX_SOURCE_LENGTH + 1))
+        self.assertEqual(self._scan()[0], ('COMPLETED', 2, 2, 0, []))
+        self.assertEqual(SubmissionFingerprint.objects.get().submission_id, self.a.pk)
+
+    def test_concurrent_cache_write_does_not_fail(self):
+        self._scan()
+        row = SubmissionFingerprint.objects.get(submission=self.a)
+        row.pk, row.token_count = None, 7
+        _save_fingerprints([row])
+        self.assertEqual(SubmissionFingerprint.objects.get(submission=self.a).token_count, 7)
+
+        with patch.object(SubmissionFingerprint.objects, 'bulk_create', side_effect=DatabaseError('locked')):
+            SubmissionFingerprint.objects.all().delete()
+            self.assertEqual(self._scan()[0][:4], ('COMPLETED', 2, 2, 1))

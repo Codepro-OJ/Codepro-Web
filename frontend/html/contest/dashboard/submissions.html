@@ -31,10 +31,10 @@
     <div class="contest-hero-card" style="padding: 1.25rem 1.75rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div>
-          <a id="backToDashLink" href="#" style="color: #38bdf8; text-decoration: none; font-size: 0.9rem; font-weight: 600;">
+          <a id="backToDashLink" href="#" style="color: var(--color-primary); text-decoration: none; font-size: 0.9rem; font-weight: 600;">
             &larr; Quay lại Bảng điều khiển cuộc thi
           </a>
-          <h1 id="contestTitle" style="font-size: 1.5rem; color: #f8fafc; font-weight: 800; margin-top: 0.35rem;">
+          <h1 id="contestTitle" style="font-size: 1.5rem; color: var(--color-text); font-weight: 800; margin-top: 0.35rem;">
             LỊCH SỬ BÀI NỘP CUỘC THI
           </h1>
         </div>
@@ -64,7 +64,7 @@
         </thead>
         <tbody id="subsTableBody">
           <tr>
-            <td colspan="9" style="text-align: center; color: #94a3b8; padding: 3rem;">Đang tải danh sách bài nộp...</td>
+            <td colspan="9" style="text-align: center; color: var(--color-text-muted); padding: 3rem;">Đang tải danh sách bài nộp...</td>
           </tr>
         </tbody>
       </table>
@@ -86,7 +86,7 @@
         const json = await ContestAPI.getSubmissionsList(contestKey);
         const subs = json.data || [];
         if (subs.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: #94a3b8; padding: 2.5rem;">Chưa có bài nộp nào trong cuộc thi này.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: var(--color-text-muted); padding: 2.5rem;">Chưa có bài nộp nào trong cuộc thi này.</td></tr>';
           return;
         }
 
@@ -100,16 +100,16 @@
           return `
             <tr>
               <td>
-                <a href="${resUrl}" style="color: #38bdf8; font-weight: 700; text-decoration: none; font-size: 1rem;">
+                <a href="${resUrl}" style="color: var(--color-primary); font-weight: 700; text-decoration: none; font-size: 1rem;">
                   #${s.id}
                 </a>
               </td>
-              <td style="font-weight: 600; color: #f1f5f9;">${s.user}</td>
+              <td style="font-weight: 600; color: var(--color-text);">${s.user}</td>
               <td style="text-align: center;">
                 <span class="prob-letter-badge" style="width: 28px; height: 28px; font-size: 0.9rem;">${s.problem_letter}</span>
               </td>
-              <td style="color: #cbd5e1; font-weight: 600;">${s.problem_name}</td>
-              <td style="font-size: 0.85rem; color: #94a3b8;">${s.language}</td>
+              <td style="color: var(--color-text-secondary); font-weight: 600;">${s.problem_name}</td>
+              <td style="font-size: 0.85rem; color: var(--color-text-muted);">${s.language}</td>
               <td style="text-align: center; font-weight: 800; font-size: 1.05rem; color: ${s.score > 0 ? '#34d399' : '#f87171'};">
                 ${s.score}
               </td>
@@ -118,10 +118,10 @@
                   ${s.result === 'AC' ? '✓ ACCEPTED' : (s.result || 'JUDGING')}
                 </span>
               </td>
-              <td style="text-align: center; font-size: 0.85rem; color: #94a3b8;">
+              <td style="text-align: center; font-size: 0.85rem; color: var(--color-text-muted);">
                 ${s.time_ms} ms
               </td>
-              <td style="text-align: right; font-size: 0.8rem; color: #64748b;">
+              <td style="text-align: right; font-size: 0.8rem; color: var(--color-text-dim);">
                 ${s.date}
               </td>
             </tr>

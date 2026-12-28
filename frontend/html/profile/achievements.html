@@ -24,7 +24,7 @@
 
   <main class="profile-container">
     <div id="profileHeaderContainer">
-      <div style="text-align: center; color: #94a3b8; padding: 3rem;">Đang tải thông tin hồ sơ...</div>
+      <div style="text-align: center; color: var(--color-text-muted); padding: 3rem;">Đang tải thông tin hồ sơ...</div>
     </div>
 
     <div class="profile-card">
@@ -34,7 +34,7 @@
       </div>
 
       <div class="achievements-grid" id="achievementsGrid">
-        <div style="color: #94a3b8;">Đang tải danh hiệu...</div>
+        <div style="color: var(--color-text-muted);">Đang tải danh hiệu...</div>
       </div>
     </div>
   </main>
@@ -60,7 +60,7 @@
 
         const grid = document.getElementById('achievementsGrid');
         if (list.length === 0) {
-          grid.innerHTML = '<div style="color: #94a3b8;">Chưa có danh hiệu nào.</div>';
+          grid.innerHTML = '<div style="color: var(--color-text-muted);">Chưa có danh hiệu nào.</div>';
           return;
         }
 
@@ -75,7 +75,7 @@
                   ✓ Đạt được: ${a.unlocked_at || 'Gần đây'}
                 </div>
               ` : `
-                <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.4rem;">
+                <div style="font-size: 0.75rem; color: var(--color-text-dim); margin-top: 0.4rem;">
                   🔒 Chưa mở khóa
                 </div>
               `}

@@ -30,14 +30,19 @@ const ContestAPI = (() => {
       return await res.json();
     },
 
-    async registerContest(contestKey) {
+    async registerContest(contestKey, accessCode) {
       const u = getCurrentUser()?.username;
       const res = await fetch(`${API_BASE}/api/v1/contests/${contestKey}/register`, {
         method: 'POST',
         headers: getHeaders(),
-        body: JSON.stringify({ username: u, user: u })
+        body: JSON.stringify({ username: u, user: u, access_code: accessCode || '' })
       });
-      return await res.json();
+      const data = await res.json();
+      if (res.status === 403 && data?.error?.code === 'ACCESS_CODE_REQUIRED' && accessCode === undefined) {
+        const code = window.prompt('Kỳ thi yêu cầu mã truy cập:');
+        if (code) return this.registerContest(contestKey, code);
+      }
+      return data;
     },
 
     async leaveContest(contestKey) {

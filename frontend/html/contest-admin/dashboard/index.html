@@ -46,7 +46,7 @@
         </div>
         <div class="ca-stat-card">
           <div class="ca-stat-label"><cp-icon name="judge" size="sm"></cp-icon> Hàng Đợi (Queue)</div>
-          <div class="ca-stat-value" id="valJudgeQueue" style="color:#60a5fa;">0</div>
+          <div class="ca-stat-value" id="valJudgeQueue" style="color: var(--color-primary);">0</div>
           <div class="ca-stat-desc" id="valWorkersStatus">Workers: 8/8 ONLINE</div>
         </div>
       </div>
@@ -77,21 +77,21 @@
             <span id="juryHealthBadge" class="ca-badge ca-badge-running">HEALTHY</span>
           </div>
           <div class="ca-panel-body">
-            <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #1e293b;">
-              <span style="color:#94a3b8;">Trạng thái Judge Server</span>
-              <strong id="juryStatusText" style="color:#10b981;">ONLINE (Port 9999)</strong>
+            <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom: 1px solid var(--color-border-subtle);">
+              <span style="color: var(--color-text-muted);">Trạng thái Judge Server</span>
+              <strong id="juryStatusText" style="color: #10b981;">ONLINE (Port 9999)</strong>
             </div>
-            <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #1e293b;">
-              <span style="color:#94a3b8;">Hàng đợi chờ chấm</span>
-              <strong id="juryQueueText" style="color:#60a5fa;">0 jobs</strong>
+            <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom: 1px solid var(--color-border-subtle);">
+              <span style="color: var(--color-text-muted);">Hàng đợi chờ chấm</span>
+              <strong id="juryQueueText" style="color: var(--color-primary);">0 jobs</strong>
             </div>
-            <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #1e293b;">
-              <span style="color:#94a3b8;">Lỗi hệ thống (Errors/IE)</span>
-              <strong id="juryErrorsText" style="color:#e2e8f0;">0</strong>
+            <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom: 1px solid var(--color-border-subtle);">
+              <span style="color: var(--color-text-muted);">Lỗi hệ thống (Errors/IE)</span>
+              <strong id="juryErrorsText" style="color: var(--color-text);">0</strong>
             </div>
             <div style="display:flex;justify-content:space-between;padding:.5rem 0;">
-              <span style="color:#94a3b8;">Thời gian còn lại</span>
-              <strong id="juryTimeRemaining" style="color:#f59e0b;font-family:monospace;">--:--:--</strong>
+              <span style="color: var(--color-text-muted);">Thời gian còn lại</span>
+              <strong id="juryTimeRemaining" style="color: #f59e0b;font-family:monospace;">--:--:--</strong>
             </div>
           </div>
         </div>
@@ -114,7 +114,7 @@
                 </tr>
               </thead>
               <tbody id="quickProblemsTbody">
-                <tr><td colspan="4" style="text-align:center;padding:1.5rem;color:#94a3b8;">Đang tải danh sách bài...</td></tr>
+                <tr><td colspan="4" style="text-align:center;padding:1.5rem;color: var(--color-text-muted);">Đang tải danh sách bài...</td></tr>
               </tbody>
             </table>
           </div>
@@ -187,15 +187,15 @@
       const res = await ContestAdminAPI.getProblems(contestKey);
       const tbody = document.getElementById('quickProblemsTbody');
       if (!res.data || res.data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:1.5rem;color:#94a3b8;">Chưa gán bài tập nào.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:1.5rem;color: var(--color-text-muted);">Chưa gán bài tập nào.</td></tr>';
         return;
       }
       tbody.innerHTML = res.data.map(p => `
         <tr>
-          <td style="font-family:monospace;font-weight:800;color:#60a5fa;">${p.prefix}</td>
-          <td><strong style="color:#fff;">${p.name}</strong> <span style="font-size:.72rem;color:#94a3b8;">(${p.code})</span></td>
+          <td style="font-family:monospace;font-weight:800;color: var(--color-primary);">${p.prefix}</td>
+          <td><strong style="color: #fff;">${p.name}</strong> <span style="font-size:.72rem;color: var(--color-text-muted);">(${p.code})</span></td>
           <td style="text-align:center;font-weight:700;">${p.points}</td>
-          <td style="text-align:center;font-weight:700;color:#10b981;">${p.solved_count}</td>
+          <td style="text-align:center;font-weight:700;color: #10b981;">${p.solved_count}</td>
         </tr>
       `).join('');
     }

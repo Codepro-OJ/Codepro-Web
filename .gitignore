@@ -12,6 +12,8 @@ storage/backups/frontend_js_original/
 .local-s3.env
 !.env.example
 secrets/
+# Code đọc secret, không chứa secret.
+!security/infrastructure_security/secrets/
 *.pem
 *.key
 *.cert
@@ -47,8 +49,11 @@ config/admin_ip_whitelist.json
 node_modules/
 apps/client/dist/
 dist-vercel/
+frontend/dist/
 .vercel/
 frontend/downloads/*.exe
+frontend/downloads/*.dmg
+frontend/downloads/*.deb
 frontend/downloads/*.blockmap
 frontend/downloads/client-manifest.json
 staticfiles/

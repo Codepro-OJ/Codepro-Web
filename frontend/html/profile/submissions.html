@@ -23,16 +23,16 @@
       align-items: center;
     }
     .filter-input, .filter-select {
-      background: #0f172a;
+      background: var(--color-bg-secondary);
       border: 1px solid var(--profile-border);
-      color: #f8fafc;
+      color: var(--color-text);
       padding: 0.5rem 0.85rem;
       border-radius: 6px;
       font-size: 0.85rem;
       outline: none;
     }
     .filter-input:focus, .filter-select:focus {
-      border-color: #3b82f6;
+      border-color: var(--color-primary);
     }
     .pagination-bar {
       display: flex;
@@ -43,15 +43,15 @@
       color: var(--profile-muted);
     }
     .page-btn {
-      background: #1e293b;
+      background: var(--color-card);
       border: 1px solid var(--profile-border);
-      color: #f8fafc;
+      color: var(--color-text);
       padding: 0.4rem 0.9rem;
       border-radius: 6px;
       cursor: pointer;
       font-size: 0.85rem;
     }
-    .page-btn:hover { background: #334155; }
+    .page-btn:hover { background: var(--color-surface-hover); }
     .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   </style>
   <link rel="stylesheet" href="/frontend/css/global/theme.css">
@@ -64,13 +64,13 @@
 
   <main class="profile-container">
     <div id="profileHeaderContainer">
-      <div style="text-align: center; color: #94a3b8; padding: 3rem;">Đang tải thông tin hồ sơ...</div>
+      <div style="text-align: center; color: var(--color-text-muted); padding: 3rem;">Đang tải thông tin hồ sơ...</div>
     </div>
 
     <div class="profile-card">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem;">
         <h3 class="profile-card-title" style="margin: 0;"><cp-icon name="document" size="sm"></cp-icon> Lịch sử bài nộp (Submission History)</h3>
-        <span id="subsCountBadge" style="font-size: 0.85rem; color: #94a3b8;">Đang tải...</span>
+        <span id="subsCountBadge" style="font-size: 0.85rem; color: var(--color-text-muted);">Đang tải...</span>
       </div>
 
       <!-- Filters -->
@@ -116,7 +116,7 @@
             </tr>
           </thead>
           <tbody id="subsTableBody">
-            <tr><td colspan="8" style="text-align: center; color: #94a3b8; padding: 2.5rem;">Đang tải dữ liệu...</td></tr>
+            <tr><td colspan="8" style="text-align: center; color: var(--color-text-muted); padding: 2.5rem;">Đang tải dữ liệu...</td></tr>
           </tbody>
         </table>
       </div>
@@ -163,7 +163,7 @@
       if (l) params.language = l;
 
       const tbody = document.getElementById('subsTableBody');
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #94a3b8; padding: 2rem;">Đang tải danh sách bài nộp...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--color-text-muted); padding: 2rem;">Đang tải danh sách bài nộp...</td></tr>';
 
       try {
         const res = await ProfileAPI.getSubmissions(username, params);
@@ -177,7 +177,7 @@
         document.getElementById('btnNext').disabled = currentPage >= totalPages;
 
         if (list.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #94a3b8; padding: 2rem;">Không tìm thấy bài nộp nào phù hợp.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--color-text-muted); padding: 2rem;">Không tìm thấy bài nộp nào phù hợp.</td></tr>';
           return;
         }
 
@@ -191,18 +191,18 @@
 
           return `
             <tr>
-              <td><a href="/submissions/${s.id}" style="color:#38bdf8; font-weight:700; text-decoration:none;">#${s.id}</a></td>
+              <td><a href="/submissions/${s.id}" style="color: var(--color-primary); font-weight:700; text-decoration:none;">#${s.id}</a></td>
               <td>
-                <a href="/problems/${s.problem_code}" style="color:#f8fafc; font-weight:600; text-decoration:none;">
-                  <span style="font-family:monospace; color:#38bdf8;">${s.problem_code}</span> - ${s.problem_name || s.problem_code}
+                <a href="/problems/${s.problem_code}" style="color: var(--color-text); font-weight:600; text-decoration:none;">
+                  <span style="font-family:monospace; color: var(--color-primary);">${s.problem_code}</span> - ${s.problem_name || s.problem_code}
                 </a>
               </td>
-              <td style="color:#94a3b8; font-family:monospace;">${s.language}</td>
+              <td style="color: var(--color-text-muted); font-family:monospace;">${s.language}</td>
               <td><span class="verdict-pill ${vClass}">${v}</span></td>
-              <td style="font-weight:700; color:#34d399;">${s.score ?? 0}</td>
-              <td style="font-family:monospace; color:#cbd5e1;">${s.time_ms != null ? s.time_ms + ' ms' : '—'}</td>
-              <td style="font-family:monospace; color:#cbd5e1;">${s.memory_kb != null ? Math.round(s.memory_kb / 1024) + ' MB' : '—'}</td>
-              <td style="color:#94a3b8; font-size:0.82rem;">${s.date || '—'}</td>
+              <td style="font-weight:700; color: #34d399;">${s.score ?? 0}</td>
+              <td style="font-family:monospace; color: var(--color-text-secondary);">${s.time_ms != null ? s.time_ms + ' ms' : '—'}</td>
+              <td style="font-family:monospace; color: var(--color-text-secondary);">${s.memory_kb != null ? Math.round(s.memory_kb / 1024) + ' MB' : '—'}</td>
+              <td style="color: var(--color-text-muted); font-size:0.82rem;">${s.date || '—'}</td>
             </tr>
           `;
         }).join('');

@@ -103,6 +103,10 @@ def get_statement(code):
     if os.path.exists(html_path):
         with open(html_path, 'r', encoding='utf-8', errors='ignore') as f:
             html = f.read()
+    if not markdown.strip() and not html.strip():
+        # Older problems keep their statement only in the database.
+        from backend.judge.models import Problem
+        markdown = Problem.objects.filter(code=code).values_list('description', flat=True).first() or ''
 
     return {
         'markdown': markdown,
@@ -282,17 +286,56 @@ def import_zip_testcases(code, zip_file_bytes):
 
     return imported_count
 
-def get_checker(code):
+CHECKER_TYPES = ('standard', 'float', 'custom')
+CHECKER_LINE = re.compile(r'^checker:[ \t]*["\']?([a-z]+)["\']?[ \t]*\r?$', re.M)
+
+def get_checker_type(code):
+    """The `checker:` line of problem.yml decides. A checker file alone never does: old packages
+    contain placeholder checkers that accept every answer."""
+    path = os.path.join(get_problem_dir(code), 'problem.yml')
+    if os.path.exists(path):
+        with open(path, 'r', encoding='utf-8', errors='ignore') as f:
+            match = CHECKER_LINE.search(f.read())
+        if match and match.group(1) in CHECKER_TYPES:
+            return match.group(1)
+    return 'standard'
+
+def set_checker_type(code, checker_type):
+    if checker_type not in CHECKER_TYPES:
+        raise ValueError('Loại checker không hợp lệ')
+    if checker_type == 'custom' and not get_checker(code)['code'].strip():
+        raise ValueError('Chưa có mã nguồn checker')
     base_dir = get_problem_dir(code)
-    chk_dir = os.path.join(base_dir, 'checkers')
-    for f in ['checker.cpp', 'checker.py', 'custom.cpp']:
-        p = os.path.join(chk_dir, f)
-        if os.path.exists(p):
-            with open(p, 'r', encoding='utf-8', errors='ignore') as fl:
-                return {'type': 'custom', 'filename': f, 'code': fl.read()}
-    return {'type': 'standard', 'filename': 'standard', 'code': '// Standard White-space Agnostic Checker\n'}
+    os.makedirs(base_dir, exist_ok=True)
+    path = os.path.join(base_dir, 'problem.yml')
+    text = f'code: {code}\n'
+    if os.path.exists(path):
+        with open(path, 'r', encoding='utf-8', newline='') as f:
+            text = f.read()
+    line = f'checker: {checker_type}'
+    if CHECKER_LINE.search(text):
+        text = CHECKER_LINE.sub(line, text, count=1)
+    else:
+        text = f'{text.rstrip()}\n{line}\n'
+    with open(path + '.tmp', 'w', encoding='utf-8', newline='') as f:
+        f.write(text)
+    os.replace(path + '.tmp', path)
+
+def get_checker(code):
+    """Active checker type, plus the custom source if one is saved (even while inactive)."""
+    result = {'type': get_checker_type(code), 'filename': 'checker.cpp', 'code': ''}
+    chk_dir = os.path.join(get_problem_dir(code), 'checkers')
+    paths = [os.path.join(chk_dir, f) for f in ('checker.cpp', 'checker.py', 'custom.cpp')]
+    existing = [p for p in paths if os.path.exists(p)]
+    if existing:
+        p = max(existing, key=os.path.getmtime)
+        with open(p, 'r', encoding='utf-8', errors='ignore') as fl:
+            result.update(filename=os.path.basename(p), code=fl.read())
+    return result
 
 def save_checker(code, content, filename='checker.cpp'):
+    if not content.strip() or (filename.endswith('.cpp') and not re.search(r'\bmain\s*\(', content)):
+        raise ValueError('Checker tùy biến cần mã nguồn có hàm main()')
     filename = _safe_component(filename)
     if not filename.endswith(('.cpp', '.py')):
         raise ValueError('Tên checker không hợp lệ')
@@ -307,11 +350,13 @@ def save_checker(code, content, filename='checker.cpp'):
 def get_validator(code):
     base_dir = get_problem_dir(code)
     val_dir = os.path.join(base_dir, 'validators')
-    for f in ['validator.cpp', 'validator.py']:
-        p = os.path.join(val_dir, f)
-        if os.path.exists(p):
-            with open(p, 'r', encoding='utf-8', errors='ignore') as fl:
-                return {'type': 'custom', 'filename': f, 'code': fl.read()}
+    paths = [os.path.join(val_dir, f) for f in ('validator.cpp', 'validator.py')]
+    existing = [p for p in paths if os.path.exists(p)]
+    if existing:
+        # Both files can exist after a language change; the last one saved is current.
+        p = max(existing, key=os.path.getmtime)
+        with open(p, 'r', encoding='utf-8', errors='ignore') as fl:
+            return {'type': 'custom', 'filename': os.path.basename(p), 'code': fl.read()}
     return {'type': 'standard', 'filename': 'standard', 'code': '// Standard Non-empty Validator\n'}
 
 def save_validator(code, content, filename='validator.cpp'):
@@ -387,7 +432,8 @@ def check_publish_readiness(code):
     checklist = [
         {'id': 'statement', 'name': 'Đề bài (Statement)', 'ok': has_stmt, 'desc': 'Đã có mô tả, input/output và ví dụ'},
         {'id': 'testcases', 'name': 'Bộ testcase (Cases)', 'ok': has_cases, 'desc': f'Có {len(cases)} testcase'},
-        {'id': 'checker', 'name': 'Checker kiểm tra', 'ok': True, 'desc': 'Standard White-space agnostic checker'},
+        {'id': 'checker', 'name': 'Checker kiểm tra', 'ok': True, 'desc': {'standard': 'So khớp từng từ, bỏ qua khoảng trắng', 'float': 'So khớp số thực, sai số 10^-6',
+                  'custom': 'Checker tùy biến của bài'}[get_checker_type(code)]},
         {'id': 'solution', 'name': 'Solution mẫu (Official Solution)', 'ok': has_sol, 'desc': f'Đã upload {len(solutions)} solution'}
     ]
 

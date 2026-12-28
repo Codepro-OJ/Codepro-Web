@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from rest_framework.test import APIClient
 
-from backend.judge.models import Problem
+from backend.judge.models import Language, Problem, Profile, Submission
 
 
 class ProblemVisibilityTests(TestCase):
@@ -44,9 +44,37 @@ class ProblemVisibilityTests(TestCase):
         self.assertTrue(self.problem.is_public)
         self.assertEqual(self.public_api.get('/api/v2/problems').data['data']['objects'][0]['code'], self.problem.code)
 
+    def test_list_reports_real_acceptance_rate(self):
+        language = Language.objects.create(key='RATE', name='Rate', short_name='Rate', common_name='Rate')
+        solver = Profile.objects.create(user=User.objects.create_user('rate_solver'))
+        for result in ('WA', 'AC', 'AC', 'TLE'):
+            Submission.objects.create(user=solver, problem=self.problem, language=language, source='x', result=result)
+        Problem.objects.create(code='NO_SUBMISSIONS', name='None', description='', status='published', is_public=True)
+        rates = {item['code']: item['ac_rate'] for item in self.public_api.get('/api/v2/problems').data['data']['objects']}
+        self.assertEqual(rates, {'VISIBILITY_TEST': 25.0, 'NO_SUBMISSIONS': None})
+
     def test_nonstaff_cannot_change_visibility(self):
         user_api = APIClient()
         user_api.force_authenticate(user=User.objects.create_user('ordinary_user'))
         self.assertEqual(user_api.post('/api/v1/problems/VISIBILITY_TEST/unpublish').status_code, 403)
         self.problem.refresh_from_db()
         self.assertTrue(self.problem.is_public)
+
+    def test_only_admin_can_submit_hidden_problem(self):
+        self.problem.is_public = False
+        self.problem.status = 'ready'
+        self.problem.save(update_fields=['is_public', 'status'])
+        Profile.objects.create(user=self.staff)
+        regular = User.objects.create_user('hidden_regular')
+        Profile.objects.create(user=regular)
+        Language.objects.create(key='PY3', name='Python 3', short_name='Python',
+                                common_name='Python', is_active=True)
+        payload = {'problem': self.problem.code, 'language': 'PY3', 'source': 'print(1)'}
+        regular_api = APIClient()
+        regular_api.force_authenticate(user=regular)
+
+        self.assertEqual(regular_api.get('/api/v2/problem/VISIBILITY_TEST').status_code, 403)
+        self.assertEqual(regular_api.post('/api/v2/submit', payload).status_code, 403)
+        self.assertEqual(self.staff_api.get('/api/v2/problem/VISIBILITY_TEST').status_code, 200)
+        with patch('backend.api.v2.views.grade_submission'):
+            self.assertEqual(self.staff_api.post('/api/v2/submit', payload).status_code, 201)

@@ -26,10 +26,10 @@
   <main class="org-container">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1.25rem;">
       <div>
-        <h1 style="font-size:2rem;font-weight:800;color:var(--color-text, #f8fafc);margin:0;display:flex;align-items:center;gap:.6rem;letter-spacing:-0.02em;">
+        <h1 style="font-size:2rem;font-weight:800;color: var(--color-text, var(--color-text));margin:0;display:flex;align-items:center;gap:.6rem;letter-spacing:-0.02em;">
           🏛️ Tổ Chức &amp; Cộng Đồng Thuật Toán
         </h1>
-        <p style="color:var(--color-text-muted, #94a3b8);font-size:.92rem;margin-top:6px;line-height:1.5;">
+        <p style="color: var(--color-text-muted, var(--color-text-muted));font-size:.92rem;margin-top:6px;line-height:1.5;">
           Khám phá các tổ chức chuyên môn, trường chuyên, câu lạc bộ lập trình thi đấu và kỳ thi Olympic Tin học.
         </p>
       </div>
@@ -44,19 +44,19 @@
 
     <!-- Organizations Grid -->
     <div id="orgsGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(340px, 1fr));gap:1.5rem;">
-      <div style="text-align:center;padding:3rem;color:var(--color-text-muted, #94a3b8);grid-column:1/-1;">Đang tải danh sách tổ chức...</div>
+      <div style="text-align:center;padding:3rem;color: var(--color-text-muted, var(--color-text-muted));grid-column:1/-1;">Đang tải danh sách tổ chức...</div>
     </div>
   </main>
 
   <!-- Modal Tạo Tổ Chức Mới (Dành cho Giáo viên & Admin) -->
   <div class="org-modal-overlay" id="createOrgModal">
     <div class="org-modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;border-bottom:1px solid var(--color-border-subtle, #1e293b);padding-bottom:.75rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;border-bottom: 1px solid var(--color-border-subtle, var(--color-border-subtle));padding-bottom:.75rem;">
         <div>
-          <h3 style="margin:0;color:var(--color-text, #fff);font-size:1.2rem;">🏛️ Khởi Tạo Tổ Chức Mới</h3>
-          <div style="font-size:.78rem;color:var(--color-text-muted, #94a3b8);margin-top:2px;">Dành riêng cho Giáo viên (Teacher) và Quản trị viên hệ thống</div>
+          <h3 style="margin:0;color: var(--color-text, #fff);font-size:1.2rem;">🏛️ Khởi Tạo Tổ Chức Mới</h3>
+          <div style="font-size:.78rem;color: var(--color-text-muted, var(--color-text-muted));margin-top:2px;">Dành riêng cho Giáo viên (Teacher) và Quản trị viên hệ thống</div>
         </div>
-        <button type="button" onclick="closeCreateOrgModal()" style="background:none;border:none;color:var(--color-text-muted, #94a3b8);font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px;">&times;</button>
+        <button type="button" onclick="closeCreateOrgModal()" style="background: none;border: none;color: var(--color-text-muted, var(--color-text-muted));font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px;">&times;</button>
       </div>
       <form onsubmit="event.preventDefault(); submitCreateOrg();">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
@@ -84,12 +84,12 @@
           <textarea id="new_org_desc" class="org-admin-textarea" style="height:75px;resize:vertical;" placeholder="Giới thiệu về mục tiêu hoạt động, thành viên và các kỳ thi..."></textarea>
         </div>
         <div style="margin-bottom:1.25rem;">
-          <label style="display:flex;align-items:center;gap:.6rem;color:var(--color-text-secondary, #cbd5e1);font-size:.85rem;cursor:pointer;">
-            <input type="checkbox" id="new_org_is_open" checked style="width:16px;height:16px;accent-color:#2563eb;">
+          <label style="display:flex;align-items:center;gap:.6rem;color: var(--color-text-secondary, var(--color-text-secondary));font-size:.85rem;cursor:pointer;">
+            <input type="checkbox" id="new_org_is_open" checked style="width:16px;height:16px;accent-color:var(--color-primary);">
             <span><strong>Mở đăng ký tự do:</strong> Người dùng có thể bấm tham gia ngay không cần chờ duyệt</span>
           </label>
         </div>
-        <div style="display:flex;justify-content:flex-end;gap:.75rem;border-top:1px solid var(--color-border-subtle, #1e293b);padding-top:1rem;">
+        <div style="display:flex;justify-content:flex-end;gap:.75rem;border-top: 1px solid var(--color-border-subtle, var(--color-border-subtle));padding-top:1rem;">
           <button type="button" onclick="closeCreateOrgModal()" class="btn-org-outline">Hủy</button>
           <button type="submit" id="btnSubmitNewOrg" class="btn-org-cta">Xác nhận tạo tổ chức</button>
         </div>
@@ -204,15 +204,15 @@
 
     async function loadOrgs(query = '') {
       const grid = document.getElementById('orgsGrid');
-      grid.innerHTML = '<div style="text-align:center;padding:3rem;color:var(--color-text-muted);grid-column:1/-1;">Đang tải danh sách tổ chức...</div>';
+      grid.innerHTML = '<div style="text-align:center;padding:3rem;color: var(--color-text-muted);grid-column:1/-1;">Đang tải danh sách tổ chức...</div>';
       
       try {
         const res = await OrgAPI.listOrgs(query);
         if (!res.data || res.data.length === 0) {
           grid.innerHTML = `
-            <div style="text-align:center;padding:3.5rem 1rem;color:var(--color-text-muted);grid-column:1/-1;background:var(--color-surface);border:1px dashed var(--color-card-border);border-radius:12px;">
+            <div style="text-align:center;padding:3.5rem 1rem;color: var(--color-text-muted);grid-column:1/-1;background: var(--color-surface);border: 1px dashed var(--color-card-border);border-radius:12px;">
               <div style="font-size:2rem;margin-bottom:0.5rem;">🔍</div>
-              <div style="font-weight:600;font-size:1rem;color:var(--color-text);">Không tìm thấy tổ chức nào phù hợp</div>
+              <div style="font-weight:600;font-size:1rem;color: var(--color-text);">Không tìm thấy tổ chức nào phù hợp</div>
               <p style="font-size:0.85rem;margin-top:0.35rem;">Thử tìm kiếm với từ khóa khác hoặc xóa bộ lọc.</p>
             </div>
           `;
@@ -220,11 +220,12 @@
         }
 
         grid.innerHTML = res.data.map(org => {
-          const initial = (org.short_name || org.name || 'O').charAt(0).toUpperCase();
+          // Lands inside a JS string in an onerror attribute: drop quotes/backslashes before HTML-escaping.
+          const initial = escapeHtml((org.short_name || org.name || 'O').charAt(0).toUpperCase().replace(/['"\\]/g, '')) || 'O';
           const orgName = escapeHtml(org.name || '');
           const shortName = escapeHtml(org.short_name || org.name || '');
           const desc = escapeHtml(org.about || org.description || 'Cộng đồng chuyên môn và thuật toán thi đấu trên CodeProOJ.');
-          const logoSrc = org.logo || '/frontend/assets/icons/org-default.svg';
+          const logoSrc = escapeHtml(org.logo || '/frontend/assets/icons/org-default.svg');
 
           return `
             <div class="org-card">
@@ -233,7 +234,7 @@
                   <div class="org-card-logo">
                     <img src="${logoSrc}" 
                          alt="${orgName}" 
-                         onerror="this.onerror=null; this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.4rem;color:#38bdf8;background:linear-gradient(135deg,#1e293b,#0f172a);\\'>${initial}</div>';" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.4rem;color: var(--color-primary);background: linear-gradient(135deg,var(--color-card),var(--color-bg-secondary));\\'>${initial}</div>';" 
                          loading="lazy">
                   </div>
                   <div style="flex:1;min-width:0;">
@@ -275,7 +276,7 @@
         }).join('');
       } catch (err) {
         grid.innerHTML = `
-          <div style="text-align:center;padding:3rem;color:#ef4444;grid-column:1/-1;">
+          <div style="text-align:center;padding:3rem;color: #ef4444;grid-column:1/-1;">
             <p>Lỗi kết nối máy chủ khi tải danh sách tổ chức: ${escapeHtml(err.message)}</p>
             <button onclick="loadOrgs()" class="btn-org-outline" style="margin-top:0.75rem;cursor:pointer;">Thử lại</button>
           </div>

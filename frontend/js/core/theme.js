@@ -21,7 +21,8 @@
     if (saved && MODES.includes(saved)) {
       return saved;
     }
-    return 'auto';
+    // Light is the default; users can still choose dark or auto.
+    return 'light';
   }
 
   function getResolvedTheme() {
@@ -49,7 +50,7 @@
       metaThemeColor.name = 'theme-color';
       document.head.appendChild(metaThemeColor);
     }
-    metaThemeColor.content = resolved === 'light' ? '#ffffff' : '#0b0f19';
+    metaThemeColor.content = '#12263f';
 
     updateToggleButtons();
 

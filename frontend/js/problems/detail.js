@@ -38,7 +38,11 @@
   /* ── Fetch Problem Data ─────────────────────────────────── */
   async function fetchProblem() {
     try {
-      const resp = await fetch(`${API}/api/v2/problem/${encodeURIComponent(CODE)}`);
+      const token = (typeof Auth !== 'undefined' && Auth.getToken()) || localStorage.getItem('token');
+      const resp = await fetch(`${API}/api/v2/problem/${encodeURIComponent(CODE)}`, {
+        credentials: 'include',
+        headers: token ? { Authorization: `Token ${token}` } : {}
+      });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const json = await resp.json();
       currentProblem = json?.data?.object;
@@ -48,12 +52,7 @@
       renderStatement(currentProblem);
       fetchSubmissions();
     } catch (err) {
-      document.getElementById('statementBody').innerHTML = `
-        <div style="text-align:center;padding:3rem;color:#ef4444;">
-          <h3>⚠ Lỗi tải bài toán</h3>
-          <p>${err.message}</p>
-        </div>
-      `;
+      document.getElementById('statementBody').textContent = `⚠ Lỗi tải bài toán: ${err.message}`;
     }
   }
 
@@ -145,14 +144,15 @@
     if (!body) return;
 
     if (!desc.trim()) {
-      body.innerHTML = '<p style="color:var(--color-text-muted);">Bài toán chưa có mô tả chi tiết.</p>';
+      body.innerHTML = '<p style="color: var(--color-text-muted);">Bài toán chưa có mô tả chi tiết.</p>';
       return;
     }
 
-    if (typeof marked !== 'undefined') {
-      body.innerHTML = marked.parse(desc);
+    if (typeof marked !== 'undefined' && window.DOMPurify) {
+      body.innerHTML = window.DOMPurify.sanitize(marked.parse(desc), { USE_PROFILES: { html: true } });
     } else {
-      body.innerHTML = `<p>${desc.replace(/\\n/g, '<br>')}</p>`;
+      body.textContent = desc;
+      body.style.whiteSpace = 'pre-wrap';
     }
 
     formatExampleBlocks(body);
@@ -242,14 +242,14 @@
 
     return `
       <tr>
-        <td><a href="/submissions/${s.id}" style="color:#60a5fa;font-family:monospace;font-weight:700;">#${s.id}</a></td>
-        ${showUser ? `<td><a href="/profile/${s.user}" style="color:#cbd5e1;font-weight:600;">${s.user}</a></td>` : ''}
+        <td><a href="/submissions/${s.id}" style="color: var(--color-primary);font-family:monospace;font-weight:700;">#${s.id}</a></td>
+        ${showUser ? `<td><a href="/profile/${s.user}" style="color: var(--color-text-secondary);font-weight:600;">${s.user}</a></td>` : ''}
         <td><span class="vb ${vClass}">${s.result || 'Pending'}</span></td>
-        <td style="font-weight:700;color:${isAC ? '#34d399' : '#f87171'};">${s.points != null ? s.points : '—'}</td>
-        <td style="font-family:monospace;color:#94a3b8;">${timeMs}</td>
-        <td style="font-family:monospace;color:#94a3b8;">${memMB}</td>
-        <td><span style="font-family:monospace;font-size:.78rem;background:rgba(255,255,255,.05);padding:.15rem .45rem;border-radius:4px;">${s.language}</span></td>
-        <td style="color:#64748b;font-size:.78rem;">${dateStr}</td>
+        <td style="font-weight:700;color: ${isAC ? '#34d399' : '#f87171'};">${s.points != null ? s.points : '—'}</td>
+        <td style="font-family:monospace;color: var(--color-text-muted);">${timeMs}</td>
+        <td style="font-family:monospace;color: var(--color-text-muted);">${memMB}</td>
+        <td><span style="font-family:monospace;font-size:.78rem;background: rgba(255,255,255,.05);padding:.15rem .45rem;border-radius:4px;">${s.language}</span></td>
+        <td style="color: var(--color-text-dim);font-size:.78rem;">${dateStr}</td>
         <td style="text-align:center;white-space:nowrap;">
           <button class="btn-sub-act btn-sub-code" onclick="viewSource(${s.id})" title="Xem mã nguồn đã nộp">
             <cp-icon name="code" size="xs"></cp-icon> Mã nguồn
@@ -266,7 +266,7 @@
     if (!CURRENT_USER) {
       const tbody = document.getElementById('mySubsTbody');
       if (tbody) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:3rem;color:var(--color-text-muted);">Vui lòng <a href="/frontend/html/auth/login.html" style="color:var(--color-primary,#3b82f6);text-decoration:underline;">đăng nhập</a> để xem lịch sử nộp bài của bạn.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:3rem;color: var(--color-text-muted);">Vui lòng <a href="/frontend/html/auth/login.html" style="color: var(--color-primary,var(--color-primary));text-decoration:underline;">đăng nhập</a> để xem lịch sử nộp bài của bạn.</td></tr>`;
       }
       return;
     }
@@ -274,7 +274,7 @@
     const tbody = document.getElementById('mySubsTbody');
     if (!tbody) return;
     if (!mySubs.length) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:3rem;color:var(--color-text-muted);">Bạn chưa có bài nộp nào cho bài toán này.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:3rem;color: var(--color-text-muted);">Bạn chưa có bài nộp nào cho bài toán này.</td></tr>`;
       return;
     }
     tbody.innerHTML = mySubs.map(s => renderSubRow(s, false)).join('');
@@ -284,7 +284,7 @@
     const tbody = document.getElementById('allSubsTbody');
     if (!tbody) return;
     if (!allSubmissions.length) {
-      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:3rem;color:var(--color-text-muted);">Chưa có bài nộp nào trong hệ thống.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:3rem;color: var(--color-text-muted);">Chưa có bài nộp nào trong hệ thống.</td></tr>`;
       return;
     }
     tbody.innerHTML = allSubmissions.slice(0, 50).map(s => renderSubRow(s, true)).join('');
@@ -321,11 +321,11 @@
         return `
           <div>
             <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:3px;">
-              <span style="font-family:monospace;color:#cbd5e1;">${lang}</span>
-              <span style="color:#94a3b8;">${count} (${pct}%)</span>
+              <span style="font-family:monospace;color: var(--color-text-secondary);">${lang}</span>
+              <span style="color: var(--color-text-muted);">${count} (${pct}%)</span>
             </div>
-            <div style="background:rgba(255,255,255,.06);height:6px;border-radius:3px;overflow:hidden;">
-              <div style="background:#3b82f6;width:${pct}%;height:100%;"></div>
+            <div style="background: rgba(255,255,255,.06);height:6px;border-radius:3px;overflow:hidden;">
+              <div style="background: var(--color-primary);width:${pct}%;height:100%;"></div>
             </div>
           </div>
         `;
@@ -344,9 +344,9 @@
       statVerdicts.innerHTML = Object.entries(verCounts).map(([ver, count]) => {
         const vClass = `vb-${ver}`;
         return `
-          <div style="background:rgba(255,255,255,.04);border:1px solid var(--color-border);padding:.4rem .8rem;border-radius:6px;display:flex;align-items:center;gap:.5rem;">
+          <div style="background: rgba(255,255,255,.04);border: 1px solid var(--color-border);padding:.4rem .8rem;border-radius:6px;display:flex;align-items:center;gap:.5rem;">
             <span class="vb ${vClass}">${ver}</span>
-            <strong style="color:#fff;font-size:.85rem;">${count}</strong>
+            <strong style="color: #fff;font-size:.85rem;">${count}</strong>
           </div>
         `;
       }).join('');
@@ -414,7 +414,7 @@
 
     titleEl.textContent = `Mã nguồn bài nộp #${subId}`;
     subTitleEl.textContent = 'Đang tải mã nguồn từ máy chủ...';
-    metaEl.innerHTML = `<span style="color:#94a3b8;"><div class="spinner-sm" style="display:inline-block;vertical-align:middle;margin-right:6px;"></div>Đang tải thông tin bài nộp...</span>`;
+    metaEl.innerHTML = `<span style="color: var(--color-text-muted);"><div class="spinner-sm" style="display:inline-block;vertical-align:middle;margin-right:6px;"></div>Đang tải thông tin bài nộp...</span>`;
     codeEl.textContent = '// Đang tải mã nguồn...';
     if (linkEl) linkEl.href = `/submissions/${subId}`;
     modal.style.display = 'flex';
@@ -440,10 +440,10 @@
 
       metaEl.innerHTML = `
         <span class="vb ${vClass}">${s.result || 'Pending'}</span>
-        <span style="color:${isAC ? '#34d399' : '#f87171'};font-weight:700;">${s.points != null ? s.points : 0} điểm</span>
-        <span style="color:#94a3b8;">Thời gian: <strong style="color:#f59e0b;">${timeMs}</strong></span>
-        <span style="color:#94a3b8;">Bộ nhớ: <strong style="color:#a78bfa;">${memMB}</strong></span>
-        <span style="color:#94a3b8;">Ngôn ngữ: <strong style="color:#60a5fa;">${s.language || '—'}</strong></span>
+        <span style="color: ${isAC ? '#34d399' : '#f87171'};font-weight:700;">${s.points != null ? s.points : 0} điểm</span>
+        <span style="color: var(--color-text-muted);">Thời gian: <strong style="color: #f59e0b;">${timeMs}</strong></span>
+        <span style="color: var(--color-text-muted);">Bộ nhớ: <strong style="color: var(--color-accent);">${memMB}</strong></span>
+        <span style="color: var(--color-text-muted);">Ngôn ngữ: <strong style="color: var(--color-primary);">${s.language || '—'}</strong></span>
       `;
 
       codeEl.textContent = currentSourceText || '// Bài nộp không có mã nguồn hoặc mã nguồn rỗng.';
@@ -468,9 +468,9 @@
 
     titleEl.textContent = `Chi tiết kết quả bài nộp #${subId}`;
     subTitleEl.textContent = 'Đang tải dữ liệu từ máy chủ...';
-    summaryEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:1rem;color:#94a3b8;"><div class="spinner-sm" style="display:inline-block;vertical-align:middle;margin-right:6px;"></div> Đang tải kết quả...</div>`;
+    summaryEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:1rem;color: var(--color-text-muted);"><div class="spinner-sm" style="display:inline-block;vertical-align:middle;margin-right:6px;"></div> Đang tải kết quả...</div>`;
     errorBox.style.display = 'none';
-    casesTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color:#94a3b8;">Đang tải danh sách test cases...</td></tr>`;
+    casesTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color: var(--color-text-muted);">Đang tải danh sách test cases...</td></tr>`;
     if (linkEl) linkEl.href = `/submissions/${subId}`;
     modal.style.display = 'flex';
 
@@ -480,7 +480,7 @@
       const s = data.data ? data.data.object : (data.object || data);
 
       if (!s) {
-        casesTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color:#f87171;">Không thể tải bài nộp này.</td></tr>`;
+        casesTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color: #f87171;">Không thể tải bài nộp này.</td></tr>`;
         return;
       }
 
@@ -495,25 +495,25 @@
 
       // Summary cards
       summaryEl.innerHTML = `
-        <div style="background:rgba(255,255,255,.04);border:1px solid var(--color-border);border-radius:8px;padding:.75rem;text-align:center;">
-          <div style="font-size:.75rem;color:#94a3b8;margin-bottom:.3rem;">Phán quyết</div>
+        <div style="background: rgba(255,255,255,.04);border: 1px solid var(--color-border);border-radius:8px;padding:.75rem;text-align:center;">
+          <div style="font-size:.75rem;color: var(--color-text-muted);margin-bottom:.3rem;">Phán quyết</div>
           <span class="vb ${vClass}" style="font-size:.85rem;padding:.2rem .7rem;">${s.result || 'Pending'}</span>
         </div>
-        <div style="background:rgba(255,255,255,.04);border:1px solid var(--color-border);border-radius:8px;padding:.75rem;text-align:center;">
-          <div style="font-size:.75rem;color:#94a3b8;margin-bottom:.3rem;">Điểm số</div>
-          <div style="font-size:1.25rem;font-weight:800;color:${isAC ? '#34d399' : '#f87171'};">${points}đ</div>
+        <div style="background: rgba(255,255,255,.04);border: 1px solid var(--color-border);border-radius:8px;padding:.75rem;text-align:center;">
+          <div style="font-size:.75rem;color: var(--color-text-muted);margin-bottom:.3rem;">Điểm số</div>
+          <div style="font-size:1.25rem;font-weight:800;color: ${isAC ? '#34d399' : '#f87171'};">${points}đ</div>
         </div>
-        <div style="background:rgba(255,255,255,.04);border:1px solid var(--color-border);border-radius:8px;padding:.75rem;text-align:center;">
-          <div style="font-size:.75rem;color:#94a3b8;margin-bottom:.3rem;">Thời gian</div>
-          <div style="font-size:1.05rem;font-weight:700;color:#f59e0b;font-family:monospace;">${timeMs}</div>
+        <div style="background: rgba(255,255,255,.04);border: 1px solid var(--color-border);border-radius:8px;padding:.75rem;text-align:center;">
+          <div style="font-size:.75rem;color: var(--color-text-muted);margin-bottom:.3rem;">Thời gian</div>
+          <div style="font-size:1.05rem;font-weight:700;color: #f59e0b;font-family:monospace;">${timeMs}</div>
         </div>
-        <div style="background:rgba(255,255,255,.04);border:1px solid var(--color-border);border-radius:8px;padding:.75rem;text-align:center;">
-          <div style="font-size:.75rem;color:#94a3b8;margin-bottom:.3rem;">Bộ nhớ</div>
-          <div style="font-size:1.05rem;font-weight:700;color:#a78bfa;font-family:monospace;">${memMB}</div>
+        <div style="background: rgba(255,255,255,.04);border: 1px solid var(--color-border);border-radius:8px;padding:.75rem;text-align:center;">
+          <div style="font-size:.75rem;color: var(--color-text-muted);margin-bottom:.3rem;">Bộ nhớ</div>
+          <div style="font-size:1.05rem;font-weight:700;color: var(--color-accent);font-family:monospace;">${memMB}</div>
         </div>
-        <div style="background:rgba(255,255,255,.04);border:1px solid var(--color-border);border-radius:8px;padding:.75rem;text-align:center;">
-          <div style="font-size:.75rem;color:#94a3b8;margin-bottom:.3rem;">Ngôn ngữ</div>
-          <div style="font-size:.95rem;font-weight:700;color:#60a5fa;font-family:monospace;">${s.language || '—'}</div>
+        <div style="background: rgba(255,255,255,.04);border: 1px solid var(--color-border);border-radius:8px;padding:.75rem;text-align:center;">
+          <div style="font-size:.75rem;color: var(--color-text-muted);margin-bottom:.3rem;">Ngôn ngữ</div>
+          <div style="font-size:.95rem;font-weight:700;color: var(--color-primary);font-family:monospace;">${s.language || '—'}</div>
         </div>
       `;
 
@@ -530,7 +530,7 @@
       countEl.textContent = cases.length;
 
       if (!cases.length) {
-        casesTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color:#94a3b8;">Không có dữ liệu test cases chi tiết cho bài nộp này.</td></tr>`;
+        casesTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color: var(--color-text-muted);">Không có dữ liệu test cases chi tiết cho bài nộp này.</td></tr>`;
       } else {
         casesTbody.innerHTML = cases.map(tc => {
           const cAC = tc.status === 'AC';
@@ -543,19 +543,19 @@
 
           return `
             <tr>
-              <td style="text-align:center;font-weight:700;font-family:monospace;color:#94a3b8;">#${tc.case}</td>
+              <td style="text-align:center;font-weight:700;font-family:monospace;color: var(--color-text-muted);">#${tc.case}</td>
               <td><span class="vb ${tcClass}">${tc.status}</span></td>
-              <td style="font-weight:600;color:${cAC ? '#34d399' : '#f87171'};">${pts} / ${totalPts}</td>
-              <td style="font-family:monospace;color:#cbd5e1;">${tcTime}</td>
-              <td style="font-family:monospace;color:#cbd5e1;">${tcMem}</td>
-              <td style="color:#94a3b8;font-size:.82rem;">${fb}</td>
+              <td style="font-weight:600;color: ${cAC ? '#34d399' : '#f87171'};">${pts} / ${totalPts}</td>
+              <td style="font-family:monospace;color: var(--color-text-secondary);">${tcTime}</td>
+              <td style="font-family:monospace;color: var(--color-text-secondary);">${tcMem}</td>
+              <td style="color: var(--color-text-muted);font-size:.82rem;">${fb}</td>
             </tr>
           `;
         }).join('');
       }
     } catch (err) {
       console.error('Error fetching submission result:', err);
-      casesTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color:#f87171;">Lỗi kết nối khi tải chi tiết kết quả.</td></tr>`;
+      casesTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color: #f87171;">Lỗi kết nối khi tải chi tiết kết quả.</td></tr>`;
     }
   };
 

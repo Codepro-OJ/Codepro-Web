@@ -1,0 +1,36 @@
+.sc-red::after { background: #ef4444; }
+.sc-yellow::after { background: #f59e0b; }
+.sc-purple::after { background: var(--color-accent); }
+.sc-cyan::after { background: #06b6d4; }
+
+.badge-attack-ddos { background: rgba(239, 68, 68, 0.2); color: var(--color-danger); border: 1px solid rgba(239, 68, 68, 0.4); }
+.badge-attack-bot { background: color-mix(in srgb, var(--color-accent) 20%, transparent); color: var(--color-accent); border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); }
+.badge-attack-probe { background: rgba(245, 158, 11, 0.2); color: var(--color-warning); border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge-attack-fakeip { background: rgba(236, 72, 153, 0.2); color: var(--color-accent); border: 1px solid rgba(236, 72, 153, 0.4); }
+.badge-attack-warn { background: rgba(148, 163, 184, 0.15); color: var(--color-text-secondary); border: 1px solid rgba(148, 163, 184, 0.3); }
+
+.mode-btn {
+  flex: 1; min-width: 140px; padding: 1rem; border-radius: 10px; border: 1px solid var(--color-border-subtle); background: var(--color-bg-secondary);
+  cursor: pointer; text-align: left; transition: all 0.2s ease;
+}
+.mode-btn:hover { border-color: var(--color-primary); transform: translateY(-2px); }
+.mode-btn.active-normal { border-color: #10b981; background: rgba(16, 185, 129, 0.1); box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
+.mode-btn.active-high { border-color: #f59e0b; background: rgba(245, 158, 11, 0.1); box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); }
+.mode-btn.active-under_attack { border-color: #ef4444; background: rgba(239, 68, 68, 0.15); box-shadow: 0 0 20px rgba(239, 68, 68, 0.3); }
+
+.status-beacon {
+  width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+}
+.beacon-green { background: #10b981; box-shadow: 0 0 8px #10b981; animation: pulse-green 1.5s infinite; }
+.beacon-yellow { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; animation: pulse-yellow 1.5s infinite; }
+.beacon-red { background: #ef4444; box-shadow: 0 0 12px #ef4444; animation: pulse-red 1s infinite; }
+
+@keyframes pulse-green { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+@keyframes pulse-yellow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+@keyframes pulse-red { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(1.4); } }
+
+.ctrl-input {
+  background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; padding: 0.5rem 0.75rem; color: var(--color-text); font-size: 0.85rem; outline: none;
+}
+.ctrl-input:focus { border-color: var(--color-primary); }
+.code-badge { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem; padding: 0.15rem 0.4rem; border-radius: 4px; background: rgba(0,0,0,0.3); color: var(--color-primary); }

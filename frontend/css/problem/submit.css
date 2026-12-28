@@ -3,10 +3,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 .submit-wide-container {
-  max-width: 1540px !important;
-  width: 96% !important;
   margin: 0 auto;
-  box-sizing: border-box;
 }
 
 .tmath-submit-layout {
@@ -40,7 +37,7 @@
 .prob-title-main {
   font-size: 1.85rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--color-text);
   margin: 0;
   display: flex;
   align-items: center;
@@ -50,9 +47,9 @@
 .prob-code-badge {
   font-size: 0.85rem;
   font-weight: 800;
-  background: rgba(37, 99, 235, 0.18);
-  color: #60a5fa;
-  border: 1px solid rgba(37, 99, 235, 0.4);
+  background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
   padding: 0.2rem 0.65rem;
   border-radius: 6px;
   letter-spacing: 0.04em;
@@ -62,7 +59,7 @@
 .tmath-tabs {
   display: flex;
   gap: 0.5rem;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid var(--color-border-subtle);
   padding-bottom: 0;
   overflow-x: auto;
 }
@@ -72,7 +69,7 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.75rem 1.25rem;
-  color: #94a3b8;
+  color: var(--color-text-muted);
   text-decoration: none;
   font-size: 0.92rem;
   font-weight: 600;
@@ -82,20 +79,20 @@
 }
 
 .tmath-tab-link:hover {
-  color: #f1f5f9;
-  background: rgba(255, 255, 255, 0.02);
+  color: var(--color-text);
+  background: var(--pill-bg);
 }
 
 .tmath-tab-link.active {
-  color: #38bdf8;
+  color: var(--color-primary);
   border-bottom-color: #38bdf8;
   background: rgba(56, 189, 248, 0.05);
 }
 
 /* ── Main Submission Panel ─────────────────────────────────── */
 .submit-panel-card {
-  background: #131c31;
-  border: 1px solid #1e293b;
+  background: var(--color-card);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
@@ -103,18 +100,18 @@
 
 .submit-panel-header {
   padding: 1.15rem 1.5rem;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid var(--color-border-subtle);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--pill-bg);
 }
 
 .submit-panel-header h2 {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--color-text);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -126,7 +123,7 @@
   gap: 0.4rem;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #34d399;
+  color: var(--color-success);
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.3);
   padding: 0.2rem 0.6rem;
@@ -173,7 +170,7 @@
 .form-label {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #cbd5e1;
+  color: var(--color-text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   display: flex;
@@ -182,19 +179,19 @@
 }
 
 .input-control {
-  background: #090d16;
-  border: 1px solid #334155;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 0.7rem 0.9rem;
-  color: #f8fafc;
+  color: var(--color-text);
   font-size: 0.9rem;
   outline: none;
   transition: all 0.15s ease;
 }
 
 .input-control:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
 }
 
 /* ── Method Switcher (Editor vs Upload) ───────────────────────── */
@@ -209,8 +206,8 @@
 
 .method-pills {
   display: inline-flex;
-  background: #090d16;
-  border: 1px solid #1e293b;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 8px;
   padding: 3px;
 }
@@ -218,7 +215,7 @@
 .method-btn {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--color-text-muted);
   padding: 0.4rem 0.85rem;
   border-radius: 6px;
   font-size: 0.82rem;
@@ -228,14 +225,14 @@
 }
 
 .method-btn.active {
-  background: #2563eb;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 /* ── Code Editor Container ──────────────────────────────────── */
 .editor-frame {
-  background: #0a0e1a;
-  border: 1px solid #1e293b;
+  background: var(--color-card);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 10px;
   overflow: hidden;
   transition: border-color 0.2s;
@@ -243,19 +240,19 @@
 }
 
 .editor-frame:focus-within {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 15%, transparent);
 }
 
 .editor-toolbar {
-  background: #0e1424;
-  border-bottom: 1px solid #1e293b;
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border-subtle);
   padding: 0.55rem 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--color-text-muted);
 }
 
 .editor-tool-group {
@@ -265,9 +262,9 @@
 }
 
 .tool-action-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid #1e293b;
-  color: #cbd5e1;
+  background: var(--pill-bg);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
   padding: 0.25rem 0.55rem;
   border-radius: 5px;
   font-size: 0.75rem;
@@ -276,9 +273,9 @@
 }
 
 .tool-action-btn:hover {
-  background: #2563eb;
-  color: #fff;
-  border-color: #2563eb;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
 }
 
 #linkViewMySubs,
@@ -293,9 +290,9 @@
   font-size: 0.825rem;
   font-weight: 600;
   font-family: inherit;
-  color: #93c5fd;
-  background: rgba(59, 130, 246, 0.08);
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
   border-radius: 8px;
   cursor: pointer;
   text-decoration: none !important;
@@ -307,24 +304,24 @@
 
 #linkViewMySubs:hover,
 .btn-view-history:hover {
-  background: rgba(59, 130, 246, 0.18);
+  background: color-mix(in srgb, var(--color-primary) 18%, transparent);
   border-color: rgba(96, 165, 250, 0.55);
-  color: #ffffff !important;
+  color: var(--color-text) !important;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--color-primary) 25%, transparent);
 }
 
 #linkViewMySubs:active,
 .btn-view-history:active {
   transform: translateY(0);
-  background: rgba(59, 130, 246, 0.25);
+  background: color-mix(in srgb, var(--color-primary) 25%, transparent);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 #linkViewMySubs .btn-icon,
 .btn-view-history .btn-icon {
   flex-shrink: 0;
-  color: #60a5fa;
+  color: var(--color-primary);
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
@@ -352,13 +349,13 @@
 .editor-area-wrapper {
   display: flex;
   min-height: 480px;
-  background: #090d16;
+  background: var(--color-bg);
 }
 
 .editor-gutter {
   width: 48px;
-  background: #0d1222;
-  border-right: 1px solid #1e293b;
+  background: var(--code-bg);
+  border-right: 1px solid var(--color-border-subtle);
   padding: 0.85rem 0.5rem;
   color: #475569;
   font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
@@ -373,7 +370,7 @@
   background: transparent;
   border: none;
   outline: none;
-  color: #f8fafc;
+  color: var(--color-text);
   font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
   font-size: 0.94rem;
   line-height: 1.6;
@@ -388,9 +385,9 @@
 .upload-dropzone {
   display: none;
   min-height: 240px;
-  border: 2px dashed #334155;
+  border: 2px dashed var(--color-border);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--pill-bg);
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -413,38 +410,38 @@
 /* ── Custom Test Section ────────────────────────────────────── */
 .custom-test-card {
   margin-top: 1.25rem;
-  background: #090d16;
-  border: 1px solid #1e293b;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 10px;
   overflow: hidden;
 }
 
 .custom-test-header {
   padding: 0.75rem 1rem;
-  background: #0e1424;
+  background: var(--color-bg-secondary);
   cursor: pointer;
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 0.84rem;
   font-weight: 700;
-  color: #cbd5e1;
+  color: var(--color-text-secondary);
 }
 
 .custom-test-body {
   display: none;
   padding: 1rem;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .custom-textarea {
   width: 100%;
   box-sizing: border-box;
-  background: #05070d;
-  border: 1px solid #1e293b;
+  background: var(--input-bg);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 6px;
   padding: 0.65rem;
-  color: #e2e8f0;
+  color: var(--color-text);
   font-family: monospace;
   font-size: 0.82rem;
   resize: vertical;
@@ -454,12 +451,12 @@
 .custom-test-out {
   margin-top: 0.5rem;
   padding: 0.75rem;
-  background: #05070d;
-  border: 1px solid #1e293b;
+  background: var(--input-bg);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 6px;
   font-family: monospace;
   font-size: 0.82rem;
-  color: #34d399;
+  color: var(--color-success);
   min-height: 48px;
   white-space: pre-wrap;
 }
@@ -471,14 +468,14 @@
   justify-content: space-between;
   margin-top: 1.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid var(--color-border-subtle);
   flex-wrap: wrap;
   gap: 1rem;
 }
 
 .btn-tmath-submit {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  color: var(--color-on-primary);
   border: none;
   border-radius: 8px;
   padding: 0.85rem 2rem;
@@ -489,19 +486,19 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--color-primary) 40%, transparent);
 }
 
 .btn-tmath-submit:hover {
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary));
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--color-primary) 60%, transparent);
 }
 
 .btn-tmath-test {
-  background: #1e293b;
-  border: 1px solid #334155;
-  color: #cbd5e1;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
   border-radius: 8px;
   padding: 0.85rem 1.25rem;
   font-size: 0.9rem;
@@ -511,14 +508,14 @@
 }
 
 .btn-tmath-test:hover {
-  background: #334155;
-  color: #fff;
+  background: var(--color-surface-hover);
+  color: var(--color-text);
 }
 
 /* ── Sidebar Specs Card (Right Column) ──────────────────────── */
 .sidebar-specs-card {
-  background: #131c31;
-  border: 1px solid #1e293b;
+  background: var(--color-card);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 14px;
   overflow: hidden;
   margin-bottom: 1.25rem;
@@ -526,10 +523,10 @@
 
 .specs-hdr {
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid var(--color-border-subtle);
   font-size: 0.85rem;
   font-weight: 800;
-  color: #94a3b8;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   display: flex;
@@ -550,7 +547,7 @@
   align-items: center;
   font-size: 0.85rem;
   padding-bottom: 0.55rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .spec-item:last-child {
@@ -559,11 +556,11 @@
 }
 
 .spec-label {
-  color: #94a3b8;
+  color: var(--color-text-muted);
 }
 
 .spec-val {
-  color: #fff;
+  color: var(--color-text);
   font-weight: 700;
 }
 
@@ -583,12 +580,12 @@
   display: flex;
   background: rgba(16, 185, 129, 0.15);
   border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #34d399;
+  color: var(--color-success);
 }
 
 .feedback-banner.error {
   display: flex;
   background: rgba(239, 68, 68, 0.15);
   border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #f87171;
+  color: var(--color-danger);
 }

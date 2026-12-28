@@ -36,6 +36,9 @@ except ImportError:
     except ImportError:
         IsolatedRunnerHelper = None
 
+# Judged programs and checkers get only these variables, never manager credentials.
+RUNTIME_ENV = ('PATH', 'LANG', 'LC_ALL', 'TZ', 'SYSTEMROOT', 'WINDIR', 'TMP', 'TEMP', 'TMPDIR', 'HOME', 'USERPROFILE')
+
 class ProcessRunner:
     @staticmethod
     def kill_process_tree(pid: int):
@@ -69,8 +72,7 @@ class ProcessRunner:
         # Contestant processes receive only runtime settings, never manager
         # credentials such as JUDGE_AUTH_TOKEN or database connection secrets.
         run_env = {
-            key: os.environ[key] for key in ('PATH', 'LANG', 'LC_ALL', 'TZ', 'SYSTEMROOT', 'WINDIR', 'TMP', 'TEMP', 'TMPDIR', 'HOME', 'USERPROFILE')
-            if key in os.environ
+            key: os.environ[key] for key in RUNTIME_ENV if key in os.environ
         }
         if env:
             allowed_overrides = {'LANG', 'LC_ALL', 'TZ', 'PYTHONPATH', 'JAVA_TOOL_OPTIONS'}

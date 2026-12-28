@@ -28,7 +28,7 @@
         renderAdminProblems();
       } catch (err) {
         document.getElementById('adminProblemsTbody').innerHTML = `
-          <tr><td colspan="6" style="text-align:center;padding:3rem;color:#ef4444;">⚠ Lỗi tải: ${err.message}</td></tr>
+          <tr><td colspan="6" style="text-align:center;padding:3rem;color: #ef4444;">⚠ Lỗi tải: ${err.message}</td></tr>
         `;
       }
     }
@@ -60,7 +60,7 @@
 
       const tbody = document.getElementById('adminProblemsTbody');
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:3rem;color:#64748b;">Không tìm thấy bài tập nào.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:3rem;color: var(--color-text-dim);">Không tìm thấy bài tập nào.</td></tr>';
         return;
       }
 
@@ -69,23 +69,23 @@
         return `
           <tr>
             <td>
-              <a href="/frontend/html/problem/problem.html?code=${p.code}" target="_blank" style="color:#60a5fa;font-family:monospace;font-weight:700;text-decoration:none;">
+              <a href="/frontend/html/problem/problem.html?code=${p.code}" target="_blank" style="color: var(--color-primary);font-family:monospace;font-weight:700;text-decoration:none;">
                 ${p.code}
               </a>
             </td>
             <td>
-              <div style="font-weight:700;color:#fff;">${p.title}</div>
-              <div style="font-size:.78rem;color:#94a3b8;margin-top:2px;">
+              <div style="font-weight:700;color: #fff;">${p.title}</div>
+              <div style="font-size:.78rem;color: var(--color-text-muted);margin-top:2px;">
                 Điểm: ${p.points}đ &bull; ${p.types.map(t => typeof t==='string'?t:t.name).join(', ') || 'Thuật toán'}
               </div>
             </td>
-            <td style="color:#94a3b8;font-size:.82rem;font-family:monospace;">
+            <td style="color: var(--color-text-muted);font-size:.82rem;font-family:monospace;">
               ${p.time_limit}s / ${p.memory_limit}MB
             </td>
             <td style="text-align:center;">
               <span class="${isPub ? 'badge-pub' : 'badge-dft'}">${isPub ? 'PUBLISHED' : 'DRAFT'}</span>
             </td>
-            <td style="text-align:center;font-weight:700;color:#10b981;">
+            <td style="text-align:center;font-weight:700;color: #10b981;">
               ${p.testcase_count} tests
             </td>
             <td style="text-align:right;white-space:nowrap;">

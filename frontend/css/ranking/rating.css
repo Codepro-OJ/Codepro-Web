@@ -1,14 +1,14 @@
 /* Codeforces Rating Tier Colors & Badges */
-.tier-lgm { color: #ef4444 !important; font-weight: 700; text-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
+.tier-lgm { color: var(--color-danger) !important; font-weight: 700; text-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
 .tier-lgm::first-letter { color: #000000 !important; }
-.tier-gm { color: #ef4444 !important; font-weight: 700; }
-.tier-im { color: #f97316 !important; font-weight: 700; }
-.tier-m { color: #f97316 !important; font-weight: 600; }
-.tier-cm { color: #a855f7 !important; font-weight: 600; }
-.tier-exp { color: #3b82f6 !important; font-weight: 600; }
-.tier-spec { color: #10b981 !important; font-weight: 500; }
-.tier-new { color: #94a3b8 !important; }
-.tier-unrated { color: #94a3b8 !important; font-weight: 500; }
+.tier-gm { color: var(--color-danger) !important; font-weight: 700; }
+.tier-im { color: var(--color-warning) !important; font-weight: 700; }
+.tier-m { color: var(--color-warning) !important; font-weight: 600; }
+.tier-cm { color: var(--color-accent) !important; font-weight: 600; }
+.tier-exp { color: var(--color-primary) !important; font-weight: 600; }
+.tier-spec { color: var(--color-success) !important; font-weight: 500; }
+.tier-new { color: var(--color-text-muted) !important; }
+.tier-unrated { color: var(--color-text-muted) !important; font-weight: 500; }
 
 /* Tier Badge Pills */
 .rating-pill {
@@ -20,25 +20,25 @@
   text-transform: uppercase;
 }
 
-.pill-lgm { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid #ef4444; }
-.pill-gm { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid #ef4444; }
-.pill-im { background: rgba(249, 115, 22, 0.15); color: #f97316; border: 1px solid #f97316; }
-.pill-m { background: rgba(249, 115, 22, 0.15); color: #f97316; border: 1px solid #f97316; }
-.pill-cm { background: rgba(168, 85, 247, 0.15); color: #a855f7; border: 1px solid #a855f7; }
-.pill-exp { background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid #3b82f6; }
-.pill-spec { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981; }
-.pill-pup { background: rgba(6, 182, 212, 0.15); color: #06b6d4; border: 1px solid #06b6d4; }
-.pill-new { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid #94a3b8; }
-.pill-ur { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid #94a3b8; }
+.pill-lgm { background: rgba(239, 68, 68, 0.2); color: var(--color-danger); border: 1px solid #ef4444; }
+.pill-gm { background: rgba(239, 68, 68, 0.15); color: var(--color-danger); border: 1px solid #ef4444; }
+.pill-im { background: rgba(249, 115, 22, 0.15); color: var(--color-warning); border: 1px solid #f97316; }
+.pill-m { background: rgba(249, 115, 22, 0.15); color: var(--color-warning); border: 1px solid #f97316; }
+.pill-cm { background: color-mix(in srgb, var(--color-accent) 15%, transparent); color: var(--color-accent); border: 1px solid #a855f7; }
+.pill-exp { background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary); border: 1px solid var(--color-primary); }
+.pill-spec { background: rgba(16, 185, 129, 0.15); color: var(--color-success); border: 1px solid #10b981; }
+.pill-pup { background: rgba(6, 182, 212, 0.15); color: var(--color-primary); border: 1px solid #06b6d4; }
+.pill-new { background: rgba(148, 163, 184, 0.15); color: var(--color-text-muted); border: 1px solid #94a3b8; }
+.pill-ur { background: rgba(148, 163, 184, 0.15); color: var(--color-text-muted); border: 1px solid #94a3b8; }
 
 /* Rating Change indicators */
-.rating-up { color: #10b981; font-weight: 600; }
-.rating-down { color: #ef4444; font-weight: 600; }
+.rating-up { color: var(--color-success); font-weight: 600; }
+.rating-down { color: var(--color-danger); font-weight: 600; }
 .rating-neutral { color: #9ca3af; }
 
 /* Rating Chart Container */
 .rating-chart-card {
-  background: #111827;
+  background: var(--color-bg-secondary);
   border: 1px solid #374151;
   border-radius: 12px;
   padding: 20px;

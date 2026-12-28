@@ -25,17 +25,17 @@
   gap: 12px;
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--color-text, #f8fafc);
+  color: var(--color-text, var(--color-text));
   margin: 0;
 }
 
 .list-title i {
-  color: var(--color-primary, #3b82f6);
+  color: var(--color-primary, var(--color-primary));
 }
 
 .filter-card {
-  background: var(--color-surface, #1e293b);
-  border: 1px solid var(--color-border, #334155);
+  background: var(--color-surface, var(--color-card));
+  border: 1px solid var(--color-border, var(--color-border));
   border-radius: var(--radius-lg, 12px);
   padding: 18px 24px;
   display: flex;
@@ -56,28 +56,28 @@
 .filter-group label {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--color-text-muted, #94a3b8);
+  color: var(--color-text-muted, var(--color-text-muted));
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .filter-input {
-  background: var(--input-bg, #0f172a);
-  border: 1px solid var(--input-border, #334155);
+  background: var(--input-bg, var(--color-bg-secondary));
+  border: 1px solid var(--input-border, var(--color-border));
   border-radius: var(--radius-md, 8px);
   padding: 8px 12px;
-  color: var(--color-text, #f8fafc);
+  color: var(--color-text, var(--color-text));
   font-size: 0.9rem;
   outline: none;
 }
 
 .filter-input:focus {
-  border-color: var(--color-primary, #3b82f6);
+  border-color: var(--color-primary, var(--color-primary));
 }
 
 .btn-filter {
-  background: #2563eb;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   border: none;
   padding: 9px 20px;
   border-radius: var(--radius-md, 8px);
@@ -90,13 +90,13 @@
 }
 
 .btn-filter:hover {
-  background: #1d4ed8;
+  background: var(--color-primary-hover);
 }
 
 .btn-reset {
   background: transparent;
-  color: var(--color-text-muted, #94a3b8);
-  border: 1px solid var(--color-border, #334155);
+  color: var(--color-text-muted, var(--color-text-muted));
+  border: 1px solid var(--color-border, var(--color-border));
   padding: 9px 16px;
   border-radius: var(--radius-md, 8px);
   cursor: pointer;
@@ -104,14 +104,14 @@
 }
 
 .btn-reset:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: #fff;
+  background: var(--pill-bg);
+  color: var(--color-text);
 }
 
 /* Submissions Table */
 .submissions-card {
-  background: var(--color-surface, #1e293b);
-  border: 1px solid var(--color-border, #334155);
+  background: var(--color-surface, var(--color-card));
+  border: 1px solid var(--color-border, var(--color-border));
   border-radius: var(--radius-lg, 12px);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.3));
   overflow: hidden;
@@ -129,24 +129,24 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--color-text-muted, #94a3b8);
+  color: var(--color-text-muted, var(--color-text-muted));
   background: var(--table-header-bg, #090e17);
-  border-bottom: 1px solid var(--color-border, #334155);
+  border-bottom: 1px solid var(--color-border, var(--color-border));
 }
 
 .submissions-table td {
   padding: 14px 18px;
   font-size: 0.9rem;
   border-bottom: 1px solid rgba(51, 65, 85, 0.4);
-  color: var(--color-text, #f8fafc);
+  color: var(--color-text, var(--color-text));
 }
 
 .submissions-table tr:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--pill-bg);
 }
 
 .sub-link {
-  color: var(--color-primary, #3b82f6);
+  color: var(--color-primary, var(--color-primary));
   text-decoration: none;
   font-weight: 600;
 }
@@ -161,8 +161,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px 24px;
-  background: rgba(15, 23, 42, 0.4);
-  border-top: 1px solid var(--color-border, #334155);
+  background: color-mix(in srgb, var(--color-card) 40%, transparent);
+  border-top: 1px solid var(--color-border, var(--color-border));
 }
 
 .pagination-pages {
@@ -171,9 +171,9 @@
 }
 
 .page-btn {
-  background: #0f172a;
-  border: 1px solid var(--color-border, #334155);
-  color: var(--color-text, #f8fafc);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border, var(--color-border));
+  color: var(--color-text, var(--color-text));
   padding: 6px 12px;
   border-radius: 6px;
   cursor: pointer;
@@ -182,13 +182,13 @@
 }
 
 .page-btn.active {
-  background: var(--color-primary, #3b82f6);
-  border-color: var(--color-primary, #3b82f6);
+  background: var(--color-primary, var(--color-primary));
+  border-color: var(--color-primary, var(--color-primary));
   font-weight: 700;
 }
 
 .page-btn:hover:not(.active):not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--pill-bg);
 }
 
 .page-btn:disabled {

@@ -3,14 +3,15 @@ import zipfile
 import shutil
 from django.conf import settings
 from backend.judge.models import Problem, ContestProblem
+from backend.judge.problem_package import _safe_component
 
 def get_contest_storage_dir(contest_key):
-    path = os.path.join(settings.CODEPRO_CONTEST_PACKAGE_ROOT, contest_key)
+    path = os.path.join(settings.CODEPRO_CONTEST_PACKAGE_ROOT, _safe_component(contest_key))
     os.makedirs(path, exist_ok=True)
     return path
 
 def get_problem_storage_dir(contest_key, prefix):
-    path = os.path.join(get_contest_storage_dir(contest_key), 'problems', prefix)
+    path = os.path.join(get_contest_storage_dir(contest_key), 'problems', _safe_component(prefix))
     os.makedirs(path, exist_ok=True)
     os.makedirs(os.path.join(path, 'tests'), exist_ok=True)
     os.makedirs(os.path.join(path, 'checker'), exist_ok=True)

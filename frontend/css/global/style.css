@@ -16,20 +16,20 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #090d16;
+  background: var(--color-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: var(--color-card);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--color-surface-hover);
 }
 
 /* Global Selection */
 ::selection {
-  background: rgba(37, 99, 235, 0.4);
+  background: color-mix(in srgb, var(--color-primary) 40%, transparent);
   color: #ffffff;
 }

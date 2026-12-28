@@ -18,14 +18,14 @@
 }
 
 .twofa-secret-box {
-  background: rgba(15, 23, 42, 0.8);
+  background: color-mix(in srgb, var(--color-card) 80%, transparent);
   border: 1px dashed #0284c7;
   border-radius: 8px;
   padding: 10px;
   font-family: monospace;
   font-size: 0.95rem;
   letter-spacing: 2px;
-  color: #38bdf8;
+  color: var(--color-primary);
   text-align: center;
   margin: 1rem 0;
   user-select: all;
@@ -35,16 +35,16 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  background: rgba(15, 23, 42, 0.7);
+  background: color-mix(in srgb, var(--color-card) 70%, transparent);
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid #334155;
+  border: 1px solid var(--color-border);
   margin: 1rem 0;
 }
 
 .backup-code-item {
   font-family: monospace;
   font-size: 0.9rem;
-  color: #e2e8f0;
+  color: var(--color-text);
   text-align: center;
 }

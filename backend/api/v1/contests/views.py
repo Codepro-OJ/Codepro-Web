@@ -1,3 +1,4 @@
+import hmac
 import os
 import re
 import json
@@ -21,6 +22,7 @@ from backend.judge.permissions.submissions import can_view_submission_details
 from backend.submissions.validators.source import SourceCodeValidator
 from backend.submissions.validators.language import LanguageValidator
 from backend.judge.permissions.authentication import BearerTokenAuthentication, JudgeCookieAuthentication
+from backend.contest_admin.permissions.permissions import has_contest_permission, public_results_cutoff
 
 def get_current_user(request):
     """Return only the identity verified by DRF authentication."""
@@ -51,6 +53,18 @@ def check_org_contest_access(contest, user):
     if not is_mem:
         return False, f'Cuộc thi này là kỳ thi nội bộ của tổ chức "{org_info["name"]}". Bạn phải là thành viên của tổ chức để truy cập và tham gia.', org_info
     return True, '', org_info
+
+def access_code_ok(contest, user, supplied):
+    if not contest.access_code or has_contest_permission(user, contest, 'participant.manage'):
+        return True
+    return hmac.compare_digest(str(supplied or '').strip().encode(), contest.access_code.strip().encode())
+
+def org_denied(contest, user):
+    has_access, err_msg, org_data = check_org_contest_access(contest, user)
+    if has_access:
+        return None
+    return Response({'status': 403, 'error': {'message': err_msg},
+                     'requires_org_membership': True, 'organization': org_data}, status=403)
 
 def get_contest_or_404(contest_id, request):
     """Retrieve contest by ID or Key."""
@@ -214,6 +228,9 @@ class ContestRegisterAPIView(ContestAPIView):
                 'requires_org_membership': True,
                 'organization': org_data
             }, status=403)
+        if not access_code_ok(c, user, request.data.get('access_code')):
+            return Response({'status': 403, 'error': {'code': 'ACCESS_CODE_REQUIRED',
+                             'message': 'Mã truy cập kỳ thi không đúng.'}}, status=403)
 
         prof, _ = Profile.objects.get_or_create(user=user)
 
@@ -310,8 +327,13 @@ class ContestDashboardAPIView(ContestAPIView):
         else:
             c_status = 'FINISHED'
 
-        # Build problems list with user status
+        denied = org_denied(c, user)
+        if denied:
+            return denied
+        # Build problems list with user status (hidden until start, except for contest staff)
         cps = ContestProblem.objects.filter(contest=c).select_related('problem').order_by('order')
+        if now < c.start_time and not has_contest_permission(user, c, 'problem.view'):
+            cps = cps.none()
         problems_list = []
         user_solved = 0
         user_total_score = 0.0
@@ -535,7 +557,14 @@ class ContestProblemSubmitAPIView(ContestAPIView):
 class ContestSubmissionsListAPIView(ContestAPIView):
     def get(self, request, contest_id):
         c = get_contest_or_404(contest_id, request)
+        user = get_current_user(request)
+        denied = org_denied(c, user)
+        if denied:
+            return denied
         qs = Submission.objects.filter(contest=c).select_related('problem', 'user__user', 'language').order_by('-date')
+        cutoff = public_results_cutoff(user, c)
+        if cutoff:  # frozen scoreboard: others' later verdicts stay hidden
+            qs = qs.filter(Q(date__lt=cutoff) | Q(user__user=user)) if user else qs.filter(date__lt=cutoff)
 
         user_filter = request.GET.get('user') or request.GET.get('username')
         if user_filter:
@@ -653,7 +682,14 @@ class SubmissionStatusPollAPIView(ContestAPIView):
 class ContestRankingAPIView(ContestAPIView):
     def get(self, request, contest_id):
         c = get_contest_or_404(contest_id, request)
+        user = get_current_user(request)
+        denied = org_denied(c, user)
+        if denied:
+            return denied
+        cutoff = public_results_cutoff(user, c)
         cps = ContestProblem.objects.filter(contest=c).select_related('problem').order_by('order')
+        if timezone.now() < c.start_time and not has_contest_permission(user, c, 'problem.view'):
+            cps = cps.none()
         problems_meta = [
             {'letter': cp.output_prefix or chr(64 + cp.order), 'code': cp.problem.code, 'points': cp.points}
             for cp in cps
@@ -672,6 +708,8 @@ class ContestRankingAPIView(ContestAPIView):
             for cp in cps:
                 letter = cp.output_prefix or chr(64 + cp.order)
                 subs = Submission.objects.filter(contest=c, problem=cp.problem, user=part.user).order_by('date')
+                if cutoff:
+                    subs = subs.filter(date__lt=cutoff)
                 if not subs.exists():
                     p_scores[letter] = {'status': 'none', 'score': 0, 'tries': 0, 'time': 0}
                     continue

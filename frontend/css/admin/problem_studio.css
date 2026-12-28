@@ -16,11 +16,11 @@
       gap: 0.5rem;
     }
     .studio-tab-btn:hover {
-      color: #fff;
+      color: var(--color-text);
     }
     .studio-tab-btn.active {
-      color: #3b82f6;
-      border-bottom-color: #3b82f6;
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
     }
     .studio-section {
       display: none;
@@ -28,11 +28,12 @@
     .studio-section.active {
       display: block;
     }
-    .code-editor-box {
+    /* `textarea` outranks the shared control rule that sets the body font. */
+    textarea.code-editor-box {
       width: 100%;
       height: 380px;
-      background: #0f172a;
-      color: #f8fafc;
+      background: var(--color-bg-secondary);
+      color: var(--color-text);
       font-family: 'Consolas', 'Courier New', monospace;
       font-size: 0.95rem;
       padding: 1rem;
@@ -42,3 +43,14 @@
       resize: vertical;
       line-height: 1.5;
     }
+
+.studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.studio-grid > * { min-width: 0; }
+.studio-grid-code { grid-template-columns: 1fr 2fr; gap: 1rem; }
+.studio-grid-limits { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.studio-grid-side { grid-template-columns: 2fr 1fr; align-items: start; }
+.studio-statement-pane, textarea.studio-statement-pane { height: max(480px, calc(100vh - 380px)); }
+@media (max-width: 900px) {
+  .studio-grid { grid-template-columns: 1fr; }
+  .studio-grid-limits { grid-template-columns: 1fr 1fr; }
+}

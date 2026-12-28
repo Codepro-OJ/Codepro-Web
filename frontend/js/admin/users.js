@@ -28,7 +28,7 @@
         renderUsers(allUsers);
       } catch (err) {
         document.getElementById('userListTbody').innerHTML = `
-          <tr><td colspan="7" style="text-align:center;padding:3rem;color:#ef4444;">⚠ Lỗi tải: ${err.message}</td></tr>
+          <tr><td colspan="7" style="text-align:center;padding:3rem;color: #ef4444;">⚠ Lỗi tải: ${err.message}</td></tr>
         `;
       }
     }
@@ -44,7 +44,7 @@
     function renderUsers(users) {
       const tbody = document.getElementById('userListTbody');
       if (!users.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:3rem;color:#64748b;">Không tìm thấy thành viên nào.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:3rem;color: var(--color-text-dim);">Không tìm thấy thành viên nào.</td></tr>';
         return;
       }
 
@@ -57,24 +57,24 @@
           <tr>
             <td>
               <div style="display:flex;align-items:center;">
-                <div class="user-avatar-sm" style="background:${color};">${letter}</div>
+                <div class="user-avatar-sm" style="background: ${color};">${letter}</div>
                 <div>
-                  <a href="/frontend/html/user/profile.html?u=${u.username}" target="_blank" style="color:${color};font-weight:700;text-decoration:none;font-size:.92rem;">
+                  <a href="/frontend/html/user/profile.html?u=${u.username}" target="_blank" style="color: ${color};font-weight:700;text-decoration:none;font-size:.92rem;">
                     ${u.username}
                   </a>
-                  ${u.is_staff || u.is_superuser ? '<span style="font-size:.65rem;background:#dc2626;color:#fff;padding:.1rem .35rem;border-radius:3px;margin-left:4px;">STAFF</span>' : ''}
+                  ${u.is_staff || u.is_superuser ? '<span style="font-size:.65rem;background: #dc2626;color: #fff;padding:.1rem .35rem;border-radius:3px;margin-left:4px;">STAFF</span>' : ''}
                 </div>
               </div>
             </td>
-            <td style="color:#94a3b8;font-size:.84rem;">${u.email || '—'}</td>
-            <td style="font-weight:800;color:${color};">${rating}</td>
+            <td style="color: var(--color-text-muted);font-size:.84rem;">${u.email || '—'}</td>
+            <td style="font-weight:800;color: ${color};">${rating}</td>
             <td>
-              <span style="font-size:.78rem;font-weight:700;color:${color};background:${color}18;padding:.2rem .6rem;border-radius:999px;border:1px solid ${color}33;">
+              <span style="font-size:.78rem;font-weight:700;color: ${color};background: ${color}18;padding:.2rem .6rem;border-radius:999px;border: 1px solid ${color}33;">
                 ${u.display_rank || 'Coder'}
               </span>
             </td>
-            <td style="font-weight:700;color:#34d399;">${u.problem_count || 0} bài</td>
-            <td style="font-weight:700;color:#f59e0b;">${Math.round(u.points || 0)}đ</td>
+            <td style="font-weight:700;color: #34d399;">${u.problem_count || 0} bài</td>
+            <td style="font-weight:700;color: #f59e0b;">${Math.round(u.points || 0)}đ</td>
             <td style="text-align:center;">
               <a href="/frontend/html/submission/all.html?user=${u.username}" class="btn-act" target="_blank">Bài nộp</a>
               <a href="/frontend/html/user/profile.html?u=${u.username}" class="btn-act" target="_blank" style="margin-left:4px;">Hồ sơ</a>

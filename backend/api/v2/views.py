@@ -32,6 +32,9 @@ from backend.submissions.validators.source import SourceCodeValidator
 from backend.auth.security.device import get_client_ip, get_user_agent
 from backend.auth.services.authentication import authenticate_user
 from backend.auth.services.registration import initiate_registration
+from backend.auth.services.session import revoke_all_user_sessions
+from backend.api.v1.contests.views import access_code_ok, check_org_contest_access
+from backend.contest_admin.permissions.permissions import has_contest_permission, public_results_cutoff
 from .serializers import (
     UserProfileSerializer, PublicUserProfileSerializer, OrganizationSerializer,
     LanguageSerializer, ProblemListSerializer, ProblemDetailSerializer,
@@ -56,6 +59,17 @@ class IsPlatformAdmin(BasePermission):
     def has_permission(self, request, view):
         user = request.user
         return bool(user and user.is_active and (user.is_staff or user.is_superuser))
+
+
+class IsSuperuser(BasePermission):
+    """Granting staff/superuser rights must not be available to every staff role."""
+    def has_permission(self, request, view):
+        user = request.user
+        return bool(user and user.is_active and user.is_superuser)
+
+
+def staff_cannot_manage(actor, target):
+    return target != actor and not actor.is_superuser and (target.is_staff or target.is_superuser)
 
 
 class IsPlatformAdminOrReadOnly(IsPlatformAdmin):
@@ -219,6 +233,8 @@ class APIUserDetail(V2APIView):
         username = username or request.user.username
         prof = get_object_or_404(Profile.objects.select_related('user'), user__username=username)
         u = prof.user
+        if staff_cannot_manage(request.user, u):
+            return Response({'detail': 'Chỉ superuser mới được sửa tài khoản quản trị khác.'}, status=403)
         about = request.data.get('about')
         timezone_val = request.data.get('timezone')
         lang_key = request.data.get('language')
@@ -251,6 +267,8 @@ class APIUserDetail(V2APIView):
         if password and password.strip():
             u.set_password(password.strip())
         u.save()
+        if password and password.strip():
+            revoke_all_user_sessions(u)
 
         if rating is not None:
             try:
@@ -341,14 +359,23 @@ class APIProblemList(V2APIView):
         start = (page - 1) * page_size
         end = start + page_size
 
-        serializer = ProblemListSerializer(qs[start:end], many=True)
+        problems = list(qs[start:end])
+        objects = ProblemListSerializer(problems, many=True).data
+        # Same formula as the problem detail API: distinct solvers / submissions.
+        rates = {
+            row['problem_id']: round(row['solved'] / row['total'] * 100.0, 1)
+            for row in Submission.objects.filter(problem__in=problems).order_by().values('problem_id').annotate(
+                total=Count('id'), solved=Count('user', filter=Q(result='AC'), distinct=True))
+        }
+        for problem, item in zip(problems, objects):
+            item['ac_rate'] = rates.get(problem.id)
         return dmoj_response({
             'current_page': page,
             'page_size': page_size,
             'total_objects': total,
             'total_pages': max(1, (total + page_size - 1) // page_size),
             'has_more': end < total,
-            'objects': serializer.data
+            'objects': objects
         })
 
     def post(self, request):
@@ -617,6 +644,7 @@ class APISubmitView(V2APIView):
             'CPP': 'CPP17', 'C++': 'CPP17', 'CPP17': 'CPP17', 'C++17': 'CPP17', 'CPP20': 'CPP17', 'C++20': 'CPP17',
             'C': 'C11', 'C11': 'C11',
             'PY': 'PY3', 'PYTHON': 'PY3', 'PYTHON3': 'PY3', 'PY3': 'PY3',
+            'PYPY': 'PYPY3', 'PYPY3': 'PYPY3',
             'JAVA': 'JAVA17', 'JAVA17': 'JAVA17',
             'RUST': 'RUST',
             'GO': 'GO', 'GOLANG': 'GO',
@@ -649,7 +677,7 @@ class APISubmitView(V2APIView):
                     return dmoj_response(error={'message': 'Bạn không có quyền nộp bài cho kỳ thi nội bộ này'},
                                          status_code=403)
         elif not prob.is_public:
-            if not prob.is_organization_private:
+            if not prob.is_organization_private and not IsPlatformAdmin().has_permission(request, self):
                 return dmoj_response(error={'message': 'Bài tập chưa công khai'}, status_code=403)
 
         sub = Submission.objects.create(
@@ -786,9 +814,15 @@ class APIContestDetail(V2APIView):
         ct = resolve_contest(contest)
         if not contest_visible(ct, request_surface(request)) and not IsPlatformAdmin().has_permission(request, self):
             return dmoj_response(error={'message': 'Kỳ thi chưa công khai'}, status_code=403)
+        viewer = request.user if request.user.is_authenticated else None
+        has_access, err_msg, _ = check_org_contest_access(ct, viewer)
+        if not has_access:
+            return dmoj_response(error={'message': err_msg}, status_code=403)
         serializer = ContestDetailSerializer(ct)
         data = serializer.data
         now = timezone.now()
+        if now < ct.start_time and not has_contest_permission(viewer, ct, 'problem.view'):
+            data['problems'] = []
         data['status'] = 'ongoing' if ct.start_time <= now <= ct.end_time else ('upcoming' if now < ct.start_time else 'ended')
         data['time_remaining_sec'] = max(0, int((ct.end_time - now).total_seconds())) if data['status'] == 'ongoing' else 0
 
@@ -859,6 +893,8 @@ class APIContestJoin(V2APIView):
             if org.owner_id != request.user.id and not OrganizationMember.objects.filter(
                     organization=org, user=request.user, status='active').exists():
                 return dmoj_response(error={'message': 'Bạn cần là thành viên tổ chức để tham gia kỳ thi'}, status_code=403)
+        if not access_code_ok(ct, request.user, request.data.get('access_code')):
+            return dmoj_response(error={'code': 'ACCESS_CODE_REQUIRED', 'message': 'Mã truy cập kỳ thi không đúng.'}, status_code=403)
 
         now = timezone.now()
         active_part = ContestParticipation.objects.filter(
@@ -919,21 +955,30 @@ class APIContestScoreboard(V2APIView):
         ct = get_object_or_404(Contest, key=contest)
         if not contest_visible(ct, request_surface(request)) and not IsPlatformAdmin().has_permission(request, self):
             return dmoj_response(error={'message': 'Kỳ thi chưa công khai'}, status_code=403)
-        parts = ContestParticipation.objects.filter(contest=ct).select_related('user__user').order_by('-score', 'cumulative_time')
+        viewer = request.user if request.user.is_authenticated else None
+        has_access, err_msg, _ = check_org_contest_access(ct, viewer)
+        if not has_access:
+            return dmoj_response(error={'message': err_msg}, status_code=403)
+        # Stored standings are live; while frozen we cannot rebuild them at the freeze time, so hide the scores.
+        frozen_for_viewer = public_results_cutoff(viewer, ct) is not None
+        parts = ContestParticipation.objects.filter(contest=ct).select_related('user__user').order_by(
+            *(('user__user__username',) if frozen_for_viewer else ('-score', 'cumulative_time')))
 
         # Contest problems list for table columns
         probs = ContestProblem.objects.filter(contest=ct).order_by('order')
+        if timezone.now() < ct.start_time and not has_contest_permission(viewer, ct, 'problem.view'):
+            probs = probs.none()
         prob_cols = [{'prefix': cp.output_prefix, 'code': cp.problem.code, 'points': cp.points} for cp in probs]
 
         standings = []
         for rank, p in enumerate(parts, start=1):
             standings.append({
-                'rank': rank,
+                'rank': None if frozen_for_viewer else rank,
                 'user': p.user.user.username,
                 'display_rank': p.user.display_rank,
-                'score': p.score,
-                'penalty': p.cumulative_time,
-                'problems': p.format_data
+                'score': None if frozen_for_viewer else p.score,
+                'penalty': None if frozen_for_viewer else p.cumulative_time,
+                'problems': {} if frozen_for_viewer else p.format_data
             })
 
         return dmoj_response({
@@ -1387,7 +1432,7 @@ class APIAdminOverviewView(V2APIView):
 
 
 class APIAdminUserRoleView(V2APIView):
-    permission_classes = [IsPlatformAdmin]
+    permission_classes = [IsSuperuser]
 
     def post(self, request, username):
         user = get_object_or_404(User, username=username)
@@ -1447,6 +1492,8 @@ class APIAdminUserRoleView(V2APIView):
             user.last_name = parts[1] if len(parts) > 1 else ''
 
         user.save()
+        if password and password.strip():
+            revoke_all_user_sessions(user)
 
         if rating is not None:
             try:

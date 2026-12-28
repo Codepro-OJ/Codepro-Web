@@ -3,7 +3,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 body {
-  background: var(--color-bg, #0f172a);
+  background: var(--color-bg, var(--color-bg-secondary));
 }
 
 .profile-layout {
@@ -248,7 +248,7 @@ body {
 .vMLE { background: #ede9fe; color: #5b21b6; }
 .vRE  { background: #ffedd5; color: #9a3412; }
 .vCE  { background: #f1f5f9; color: #475569; }
-.vJudging { background: #dbeafe; color: #1e40af; }
+.vJudging { background: #dbeafe; color: var(--color-primary-hover); }
 
 .lang-pill {
   padding: .15rem .5rem;

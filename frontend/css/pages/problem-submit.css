@@ -1,0 +1,30 @@
+.breadcrumb-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+.breadcrumb-row a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+.breadcrumb-row a:hover {
+  color: var(--color-primary);
+}
+.breadcrumb-row .sep {
+  color: var(--color-text-dim);
+}
+.btn-spin {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-border-subtle);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

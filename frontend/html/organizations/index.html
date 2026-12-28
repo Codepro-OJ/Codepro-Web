@@ -17,9 +17,9 @@
   <link rel="stylesheet" href="/frontend/css/components/table.css">
   <style>
     .org-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-    .org-card { background: #131c31; border: 1px solid #1e293b; border-radius: 12px; padding: 1.5rem; transition: transform 0.15s, border-color 0.15s; }
-    .org-card:hover { transform: translateY(-2px); border-color: #3b82f6; }
-    .org-badge { font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 700; background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+    .org-card { background: var(--color-card); border: 1px solid var(--color-border-subtle); border-radius: 12px; padding: 1.5rem; transition: transform 0.15s, border-color 0.15s; }
+    .org-card:hover { transform: translateY(-2px); border-color: var(--color-primary); }
+    .org-badge { font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 700; background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary); border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent); }
   </style>
   <link rel="stylesheet" href="/frontend/css/global/theme.css">
   <link rel="stylesheet" href="/frontend/css/global/site-refresh.css">
@@ -51,16 +51,16 @@
   <main class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
       <div>
-        <h1 style="font-size:2.2rem;font-weight:800;color:#fff;margin:0 0 0.5rem 0;">Danh Sách Tổ Chức &amp; Trường Học</h1>
-        <p style="color:#94a3b8;font-size:1rem;margin:0;">Các trường THPT Chuyên, Đại học và Câu lạc bộ lập trình thi đấu trên toàn quốc.</p>
+        <h1 style="font-size:2.2rem;font-weight:800;color: var(--color-text);margin:0 0 0.5rem 0;">Danh Sách Tổ Chức &amp; Trường Học</h1>
+        <p style="color: var(--color-text-muted);font-size:1rem;margin:0;">Các trường THPT Chuyên, Đại học và Câu lạc bộ lập trình thi đấu trên toàn quốc.</p>
       </div>
       <div>
-        <input type="text" id="searchOrgInput" placeholder="Tìm trường hoặc tổ chức..." style="background:#090d16;border:1px solid #334155;border-radius:8px;padding:0.65rem 1rem;color:#fff;font-size:0.9rem;width:280px;outline:none;" oninput="filterOrgs()">
+        <input type="text" id="searchOrgInput" placeholder="Tìm trường hoặc tổ chức..." style="background: var(--color-bg);border: 1px solid var(--color-border);border-radius:8px;padding:0.65rem 1rem;color: #fff;font-size:0.9rem;width:280px;outline: none;" oninput="filterOrgs()">
       </div>
     </div>
 
     <div class="org-grid" id="orgGrid">
-      <div style="text-align:center;padding:3rem;color:#94a3b8;grid-column:1/-1;">Đang tải danh sách tổ chức...</div>
+      <div style="text-align:center;padding:3rem;color: var(--color-text-muted);grid-column:1/-1;">Đang tải danh sách tổ chức...</div>
     </div>
   </main>
 
@@ -95,7 +95,7 @@
     function renderOrgs(list) {
       const grid = document.getElementById('orgGrid');
       if (list.length === 0) {
-        grid.innerHTML = '<div style="text-align:center;padding:3rem;color:#94a3b8;grid-column:1/-1;">Không tìm thấy tổ chức phù hợp.</div>';
+        grid.innerHTML = '<div style="text-align:center;padding:3rem;color: var(--color-text-muted);grid-column:1/-1;">Không tìm thấy tổ chức phù hợp.</div>';
         return;
       }
 
@@ -103,20 +103,20 @@
         <div class="org-card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;">
             <span class="org-badge">${o.type || 'Tổ chức'}</span>
-            <span style="font-size:0.78rem;color:#64748b;">📍 ${o.province || 'Việt Nam'}</span>
+            <span style="font-size:0.78rem;color: var(--color-text-dim);">📍 ${o.province || 'Việt Nam'}</span>
           </div>
-          <h3 style="margin:0 0 0.5rem 0;color:#fff;font-size:1.15rem;line-height:1.4;">${o.name}</h3>
-          <div style="font-size:0.85rem;color:#94a3b8;margin-bottom:1.25rem;">
-            Mã viết tắt: <strong style="color:#cbd5e1;">${o.short_name || o.slug}</strong>
+          <h3 style="margin:0 0 0.5rem 0;color: var(--color-text);font-size:1.15rem;line-height:1.4;">${o.name}</h3>
+          <div style="font-size:0.85rem;color: var(--color-text-muted);margin-bottom:1.25rem;">
+            Mã viết tắt: <strong style="color: var(--color-text-secondary);">${o.short_name || o.slug}</strong>
           </div>
-          <div style="display:flex;justify-content:space-between;border-top:1px solid #1e293b;padding-top:0.85rem;font-size:0.85rem;">
+          <div style="display:flex;justify-content:space-between;border-top: 1px solid var(--color-border-subtle);padding-top:0.85rem;font-size:0.85rem;">
             <div>
-              <span style="color:#64748b;">Thành viên:</span>
-              <strong style="color:#60a5fa;margin-left:4px;">${o.member_count || 1}</strong>
+              <span style="color: var(--color-text-dim);">Thành viên:</span>
+              <strong style="color: var(--color-primary);margin-left:4px;">${o.member_count || 1}</strong>
             </div>
             <div>
-              <span style="color:#64748b;">Rating TB:</span>
-              <strong style="color:#34d399;margin-left:4px;">${o.avg_rating || 1500}</strong>
+              <span style="color: var(--color-text-dim);">Rating TB:</span>
+              <strong style="color: #34d399;margin-left:4px;">${o.avg_rating || 1500}</strong>
             </div>
           </div>
         </div>

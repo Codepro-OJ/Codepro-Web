@@ -1,0 +1,10 @@
+/* Moved from the inline <style> of frontend/html/user/appeals.html */
+  .appeals-wrap { max-width: 980px; margin: 2rem auto; padding: 0 1rem; }
+  .appeals-wrap h1 { font-size: 1.7rem; }
+  .appeals-panel { background: var(--color-card); border: 1px solid var(--color-border); border-radius: 14px; padding: 1.25rem; margin: 1rem 0; }
+  .appeals-panel h2 { font-size: 1.1rem; }
+  .appeals-item { border-top: 1px solid var(--color-border); padding: 1rem 0; }
+  .appeals-item:first-of-type { border-top: 0; }
+  .appeals-item p { color: var(--color-text-secondary); margin: .4rem 0; }
+  .appeals-item textarea { width: 100%; min-height: 90px; background: var(--input-bg); color: var(--color-text); border: 1px solid var(--input-border); border-radius: 8px; padding: .7rem; }
+  .appeals-item button { margin-top: .5rem; background: var(--color-primary); color: var(--color-on-primary); border: 0; border-radius: 8px; padding: .6rem 1rem; cursor: pointer; }

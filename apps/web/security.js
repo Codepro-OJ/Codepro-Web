@@ -105,14 +105,12 @@ class SecurityDefenseSystem {
     let candidateIp = rawIp;
 
     if (isSocketTrusted) {
-      // Behind Cloudflare or reverse proxy
-      const cfIp = req.headers['cf-connecting-ip'];
+      // CF-Connecting-IP is ignored: the reverse proxy forwards it untouched, so any client could
+      // spoof 127.0.0.1 and pass the admin IP whitelist. Behind Cloudflare, have nginx set X-Real-IP.
       const xRealIp = req.headers['x-real-ip'];
       const xForwardedFor = req.headers['x-forwarded-for'];
 
-      if (cfIp && typeof cfIp === 'string') {
-        candidateIp = cfIp.trim();
-      } else if (xRealIp && typeof xRealIp === 'string') {
+      if (xRealIp && typeof xRealIp === 'string') {
         candidateIp = xRealIp.trim();
       } else if (xForwardedFor && typeof xForwardedFor === 'string') {
         // Take the client IP (first item before proxy hops)

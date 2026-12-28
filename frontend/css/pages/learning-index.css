@@ -1,0 +1,283 @@
+:root {
+  --wiki-bg: var(--color-bg);
+  --wiki-card: var(--color-card);
+  --wiki-card-hover: var(--color-card-hover);
+  --wiki-border: var(--color-border);
+  --wiki-text: var(--color-text);
+  --wiki-muted: var(--color-text-muted);
+  --wiki-blue: var(--color-primary);
+  --wiki-cyan: #06b6d4;
+  --wiki-green: #10b981;
+  --wiki-yellow: #f59e0b;
+  --wiki-purple: var(--color-accent);
+}
+
+body {
+  background-color: var(--wiki-bg);
+  color: var(--wiki-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Hero Section */
+.wiki-hero {
+  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-primary) 20%, transparent) 0%, transparent 70%);
+  padding: 3.5rem 1rem 2.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--wiki-border);
+  margin-bottom: 2.5rem;
+}
+
+.wiki-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.wiki-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.75rem;
+  color: var(--color-text);
+}
+
+.wiki-desc {
+  color: var(--wiki-muted);
+  font-size: 1.15rem;
+  max-width: 720px;
+  margin: 0 auto 1.75rem auto;
+  line-height: 1.6;
+}
+
+.wiki-search-box {
+  max-width: 580px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.wiki-search-input {
+  width: 100%;
+  background: var(--color-bg-secondary);
+  border: 1px solid #374151;
+  padding: 0.85rem 1.25rem 0.85rem 3rem;
+  border-radius: 12px;
+  color: var(--color-text);
+  font-size: 1rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.wiki-search-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-dim);
+  font-size: 1.1rem;
+}
+
+/* Category Navigation Chips */
+.wiki-categories {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.cat-chip {
+  background: var(--color-card);
+  border: 1px solid var(--wiki-border);
+  color: var(--wiki-muted);
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cat-chip:hover, .cat-chip.active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+/* Section & Cards */
+.wiki-section {
+  margin-bottom: 3rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.25rem;
+}
+
+.topic-card {
+  background: var(--wiki-card);
+  border: 1px solid var(--wiki-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.topic-card:hover {
+  background: var(--wiki-card-hover);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.4);
+}
+
+.topic-badge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.topic-level {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.level-easy { background: rgba(16, 185, 129, 0.15); color: var(--color-success); }
+.level-medium { background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary); }
+.level-hard { background: rgba(245, 158, 11, 0.15); color: var(--color-warning); }
+.level-expert { background: rgba(239, 68, 68, 0.15); color: var(--color-danger); }
+
+.topic-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 0.5rem 0;
+}
+
+.topic-summary {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 1rem 0;
+}
+
+.topic-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+.topic-link {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Modal Reader: components/Modal renders .modal-overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.wiki-modal-box {
+  background: var(--color-bg-secondary);
+  border: 1px solid #374151;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 850px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  position: relative;
+}
+
+.wiki-modal-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: var(--pill-bg);
+  border: 1px solid #374151;
+  color: var(--color-text-secondary);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.code-preview {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  padding: 1rem;
+  color: var(--color-primary);
+  font-family: monospace;
+  font-size: 0.9rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}

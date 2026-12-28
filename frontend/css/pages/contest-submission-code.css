@@ -1,0 +1,115 @@
+/* Code viewer */
+.code-viewer-wrap {
+  background: #0d1117;
+  border: 1px solid #21262d;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.code-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #161b22;
+  border-bottom: 1px solid #21262d;
+  padding: 0.75rem 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.code-viewer-header .lang-badge {
+  background: #1d4ed833;
+  color: var(--color-primary);
+  border: 1px solid #1d4ed860;
+  border-radius: 5px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+.code-viewer-header .meta-info {
+  font-size: 0.82rem;
+  color: #8b949e;
+}
+.copy-btn {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.copy-btn:hover { background: var(--color-surface-hover); }
+.copy-btn.copied { color: var(--color-success); border-color: var(--color-success); }
+
+/* Line-numbered code block */
+.code-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.845rem;
+  line-height: 1.6;
+  tab-size: 4;
+}
+.code-table td { padding: 0; }
+.code-table tr { background: none !important; } /* theme.css stripes every table */
+.line-num {
+  color: #6e7681;
+  text-align: right;
+  user-select: none;
+  padding: 0 1rem 0 1.25rem;
+  width: 4rem;
+  border-right: 1px solid #21262d;
+  vertical-align: top;
+}
+.line-code {
+  color: #e6edf3;
+  padding: 0 1.5rem;
+  white-space: pre;
+  vertical-align: top;
+}
+.code-table tr:hover .line-num,
+.code-table tr:hover .line-code {
+  background: #161b2266;
+}
+
+/* Syntax highlight classes (basic) */
+.kw { color: #ff7b72; }
+.str { color: #a5d6ff; }
+.cmt { color: #8b949e; font-style: italic; }
+.num { color: #79c0ff; }
+.fn { color: #d2a8ff; }
+.pp { color: #f0883e; }
+
+.access-denied {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--color-text-muted);
+}
+.access-denied .icon { font-size: 3rem; margin-bottom: 1rem; }
+.access-denied h2 { color: var(--color-text); margin-bottom: 0.5rem; }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.info-cell {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+}
+.info-cell .label { font-size: 0.75rem; color: var(--color-text-dim); text-transform: uppercase; font-weight: 700; letter-spacing: 0.07em; }
+.info-cell .value { font-size: 1rem; color: var(--color-text); font-weight: 700; margin-top: 0.2rem; }
+.verdict-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}

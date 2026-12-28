@@ -31,10 +31,10 @@
     <div class="contest-hero-card" style="padding: 1.25rem 1.75rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div>
-          <a id="backToDashLink" href="#" style="color: #38bdf8; text-decoration: none; font-size: 0.9rem; font-weight: 600;">
+          <a id="backToDashLink" href="#" style="color: var(--color-primary); text-decoration: none; font-size: 0.9rem; font-weight: 600;">
             &larr; Quay lại Bảng điều khiển cuộc thi
           </a>
-          <h1 id="contestTitle" style="font-size: 1.5rem; color: #f8fafc; font-weight: 800; margin-top: 0.35rem;">
+          <h1 id="contestTitle" style="font-size: 1.5rem; color: var(--color-text); font-weight: 800; margin-top: 0.35rem;">
             DANH SÁCH BÀI TẬP CUỘC THI
           </h1>
         </div>
@@ -64,7 +64,7 @@
         </thead>
         <tbody id="problemsTableBody">
           <tr>
-            <td colspan="6" style="text-align: center; color: #94a3b8; padding: 2.5rem;">
+            <td colspan="6" style="text-align: center; color: var(--color-text-muted); padding: 2.5rem;">
               Đang tải danh sách bài tập...
             </td>
           </tr>
@@ -114,12 +114,12 @@
                 <a href="${probUrl}" class="prob-link-title" style="font-size: 1.05rem;">
                   ${p.name}
                 </a>
-                <div style="font-size: 0.8rem; color: #94a3b8; font-family: monospace;">CODE: ${p.code}</div>
+                <div style="font-size: 0.8rem; color: var(--color-text-muted); font-family: monospace;">CODE: ${p.code}</div>
               </td>
-              <td style="text-align: center; font-weight: 700; color: #f8fafc;">
+              <td style="text-align: center; font-weight: 700; color: var(--color-text);">
                 ${p.points}
               </td>
-              <td style="text-align: center; color: #94a3b8; font-size: 0.875rem;">
+              <td style="text-align: center; color: var(--color-text-muted); font-size: 0.875rem;">
                 ${p.solved_count} / ${p.submission_count}
               </td>
               <td style="text-align: center;">

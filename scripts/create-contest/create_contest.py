@@ -1,1 +1,0 @@
-print('Contest creator script')

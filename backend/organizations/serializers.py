@@ -94,7 +94,6 @@ class OrganizationDetailSerializer(serializers.ModelSerializer):
 class OrganizationMemberSerializer(serializers.ModelSerializer):
     username = serializers.CharField(source='user.username')
     display_name = serializers.SerializerMethodField()
-    email = serializers.CharField(source='user.email')
     role_name = serializers.CharField(source='role.name')
     role_color = serializers.CharField(source='role.color')
     rating = serializers.SerializerMethodField()
@@ -105,7 +104,7 @@ class OrganizationMemberSerializer(serializers.ModelSerializer):
     class Meta:
         model = OrganizationMember
         fields = [
-            'id', 'user_id', 'username', 'display_name', 'email',
+            'id', 'user_id', 'username', 'display_name',
             'role_id', 'role_name', 'role_color', 'status',
             'rating', 'display_rank', 'is_verified', 'solved_count', 'joined_at'
         ]

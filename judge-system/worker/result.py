@@ -18,6 +18,7 @@ class JudgeResult:
     memory_kb: int = 0
     compiler_output: str = ""
     error_message: str = ""
+    checker_output: str = ""  # checker build log, for problem setters only
     passed_count: int = 0
     total_count: int = 0
     testcases: List[Dict[str, Any]] = field(default_factory=list)
@@ -35,6 +36,7 @@ class JudgeResult:
             "memory_kb": self.memory_kb,
             "compiler_output": self.compiler_output,
             "error_message": self.error_message,
+            "checker_output": self.checker_output,
             "passed_count": self.passed_count,
             "total_count": self.total_count,
             "testcases": self.testcases,

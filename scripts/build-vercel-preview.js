@@ -19,6 +19,9 @@ fs.cpSync(frontend, path.join(output, 'frontend'), {
     && source !== path.join(frontend, 'downloads'),
 });
 
+// Like the gateway: a built TSX page replaces the old HTML page at the same path.
+fs.cpSync(path.join(frontend, 'dist', 'html'), path.join(output, 'frontend', 'html'), { recursive: true });
+
 const notice = '<div role="status" style="position:relative;z-index:10000;padding:10px 18px;background:#203865;color:#fff;text-align:center;font:600 13px/1.5 system-ui,sans-serif">Bản xem trước trên Vercel: CodeProOJ chưa có API và máy chấm công khai. Đăng nhập, dữ liệu và nộp bài chưa hoạt động.</div>';
 const htmlRoot = path.join(output, 'frontend', 'html');
 function addNotice(folder) {

@@ -51,7 +51,7 @@
               </tr>
             </thead>
             <tbody id="problemsTbody">
-              <tr><td colspan="8" style="text-align:center;padding:2.5rem;color:#94a3b8;">Đang tải danh sách bài...</td></tr>
+              <tr><td colspan="8" style="text-align:center;padding:2.5rem;color: var(--color-text-muted);">Đang tải danh sách bài...</td></tr>
             </tbody>
           </table>
         </div>
@@ -63,11 +63,11 @@
   <div class="ca-modal-overlay" id="addProblemModal">
     <div class="ca-modal-box" style="max-width:620px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
-        <h3 style="margin:0;color:#fff;font-size:1.15rem;">📝 Thêm Đề Bài Vào Kỳ Thi</h3>
-        <button onclick="closeAddProblemModal()" style="background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer;">&times;</button>
+        <h3 style="margin:0;color: var(--color-text);font-size:1.15rem;">📝 Thêm Đề Bài Vào Kỳ Thi</h3>
+        <button onclick="closeAddProblemModal()" style="background: none;border: none;color: var(--color-text-muted);font-size:1.3rem;cursor:pointer;">&times;</button>
       </div>
 
-      <div style="display:flex;gap:.5rem;margin-bottom:1.25rem;border-bottom:1px solid #1e293b;padding-bottom:.75rem;">
+      <div style="display:flex;gap:.5rem;margin-bottom:1.25rem;border-bottom: 1px solid var(--color-border-subtle);padding-bottom:.75rem;">
         <button type="button" id="tabProbNew" onclick="switchProbTab('new')" class="ca-btn ca-btn-primary" style="padding:.4rem .9rem;font-size:.82rem;">
           Tạo đề mới
         </button>
@@ -140,8 +140,8 @@
   <div class="ca-modal-overlay" id="statementModal">
     <div class="ca-modal-box" style="max-width:750px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
-        <h3 id="stmtModalTitle" style="margin:0;color:#fff;font-size:1.15rem;">Chỉnh Sửa Đề Bài</h3>
-        <button onclick="closeStatementModal()" style="background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer;">&times;</button>
+        <h3 id="stmtModalTitle" style="margin:0;color: var(--color-text);font-size:1.15rem;">Chỉnh Sửa Đề Bài</h3>
+        <button onclick="closeStatementModal()" style="background: none;border: none;color: var(--color-text-muted);font-size:1.3rem;cursor:pointer;">&times;</button>
       </div>
       <form onsubmit="event.preventDefault(); saveStatement();">
         <input type="hidden" id="stmt_prob_code">
@@ -175,13 +175,13 @@
   <div class="ca-modal-overlay" id="testcasesModal">
     <div class="ca-modal-box" style="max-width:750px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
-        <h3 id="tcModalTitle" style="margin:0;color:#fff;font-size:1.15rem;">Quản Lý Bộ Test</h3>
-        <button onclick="closeTestcasesModal()" style="background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer;">&times;</button>
+        <h3 id="tcModalTitle" style="margin:0;color: var(--color-text);font-size:1.15rem;">Quản Lý Bộ Test</h3>
+        <button onclick="closeTestcasesModal()" style="background: none;border: none;color: var(--color-text-muted);font-size:1.3rem;cursor:pointer;">&times;</button>
       </div>
 
       <!-- Add Test Form -->
-      <div style="background:#090d16;padding:1rem;border:1px solid #1e293b;border-radius:8px;margin-bottom:1.25rem;">
-        <h4 style="margin:0 0 .75rem 0;color:#60a5fa;font-size:.88rem;">➕ Thêm Testcase Mới</h4>
+      <div style="background: var(--color-bg);padding:1rem;border: 1px solid var(--color-border-subtle);border-radius:8px;margin-bottom:1.25rem;">
+        <h4 style="margin:0 0 .75rem 0;color: var(--color-primary);font-size:.88rem;">➕ Thêm Testcase Mới</h4>
         <input type="hidden" id="tc_prob_code">
         <div class="ca-grid-2">
           <div class="ca-form-group">
@@ -213,7 +213,7 @@
             </tr>
           </thead>
           <tbody id="tcTbody">
-            <tr><td colspan="5" style="text-align:center;padding:1.5rem;color:#94a3b8;">Chưa có testcase nào.</td></tr>
+            <tr><td colspan="5" style="text-align:center;padding:1.5rem;color: var(--color-text-muted);">Chưa có testcase nào.</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,29 +234,29 @@
       const res = await ContestAdminAPI.getProblems(contestKey);
       const tbody = document.getElementById('problemsTbody');
       if (!res.data || res.data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:2.5rem;color:#94a3b8;">Chưa có đề bài nào trong kỳ thi.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:2.5rem;color: var(--color-text-muted);">Chưa có đề bài nào trong kỳ thi.</td></tr>';
         return;
       }
 
       tbody.innerHTML = res.data.map(p => `
         <tr>
-          <td style="font-family:monospace;font-weight:800;color:#60a5fa;text-align:center;font-size:1.05rem;">
+          <td style="font-family:monospace;font-weight:800;color: var(--color-primary);text-align:center;font-size:1.05rem;">
             ${p.prefix}
           </td>
           <td>
-            <div style="font-weight:700;color:#fff;">${p.name}</div>
-            <div style="font-size:.74rem;color:#94a3b8;font-family:monospace;">${p.code} &bull; ${p.time_limit}s &bull; ${Math.round(p.memory_limit/1024)}MB</div>
+            <div style="font-weight:700;color: #fff;">${p.name}</div>
+            <div style="font-size:.74rem;color: var(--color-text-muted);font-family:monospace;">${p.code} &bull; ${p.time_limit}s &bull; ${Math.round(p.memory_limit/1024)}MB</div>
           </td>
           <td style="text-align:center;font-weight:700;">${p.points}</td>
           <td style="text-align:center;">
-            <span style="font-size:.76rem;font-weight:700;padding:.2rem .6rem;border-radius:6px;background:${p.difficulty === 'easy' ? 'rgba(16,185,129,.15);color:#10b981;' : (p.difficulty === 'medium' ? 'rgba(245,158,11,.15);color:#f59e0b;' : 'rgba(239,68,68,.15);color:#ef4444;')}">
+            <span style="font-size:.76rem;font-weight:700;padding:.2rem .6rem;border-radius:6px;background: ${p.difficulty === 'easy' ? 'rgba(16,185,129,.15);color: #10b981;' : (p.difficulty === 'medium' ? 'rgba(245,158,11,.15);color: #f59e0b;' : 'rgba(239,68,68,.15);color: #ef4444;')}">
               ${p.difficulty.toUpperCase()}
             </span>
           </td>
           <td style="text-align:center;">
             <span class="ca-badge ca-badge-running">READY</span>
           </td>
-          <td style="text-align:center;font-weight:700;color:#10b981;">${p.solved_count}</td>
+          <td style="text-align:center;font-weight:700;color: #10b981;">${p.solved_count}</td>
           <td style="text-align:center;font-weight:700;">${p.submissions_count}</td>
           <td style="text-align:right;white-space:nowrap;">
             <button onclick="openStatementModal('${p.code}')" class="ca-btn ca-btn-secondary" style="padding:.28rem .6rem;font-size:.76rem;margin-right:3px;">
@@ -381,12 +381,12 @@
       const res = await ContestAdminAPI.getTestcases(contestKey, code);
       const tbody = document.getElementById('tcTbody');
       if (!res.data || res.data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:1.5rem;color:#94a3b8;">Chưa có testcase nào.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:1.5rem;color: var(--color-text-muted);">Chưa có testcase nào.</td></tr>';
         return;
       }
       tbody.innerHTML = res.data.map(t => `
         <tr>
-          <td style="font-family:monospace;font-weight:700;color:#60a5fa;">#${t.id}</td>
+          <td style="font-family:monospace;font-weight:700;color: var(--color-primary);">#${t.id}</td>
           <td style="font-family:monospace;">${t.input_file}</td>
           <td style="font-family:monospace;">${t.output_file || '—'}</td>
           <td>${t.input_size} B / ${t.output_size} B</td>

@@ -15,20 +15,20 @@
   <link rel="stylesheet" href="/frontend/css/admin/dashboard.css">
   <script src="/frontend/js/core/admin-guard.js"></script>
   <style>
-    .tab-nav { display: flex; gap: 0.5rem; border-bottom: 1px solid #1e293b; margin-bottom: 1.5rem; flex-wrap: wrap; }
-    .tab-btn { background: transparent; border: none; color: #94a3b8; font-size: 0.92rem; font-weight: 600; padding: 0.75rem 1.25rem; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
-    .tab-btn:hover { color: #f8fafc; }
-    .tab-btn.active { color: #3b82f6; border-bottom-color: #3b82f6; background: rgba(59, 130, 246, 0.05); }
+    .tab-nav { display: flex; gap: 0.5rem; border-bottom: 1px solid var(--color-border-subtle); margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .tab-btn { background: transparent; border: none; color: var(--color-text-muted); font-size: 0.92rem; font-weight: 600; padding: 0.75rem 1.25rem; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
+    .tab-btn:hover { color: var(--color-text); }
+    .tab-btn.active { color: var(--color-primary); border-bottom-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 5%, transparent); }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
     .form-group { margin-bottom: 1.25rem; }
-    .form-label { display: block; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; text-transform: uppercase; margin-bottom: 0.4rem; }
-    .form-input, .form-select, .form-textarea { width: 100%; background: #090d16; border: 1px solid #334155; border-radius: 8px; padding: 0.65rem 0.9rem; color: #f8fafc; font-size: 0.9rem; outline: none; }
-    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+    .form-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--color-text-secondary); text-transform: uppercase; margin-bottom: 0.4rem; }
+    .form-input, .form-select, .form-textarea { width: 100%; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.65rem 0.9rem; color: var(--color-text); font-size: 0.9rem; outline: none; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
     @media(max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1rem; }
-    .modal-box { background: #131c31; border: 1px solid #1e293b; border-radius: 14px; width: 100%; max-width: 550px; padding: 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    .modal-box { background: var(--color-card); border: 1px solid var(--color-border-subtle); border-radius: 14px; width: 100%; max-width: 550px; padding: 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
     .btn-freeze { background: #0284c7; color: #fff; }
     .btn-freeze:hover { background: #0369a1; }
     .btn-danger { background: #ef4444; color: #fff; }
@@ -47,7 +47,7 @@
         <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#DC2626"/><path d="M12 12L7 20L12 28M24 12L29 20L24 28M19 10L17 30" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
         <div>
           <div class="brand-title">CodeProOJ <span class="brand-badge">ADMIN</span></div>
-          <div style="font-size:.7rem;color:#94a3b8;">CodeProOJ Control Center</div>
+          <div style="font-size:.7rem;color: var(--color-text-muted);">CodeProOJ Control Center</div>
         </div>
       </a>
 
@@ -76,7 +76,7 @@
     <main class="admin-main">
       <div class="admin-topbar">
         <div class="topbar-title">
-          <h1 id="contestTitleHeader">Quản Lý Kỳ Thi: <span id="contestKeyBadge" style="color:#60a5fa;">...</span></h1>
+          <h1 id="contestTitleHeader">Quản Lý Kỳ Thi: <span id="contestKeyBadge" style="color: var(--color-primary);">...</span></h1>
           <p id="contestSubtitle">Cấu hình thời gian, đề bài, thí sinh, đóng băng bảng điểm và rejudge kỳ thi.</p>
         </div>
         <div class="topbar-actions">
@@ -101,7 +101,7 @@
         <div class="panel-box">
           <div class="panel-hdr">
             <h3><cp-icon name="settings" size="sm"></cp-icon> Thông tin chung &amp; Luật thi</h3>
-            <button class="btn-act" style="background:#2563eb;color:#fff;" onclick="saveContestSettings()">💾 Lưu thay đổi</button>
+            <button class="btn-act" style="background: var(--color-primary);color: #fff;" onclick="saveContestSettings()">💾 Lưu thay đổi</button>
           </div>
           <div class="panel-bdy">
             <form id="formContestSettings" onsubmit="event.preventDefault(); saveContestSettings();">
@@ -190,7 +190,7 @@
         <div class="panel-box">
           <div class="panel-hdr">
             <h3>📝 Danh sách Bài thi trong Contest</h3>
-            <button class="btn-act" style="background:#10b981;color:#fff;" onclick="openAddProblemModal()"><cp-icon name="plus" size="sm"></cp-icon> Thêm bài tập vào kỳ thi</button>
+            <button class="btn-act" style="background: #10b981;color: #fff;" onclick="openAddProblemModal()"><cp-icon name="plus" size="sm"></cp-icon> Thêm bài tập vào kỳ thi</button>
           </div>
           <div class="panel-bdy" style="padding:0;">
             <table class="admin-tbl">
@@ -207,7 +207,7 @@
                 </tr>
               </thead>
               <tbody id="problemsTableBody">
-                <tr><td colspan="8" style="text-align:center;color:#94a3b8;padding:2rem;">Đang tải danh sách bài...</td></tr>
+                <tr><td colspan="8" style="text-align:center;color: var(--color-text-muted);padding:2rem;">Đang tải danh sách bài...</td></tr>
               </tbody>
             </table>
           </div>
@@ -219,7 +219,7 @@
         <div class="panel-box">
           <div class="panel-hdr">
             <h3><cp-icon name="users" size="sm"></cp-icon> Danh sách Thí sinh Tham Gia</h3>
-            <button class="btn-act" style="background:#3b82f6;color:#fff;" onclick="openAddParticipantModal()"><cp-icon name="plus" size="sm"></cp-icon> Thêm thí sinh</button>
+            <button class="btn-act" style="background: var(--color-primary);color: #fff;" onclick="openAddParticipantModal()"><cp-icon name="plus" size="sm"></cp-icon> Thêm thí sinh</button>
           </div>
           <div class="panel-bdy" style="padding:0;">
             <table class="admin-tbl">
@@ -235,7 +235,7 @@
                 </tr>
               </thead>
               <tbody id="participantsTableBody">
-                <tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:2rem;">Đang tải danh sách thí sinh...</td></tr>
+                <tr><td colspan="7" style="text-align:center;color: var(--color-text-muted);padding:2rem;">Đang tải danh sách thí sinh...</td></tr>
               </tbody>
             </table>
           </div>
@@ -256,7 +256,7 @@
             <table class="admin-tbl" id="scoreboardTable">
               <thead id="scoreboardHeader"></thead>
               <tbody id="scoreboardBody">
-                <tr><td colspan="10" style="text-align:center;color:#94a3b8;padding:2rem;">Đang tải bảng điểm...</td></tr>
+                <tr><td colspan="10" style="text-align:center;color: var(--color-text-muted);padding:2rem;">Đang tải bảng điểm...</td></tr>
               </tbody>
             </table>
           </div>
@@ -270,15 +270,15 @@
             <h3>🔄 Chấm Lại Toàn Bộ Kỳ Thi (Rejudge Contest)</h3>
           </div>
           <div class="panel-bdy">
-            <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);padding:1.25rem;border-radius:10px;margin-bottom:1.5rem;">
-              <h4 style="color:#f87171;margin:0 0 0.5rem 0;">⚠️ Lưu ý quan trọng</h4>
-              <p style="color:#cbd5e1;font-size:0.9rem;margin:0;">
+            <div style="background: rgba(239,68,68,0.08);border: 1px solid rgba(239,68,68,0.3);padding:1.25rem;border-radius:10px;margin-bottom:1.5rem;">
+              <h4 style="color: #f87171;margin:0 0 0.5rem 0;">⚠️ Lưu ý quan trọng</h4>
+              <p style="color: var(--color-text-secondary);font-size:0.9rem;margin:0;">
                 Tính năng này sẽ đặt lại kết quả và gửi toàn bộ các bài nộp của kỳ thi vào cụm máy chấm. Thao tác này phù hợp khi bạn vừa cập nhật lại bộ test case hoặc điểm số của các bài tập.
               </p>
             </div>
             <div style="margin-bottom:1.5rem;">
-              <div style="font-size:1.1rem;font-weight:700;color:#fff;">
-                Tổng số bài nộp trong kỳ thi: <span id="rejudgeSubCount" style="color:#60a5fa;">0</span>
+              <div style="font-size:1.1rem;font-weight:700;color: #fff;">
+                Tổng số bài nộp trong kỳ thi: <span id="rejudgeSubCount" style="color: var(--color-primary);">0</span>
               </div>
             </div>
             <button class="btn-top btn-danger" style="padding:0.75rem 1.5rem;font-size:0.95rem;" onclick="triggerContestRejudge()">
@@ -309,7 +309,7 @@
                 </tr>
               </thead>
               <tbody id="clarificationsTableBody">
-                <tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:2rem;">Chưa có câu hỏi nào.</td></tr>
+                <tr><td colspan="7" style="text-align:center;color: var(--color-text-muted);padding:2rem;">Chưa có câu hỏi nào.</td></tr>
               </tbody>
             </table>
           </div>
@@ -321,7 +321,7 @@
   <!-- Modal Add Problem -->
   <div class="modal-overlay" id="modalAddProblem">
     <div class="modal-box">
-      <h3 style="margin-top:0;color:#fff;"><cp-icon name="plus" size="sm"></cp-icon> Thêm bài tập vào kỳ thi</h3>
+      <h3 style="margin-top:0;color: var(--color-text);"><cp-icon name="plus" size="sm"></cp-icon> Thêm bài tập vào kỳ thi</h3>
       <div class="form-group">
         <label class="form-label">Mã bài tập (Code)</label>
         <input type="text" id="addProbCode" class="form-input" placeholder="Ví dụ: SUMA, KNAPSACK">
@@ -346,7 +346,7 @@
   <!-- Modal Add Participant -->
   <div class="modal-overlay" id="modalAddParticipant">
     <div class="modal-box">
-      <h3 style="margin-top:0;color:#fff;"><cp-icon name="plus" size="sm"></cp-icon> Thêm thí sinh vào kỳ thi</h3>
+      <h3 style="margin-top:0;color: var(--color-text);"><cp-icon name="plus" size="sm"></cp-icon> Thêm thí sinh vào kỳ thi</h3>
       <div class="form-group">
         <label class="form-label">Tên tài khoản (Username)</label>
         <input type="text" id="addPartUsername" class="form-input" placeholder="Nhập username thí sinh">
@@ -393,7 +393,7 @@
     }
 
     function renderContestDetails() {
-      document.getElementById('contestTitleHeader').innerHTML = `Quản Lý Kỳ Thi: <span style="color:#60a5fa;">${contestData.name}</span>`;
+      document.getElementById('contestTitleHeader').innerHTML = `Quản Lý Kỳ Thi: <span style="color: var(--color-primary);">${contestData.name}</span>`;
       document.getElementById('btnViewPublicContest').href = `/contest/${contestData.key}`;
       document.getElementById('tabCountProblems').textContent = contestData.problems.length;
       document.getElementById('tabCountParticipants').textContent = contestData.participants.length;
@@ -427,20 +427,20 @@
       // Problems table
       const probTbody = document.getElementById('problemsTableBody');
       if (contestData.problems.length === 0) {
-        probTbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#94a3b8;padding:2rem;">Chưa có bài thi nào trong kỳ thi. Nhấn "Thêm bài tập" để gán bài.</td></tr>`;
+        probTbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color: var(--color-text-muted);padding:2rem;">Chưa có bài thi nào trong kỳ thi. Nhấn "Thêm bài tập" để gán bài.</td></tr>`;
       } else {
         const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         probTbody.innerHTML = contestData.problems.map((p, idx) => `
           <tr>
-            <td style="font-weight:700;color:#60a5fa;">${letters[idx] || (idx + 1)}</td>
+            <td style="font-weight:700;color: var(--color-primary);">${letters[idx] || (idx + 1)}</td>
             <td><code>${p.code}</code></td>
             <td><strong>${p.name}</strong></td>
             <td><span class="badge-v bv-other">${p.points} đ</span></td>
-            <td style="font-size:0.8rem;color:#94a3b8;">${p.time_limit}s / ${p.memory_limit}MB</td>
+            <td style="font-size:0.8rem;color: var(--color-text-muted);">${p.time_limit}s / ${p.memory_limit}MB</td>
             <td><span class="badge-v bv-AC">${p.ac_count} AC</span></td>
             <td>${p.total_submissions} bài</td>
             <td>
-              <button class="btn-act" style="color:#f87171;" onclick="removeProblem('${p.code}')">🗑️ Gỡ</button>
+              <button class="btn-act" style="color: #f87171;" onclick="removeProblem('${p.code}')">🗑️ Gỡ</button>
             </td>
           </tr>
         `).join('');
@@ -449,18 +449,18 @@
       // Participants table
       const partTbody = document.getElementById('participantsTableBody');
       if (contestData.participants.length === 0) {
-        partTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:2rem;">Chưa có thí sinh tham gia.</td></tr>`;
+        partTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color: var(--color-text-muted);padding:2rem;">Chưa có thí sinh tham gia.</td></tr>`;
       } else {
         partTbody.innerHTML = contestData.participants.map((u, i) => `
           <tr>
             <td>${i + 1}</td>
             <td><strong>${u.username}</strong></td>
             <td>${u.display_name}</td>
-            <td><span style="font-weight:700;color:#34d399;">${u.score || 0}</span></td>
+            <td><span style="font-weight:700;color: #34d399;">${u.score || 0}</span></td>
             <td>${u.cumtime || 0}s</td>
             <td><span class="badge-v bv-AC">Hợp lệ</span></td>
             <td>
-              <button class="btn-act" style="color:#f87171;" onclick="removeParticipant('${u.username}')">Xóa</button>
+              <button class="btn-act" style="color: #f87171;" onclick="removeParticipant('${u.username}')">Xóa</button>
             </td>
           </tr>
         `).join('');
@@ -469,7 +469,7 @@
       // Clarifications table
       const clarTbody = document.getElementById('clarificationsTableBody');
       if (!contestData.clarifications || contestData.clarifications.length === 0) {
-        clarTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:2rem;">Chưa có câu hỏi làm rõ đề bài nào.</td></tr>`;
+        clarTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color: var(--color-text-muted);padding:2rem;">Chưa có câu hỏi làm rõ đề bài nào.</td></tr>`;
       } else {
         clarTbody.innerHTML = contestData.clarifications.map(c => `
           <tr>
@@ -477,9 +477,9 @@
             <td>${c.user}</td>
             <td><code>${c.problem_code || 'Toàn kỳ thi'}</code></td>
             <td>${c.question}</td>
-            <td style="color:${c.answer ? '#34d399' : '#f59e0b'};">${c.answer || '<em>Chưa trả lời</em>'}</td>
+            <td style="color: ${c.answer ? '#34d399' : '#f59e0b'};">${c.answer || '<em>Chưa trả lời</em>'}</td>
             <td>${c.is_public ? '✅ Công khai' : '🔒 Riêng tư'}</td>
-            <td style="font-size:0.75rem;color:#94a3b8;">${new Date(c.date).toLocaleString('vi-VN')}</td>
+            <td style="font-size:0.75rem;color: var(--color-text-muted);">${new Date(c.date).toLocaleString('vi-VN')}</td>
           </tr>
         `).join('');
       }
@@ -622,26 +622,26 @@
     async function triggerContestRejudge() {
       if (!confirm(`Xác nhận rejudge toàn bộ bài nộp của kỳ thi ${contestKey}? Quá trình này sẽ chấm lại và cập nhật bảng điểm!`)) return;
       const statusDiv = document.getElementById('rejudgeStatusMsg');
-      statusDiv.innerHTML = '<span style="color:#f59e0b;">⏳ Đang gửi lệnh rejudge...</span>';
+      statusDiv.innerHTML = '<span style="color: #f59e0b;">⏳ Đang gửi lệnh rejudge...</span>';
       try {
         const res = await fetch(`/api/v2/rejudge/contest/${contestKey}`, { method: 'POST', headers: window.adminApiHeaders() });
         const json = await res.json();
-        statusDiv.innerHTML = `<span style="color:#10b981;">✅ ${json.data?.message || 'Đã kích hoạt rejudge thành công!'}</span>`;
+        statusDiv.innerHTML = `<span style="color: #10b981;">✅ ${json.data?.message || 'Đã kích hoạt rejudge thành công!'}</span>`;
         setTimeout(loadContestData, 2000);
       } catch (err) {
-        statusDiv.innerHTML = `<span style="color:#ef4444;">❌ Lỗi: ${err.message}</span>`;
+        statusDiv.innerHTML = `<span style="color: #ef4444;">❌ Lỗi: ${err.message}</span>`;
       }
     }
 
     async function loadScoreboard() {
       const thead = document.getElementById('scoreboardHeader');
       const tbody = document.getElementById('scoreboardBody');
-      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:2rem;color:#94a3b8;">Đang tải bảng điểm...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:2rem;color: var(--color-text-muted);">Đang tải bảng điểm...</td></tr>';
       try {
         const res = await fetch(`/api/v2/contest/${contestKey}/scoreboard`);
         const json = await res.json();
         if (json.status !== 200 || !json.data) {
-          tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#ef4444;">Không thể tải bảng điểm.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color: #ef4444;">Không thể tải bảng điểm.</td></tr>';
           return;
         }
         const sb = json.data;
@@ -656,7 +656,7 @@
         thead.innerHTML = thHtml;
 
         if (rows.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="${4 + probs.length}" style="text-align:center;color:#94a3b8;padding:2rem;">Chưa có bài nộp nào trong kỳ thi.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="${4 + probs.length}" style="text-align:center;color: var(--color-text-muted);padding:2rem;">Chưa có bài nộp nào trong kỳ thi.</td></tr>`;
           return;
         }
 
@@ -664,23 +664,23 @@
           let rowHtml = `<tr>
             <td style="font-weight:700;">#${rankIdx + 1}</td>
             <td><strong>${r.user}</strong></td>
-            <td><strong style="color:#34d399;">${r.score}</strong></td>
+            <td><strong style="color: #34d399;">${r.score}</strong></td>
             <td>${r.cumtime}s</td>`;
           probs.forEach(p => {
             const resP = (r.problem_results && r.problem_results[p.code]) || {};
             if (resP.result === 'AC') {
-              rowHtml += `<td style="text-align:center;background:rgba(16,185,129,0.1);color:#34d399;font-weight:700;">+${resP.attempts || 1}</td>`;
+              rowHtml += `<td style="text-align:center;background: rgba(16,185,129,0.1);color: #34d399;font-weight:700;">+${resP.attempts || 1}</td>`;
             } else if (resP.attempts) {
-              rowHtml += `<td style="text-align:center;background:rgba(239,68,68,0.1);color:#f87171;">-${resP.attempts}</td>`;
+              rowHtml += `<td style="text-align:center;background: rgba(239,68,68,0.1);color: #f87171;">-${resP.attempts}</td>`;
             } else {
-              rowHtml += `<td style="text-align:center;color:#64748b;">—</td>`;
+              rowHtml += `<td style="text-align:center;color: var(--color-text-dim);">—</td>`;
             }
           });
           rowHtml += '</tr>';
           return rowHtml;
         }).join('');
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:#ef4444;">Lỗi: ${err.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color: #ef4444;">Lỗi: ${err.message}</td></tr>`;
       }
     }
 

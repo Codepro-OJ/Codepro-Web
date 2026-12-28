@@ -13,7 +13,10 @@ class ProfileSettingsAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
     def _verify_owner(self, request, target_user):
-        return request.user == target_user or request.user.is_staff or request.user.is_superuser
+        if request.user == target_user or request.user.is_superuser:
+            return True
+        # Staff must not take over other privileged accounts (e.g. by setting their password).
+        return request.user.is_staff and not (target_user.is_staff or target_user.is_superuser)
 
     def get(self, request, username):
         user = User.objects.filter(username=username).first()
@@ -98,6 +101,9 @@ class ProfileSettingsAPIView(APIView):
         if 'password' in acc and acc['password']:
             user.set_password(acc['password'])
             user.save()
+            from backend.auth.services.session import revoke_all_user_sessions
+            keep = request.COOKIES.get('cp_session') if request.user == user else None
+            revoke_all_user_sessions(user, except_raw_token=keep)
 
         st.save()
 

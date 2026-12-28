@@ -32,15 +32,15 @@
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div>
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem;">
-            <a href="/" style="color: #94a3b8; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
+            <a href="/" style="color: var(--color-text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600;">
               &larr; Trang chủ
             </a>
             <span style="color: #475569;">•</span>
-            <a id="backToDashLink" href="#" style="color: #38bdf8; text-decoration: none; font-size: 0.9rem; font-weight: 600;">
+            <a id="backToDashLink" href="#" style="color: var(--color-primary); text-decoration: none; font-size: 0.9rem; font-weight: 600;">
               Quay lại Bảng điều khiển cuộc thi
             </a>
           </div>
-          <h1 id="contestTitle" style="font-size: 1.5rem; color: #f8fafc; font-weight: 800; margin-top: 0.35rem;">
+          <h1 id="contestTitle" style="font-size: 1.5rem; color: var(--color-text); font-weight: 800; margin-top: 0.35rem;">
             BẢNG XẾP HẠNG THỜI GIAN THỰC
           </h1>
         </div>
@@ -59,7 +59,7 @@
     <!-- Scoreboard Table Container -->
     <div class="card" style="padding: 1.5rem; overflow-x: auto;">
       <div id="scoreboardWrapper">
-        <div style="text-align: center; color: #94a3b8; padding: 3rem;">Đang tải dữ liệu xếp hạng...</div>
+        <div style="text-align: center; color: var(--color-text-muted); padding: 3rem;">Đang tải dữ liệu xếp hạng...</div>
       </div>
     </div>
   </main>
@@ -79,7 +79,7 @@
         const json = await ContestAPI.getRanking(contestKey);
         const data = json.data;
         if (!data || !data.scoreboard) {
-          wrapper.innerHTML = '<div style="text-align: center; color: #94a3b8; padding: 2rem;">Chưa có dữ liệu bảng điểm.</div>';
+          wrapper.innerHTML = '<div style="text-align: center; color: var(--color-text-muted); padding: 2rem;">Chưa có dữ liệu bảng điểm.</div>';
           return;
         }
 
@@ -88,11 +88,11 @@
         const probs = data.contest.problems || [];
         let theadCols = probs.map(p => `
           <th style="text-align: center; width: 90px;">
-            <a href="/frontend/html/contest/problem/index.html?contest=${contestKey}&problem=${p.letter}" style="color: #f8fafc; text-decoration: none;">
+            <a href="/frontend/html/contest/problem/index.html?contest=${contestKey}&problem=${p.letter}" style="color: var(--color-text); text-decoration: none;">
               ${p.letter}
             </a>
             <br>
-            <span style="font-size: 0.7rem; color: #94a3b8;">${p.points}p</span>
+            <span style="font-size: 0.7rem; color: var(--color-text-muted);">${p.points}p</span>
           </th>
         `).join('');
 
@@ -100,7 +100,7 @@
           let probCols = probs.map(p => {
             const pInfo = row.problems[p.letter] || { status: 'none', score: 0 };
             if (pInfo.status === 'AC') {
-              return `<td style="text-align: center; background: rgba(16, 185, 129, 0.08); color: #34d399; font-weight: 700;">+${pInfo.tries}<br><span style="font-size: 0.75rem; color: #94a3b8;">${pInfo.time}'</span></td>`;
+              return `<td style="text-align: center; background: rgba(16, 185, 129, 0.08); color: #34d399; font-weight: 700;">+${pInfo.tries}<br><span style="font-size: 0.75rem; color: var(--color-text-muted);">${pInfo.time}'</span></td>`;
             } else if (pInfo.status === 'WA') {
               return `<td style="text-align: center; background: rgba(239, 68, 68, 0.08); color: #f87171; font-weight: 700;">-${pInfo.tries}</td>`;
             }
@@ -113,12 +113,12 @@
                 ${row.rank <= 3 ? ['🥇', '🥈', '🥉'][row.rank - 1] + ' ' : ''}${row.rank}
               </td>
               <td>
-                <div style="font-weight: 700; color: #38bdf8; font-size: 1rem;">${row.user}</div>
-                <div style="font-size: 0.75rem; color: #94a3b8;">${row.rank_title || 'Thí sinh'}</div>
+                <div style="font-weight: 700; color: var(--color-primary); font-size: 1rem;">${row.user}</div>
+                <div style="font-size: 0.75rem; color: var(--color-text-muted);">${row.rank_title || 'Thí sinh'}</div>
               </td>
               <td style="text-align: center; font-weight: 800; color: #34d399; font-size: 1.1rem;">${row.solved}</td>
-              <td style="text-align: center; font-weight: 800; color: #f8fafc; font-size: 1.1rem;">${row.total_score}</td>
-              <td style="text-align: center; color: #94a3b8;">${row.penalty}</td>
+              <td style="text-align: center; font-weight: 800; color: var(--color-text); font-size: 1.1rem;">${row.total_score}</td>
+              <td style="text-align: center; color: var(--color-text-muted);">${row.penalty}</td>
               ${probCols}
             </tr>
           `;

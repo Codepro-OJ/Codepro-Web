@@ -62,7 +62,6 @@ def get_profile_data(username):
     return {
         'user_id': user.id,
         'username': user.username,
-        'email': user.email if user.email else '',
         'display_name': prof.display_name or user.get_full_name() or user.username,
         'avatar': prof.avatar or '',
         'cover': prof.cover or '',

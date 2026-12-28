@@ -60,9 +60,14 @@ class ProfileOverviewAPIView(APIView):
         # Check authorization
         authorized = False
         if token_key:
-            from rest_framework.authtoken.models import Token
-            token_obj = Token.objects.filter(key=token_key).first()
-            if token_obj and (token_obj.user == target_user or token_obj.user.is_staff or token_obj.user.is_superuser):
+            from rest_framework.exceptions import AuthenticationFailed
+            from backend.auth.security.token_auth import ExpiringTokenAuthentication
+            try:  # same checks as the API (expiry, inactive user), not a raw key lookup
+                token_user, _ = ExpiringTokenAuthentication().authenticate_credentials(token_key)
+            except AuthenticationFailed:
+                token_user = None
+            if token_user and (token_user == target_user or token_user.is_superuser or (
+                    token_user.is_staff and not (target_user.is_staff or target_user.is_superuser))):
                 authorized = True
 
         if not authorized:

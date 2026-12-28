@@ -15,21 +15,21 @@
   <link rel="stylesheet" href="/frontend/css/components/navbar.css">
   <link rel="stylesheet" href="/frontend/css/components/card.css">
   <style>
-    .blog-header-hero { background: radial-gradient(circle at top right, rgba(37,99,235,0.15), transparent 70%), #0d1322; border-bottom: 1px solid #1e293b; padding: 3rem 0; margin-bottom: 2rem; }
+    .blog-header-hero { background: radial-gradient(circle at top right, color-mix(in srgb, var(--color-primary) 15%, transparent), transparent 70%), var(--color-bg); border-bottom: 1px solid var(--color-border-subtle); padding: 3rem 0; margin-bottom: 2rem; }
     .hero-title { font-size: 2.2rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
-    .hero-sub { color: #94a3b8; font-size: 1.05rem; max-width: 650px; }
+    .hero-sub { color: var(--color-text-muted); font-size: 1.05rem; max-width: 650px; }
     .tag-filter-bar { display: flex; gap: 0.5rem; margin-top: 1.5rem; flex-wrap: wrap; }
-    .tag-pill { background: #131c31; border: 1px solid #1e293b; color: #cbd5e1; padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: all 0.15s; }
-    .tag-pill:hover, .tag-pill.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .tag-pill { background: var(--color-card); border: 1px solid var(--color-border-subtle); color: var(--color-text-secondary); padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: all 0.15s; }
+    .tag-pill:hover, .tag-pill.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
     .blog-layout { display: grid; grid-template-columns: 1fr 320px; gap: 2rem; align-items: flex-start; }
     @media(max-width: 992px) { .blog-layout { grid-template-columns: 1fr; } }
-    .post-card { background: #131c31; border: 1px solid #1e293b; border-radius: 12px; padding: 1.6rem; margin-bottom: 1.25rem; transition: transform 0.15s, border-color 0.15s; text-decoration: none; display: block; color: inherit; }
-    .post-card:hover { transform: translateY(-2px); border-color: #3b82f6; }
-    .post-title { font-size: 1.35rem; font-weight: 700; color: #fff; margin-bottom: 0.6rem; }
-    .post-excerpt { color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem; }
-    .post-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: #64748b; }
-    .author-info { display: flex; align-items: center; gap: 0.5rem; color: #cbd5e1; font-weight: 600; }
-    .author-avatar-sm { width: 28px; height: 28px; border-radius: 50%; background: #2563eb; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; }
+    .post-card { background: var(--color-card); border: 1px solid var(--color-border-subtle); border-radius: 12px; padding: 1.6rem; margin-bottom: 1.25rem; transition: transform 0.15s, border-color 0.15s; text-decoration: none; display: block; color: inherit; }
+    .post-card:hover { transform: translateY(-2px); border-color: var(--color-primary); }
+    .post-title { font-size: 1.35rem; font-weight: 700; color: var(--color-text); margin-bottom: 0.6rem; }
+    .post-excerpt { color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem; }
+    .post-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--color-text-dim); }
+    .author-info { display: flex; align-items: center; gap: 0.5rem; color: var(--color-text-secondary); font-weight: 600; }
+    .author-avatar-sm { width: 28px; height: 28px; border-radius: 50%; background: var(--color-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/frontend/css/global/theme.css">
   <link rel="stylesheet" href="/frontend/css/global/site-refresh.css">
@@ -80,37 +80,37 @@
     <div class="blog-layout">
       <!-- Left Column: Posts List -->
       <div id="postsContainer">
-        <div style="text-align:center;padding:3rem;color:#94a3b8;">Đang tải danh sách bài viết...</div>
+        <div style="text-align:center;padding:3rem;color: var(--color-text-muted);">Đang tải danh sách bài viết...</div>
       </div>
 
       <!-- Right Column: Sidebar -->
       <aside>
         <div class="card" style="margin-bottom:1.5rem;">
-          <h3 style="margin-top:0;font-size:1.1rem;color:#fff;">✍️ Đóng góp bài viết</h3>
-          <p style="font-size:0.88rem;color:#94a3b8;line-height:1.5;">
+          <h3 style="margin-top:0;font-size:1.1rem;color: var(--color-text);">✍️ Đóng góp bài viết</h3>
+          <p style="font-size:0.88rem;color: var(--color-text-muted);line-height:1.5;">
             Bạn có thuật toán thú vị hoặc lời giải hay? Hãy chia sẻ kiến thức cùng cộng đồng CodeProOJ!
           </p>
           <a href="/frontend/html/community/posts/create.html" class="btn btn-primary" style="display:block;text-align:center;width:100%;margin-top:1rem;">Viết bài mới</a>
         </div>
 
         <div class="card">
-          <h3 style="margin-top:0;font-size:1.1rem;color:#fff;">🔥 Chuyên mục phổ biến</h3>
+          <h3 style="margin-top:0;font-size:1.1rem;color: var(--color-text);">🔥 Chuyên mục phổ biến</h3>
           <ul style="list-style:none;padding:0;margin:0;font-size:0.9rem;">
-            <li style="padding:0.6rem 0;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;">
-              <span style="color:#cbd5e1;">Quy hoạch động bao lồi (CHT)</span>
-              <span style="color:#64748b;">14 bài</span>
+            <li style="padding:0.6rem 0;border-bottom: 1px solid var(--color-border-subtle);display:flex;justify-content:space-between;">
+              <span style="color: var(--color-text-secondary);">Quy hoạch động bao lồi (CHT)</span>
+              <span style="color: var(--color-text-dim);">14 bài</span>
             </li>
-            <li style="padding:0.6rem 0;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;">
-              <span style="color:#cbd5e1;">Heavy-Light Decomposition</span>
-              <span style="color:#64748b;">8 bài</span>
+            <li style="padding:0.6rem 0;border-bottom: 1px solid var(--color-border-subtle);display:flex;justify-content:space-between;">
+              <span style="color: var(--color-text-secondary);">Heavy-Light Decomposition</span>
+              <span style="color: var(--color-text-dim);">8 bài</span>
             </li>
-            <li style="padding:0.6rem 0;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;">
-              <span style="color:#cbd5e1;">Suffix Automaton</span>
-              <span style="color:#64748b;">6 bài</span>
+            <li style="padding:0.6rem 0;border-bottom: 1px solid var(--color-border-subtle);display:flex;justify-content:space-between;">
+              <span style="color: var(--color-text-secondary);">Suffix Automaton</span>
+              <span style="color: var(--color-text-dim);">6 bài</span>
             </li>
             <li style="padding:0.6rem 0;display:flex;justify-content:space-between;">
-              <span style="color:#cbd5e1;">FFT &amp; Nhân đa thức</span>
-              <span style="color:#64748b;">5 bài</span>
+              <span style="color: var(--color-text-secondary);">FFT &amp; Nhân đa thức</span>
+              <span style="color: var(--color-text-dim);">5 bài</span>
             </li>
           </ul>
         </div>
@@ -170,7 +170,7 @@
     function renderPosts(posts) {
       const container = document.getElementById('postsContainer');
       if (posts.length === 0) {
-        container.innerHTML = '<div style="text-align:center;padding:3rem;color:#94a3b8;">Không có bài viết nào phù hợp.</div>';
+        container.innerHTML = '<div style="text-align:center;padding:3rem;color: var(--color-text-muted);">Không có bài viết nào phù hợp.</div>';
         return;
       }
 

@@ -1,5 +1,5 @@
 h1, h2, h3, h4, h5, h6 {
-  color: #fff;
+  color: var(--color-text);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -10,7 +10,7 @@ h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
 
 code, pre {
   font-family: var(--font-family-mono);
-  background: #090d16;
+  background: var(--color-bg);
   border-radius: var(--radius-sm);
   padding: 0.2rem 0.4rem;
   font-size: 0.875rem;

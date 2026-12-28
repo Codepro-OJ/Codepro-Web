@@ -12,7 +12,7 @@ echo Cho Django API san sang...
 for /L %%I in (1,1,30) do (
     curl.exe --fail --silent --output NUL http://127.0.0.1:8000/ >nul 2>&1
     if not errorlevel 1 goto backend_ready
-    timeout /t 1 /nobreak >nul
+    ping 127.0.0.1 -n 2 >nul
 )
 echo [LOI] Django API khong san sang sau 30 giay. Kiem tra cua so backend.
 exit /b 1
@@ -23,7 +23,12 @@ start "CodeProOJ - Judge Server (9999)" /D "%~dp0" cmd /k "python judge-system\j
 
 ping 127.0.0.1 -n 2 >nul
 
-echo [3/4] Khoi dong Web Gateway (Port 8888)...
+echo [3/4] Build trang TSX va khoi dong Web Gateway (Port 8888)...
+call npm run build:web
+if errorlevel 1 (
+    echo [LOI] Build giao dien that bai. Kiem tra loi o tren.
+    exit /b 1
+)
 start "CodeProOJ - Web Gateway (8888)" /D "%~dp0" cmd /k "node apps\web\server.js"
 
 ping 127.0.0.1 -n 2 >nul

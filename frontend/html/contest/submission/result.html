@@ -29,13 +29,13 @@
   <main class="container" style="padding-top: 1.5rem; padding-bottom: 4rem;">
     <!-- Top breadcrumb -->
     <div style="margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-      <a id="btnBackToProblem" href="#" style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.95rem;">
+      <a id="btnBackToProblem" href="#" style="color: var(--color-primary); text-decoration: none; font-weight: 600; font-size: 0.95rem;">
         &larr; Quay lại đề bài: <span id="backProbLabel">Bài A</span>
       </a>
-      <div style="display: flex; gap: 1rem; font-size: 0.85rem; color: #94a3b8;">
+      <div style="display: flex; gap: 1rem; font-size: 0.85rem; color: var(--color-text-muted);">
         <span id="contestNameBadge">HSG TIN HỌC 2026</span>
         <span>•</span>
-        <a id="btnToContestSubs" href="#" style="color: #38bdf8; text-decoration: none;">Xem tất cả bài nộp</a>
+        <a id="btnToContestSubs" href="#" style="color: var(--color-primary); text-decoration: none;">Xem tất cả bài nộp</a>
       </div>
     </div>
 
@@ -44,15 +44,15 @@
       <!-- Submission Header Info -->
       <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--contest-border);">
         <div>
-          <div style="font-size: 0.85rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Chi tiết bài nộp</div>
-          <h1 id="subIdHeading" style="font-size: 1.75rem; color: #f8fafc; font-weight: 800; margin-top: 0.25rem;">
+          <div style="font-size: 0.85rem; color: var(--color-text-muted); font-weight: 700; text-transform: uppercase;">Chi tiết bài nộp</div>
+          <h1 id="subIdHeading" style="font-size: 1.75rem; color: var(--color-text); font-weight: 800; margin-top: 0.25rem;">
             Submission #------
           </h1>
         </div>
-        <div style="text-align: right; font-size: 0.9rem; color: #cbd5e1;">
-          <div>Bài: <strong id="probFullTitle" style="color: #f8fafc;">--</strong></div>
-          <div style="color: #94a3b8; font-size: 0.85rem; margin-top: 0.2rem;">
-            Ngôn ngữ: <strong id="subLanguage" style="color: #38bdf8;">--</strong> • Thí sinh: <span id="subAuthor">--</span>
+        <div style="text-align: right; font-size: 0.9rem; color: var(--color-text-secondary);">
+          <div>Bài: <strong id="probFullTitle" style="color: var(--color-text);">--</strong></div>
+          <div style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.2rem;">
+            Ngôn ngữ: <strong id="subLanguage" style="color: var(--color-primary);">--</strong> • Thí sinh: <span id="subAuthor">--</span>
           </div>
         </div>
       </div>
@@ -89,12 +89,12 @@
 
       <!-- Testcases Breakdown Section -->
       <div style="margin-bottom: 2rem;">
-        <h3 style="font-size: 1.1rem; color: #f8fafc; font-weight: 700; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="font-size: 1.1rem; color: var(--color-text); font-weight: 700; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
           <span>Chi tiết các Testcase</span>
-          <span style="font-size: 0.8rem; color: #64748b; font-weight: normal;">*Dữ liệu ẩn được bảo vệ theo quy chế cuộc thi</span>
+          <span style="font-size: 0.8rem; color: var(--color-text-dim); font-weight: normal;">*Dữ liệu ẩn được bảo vệ theo quy chế cuộc thi</span>
         </h3>
         <div class="testcase-grid" id="testcaseGrid">
-          <div style="color: #94a3b8; font-size: 0.85rem; padding: 1rem;">Đang tải danh sách test...</div>
+          <div style="color: var(--color-text-muted); font-size: 0.85rem; padding: 1rem;">Đang tải danh sách test...</div>
         </div>
       </div>
 
@@ -114,12 +114,12 @@
       <!-- Embedded Source Code Viewer (Toggleable) -->
       <div id="sourceCodeViewerBox" style="display: none; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--contest-border);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-          <h4 style="font-size: 1rem; color: #f8fafc; font-weight: 700;">Mã nguồn bài nộp</h4>
+          <h4 style="font-size: 1rem; color: var(--color-text); font-weight: 700;">Mã nguồn bài nộp</h4>
           <button id="btnCopyCode" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.3rem 0.75rem;">
             📋 Sao chép code
           </button>
         </div>
-        <pre id="sourceCodePre" style="background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 1rem; color: #f8fafc; font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; overflow-x: auto; max-height: 400px; line-height: 1.5; white-space: pre;"></pre>
+        <pre id="sourceCodePre" style="background: var(--color-bg-secondary); border: 1px solid var(--color-border-subtle); border-radius: 8px; padding: 1rem; color: var(--color-text); font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; overflow-x: auto; max-height: 400px; line-height: 1.5; white-space: pre;"></pre>
       </div>
     </div>
   </main>
@@ -249,7 +249,7 @@
             { case: 4, status: 'AC', time_ms: 22, memory_mb: 6.4 }
           ];
         } else {
-          grid.innerHTML = '<div style="color: #94a3b8; font-size: 0.9rem; padding: 0.5rem;">Đang cập nhật kết quả từng test...</div>';
+          grid.innerHTML = '<div style="color: var(--color-text-muted); font-size: 0.9rem; padding: 0.5rem;">Đang cập nhật kết quả từng test...</div>';
           return;
         }
       }
@@ -261,11 +261,11 @@
 
         return `
           <div class="tc-card ${cardClass}">
-            <div style="font-weight: 700; color: #f8fafc;">
+            <div style="font-weight: 700; color: var(--color-text);">
               Test #${tc.case}
             </div>
             <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <span style="font-size: 0.75rem; color: #94a3b8;">${tc.time_ms || 15} ms</span>
+              <span style="font-size: 0.75rem; color: var(--color-text-muted);">${tc.time_ms || 15} ms</span>
               <span class="tc-status-icon">${mark}</span>
             </div>
           </div>

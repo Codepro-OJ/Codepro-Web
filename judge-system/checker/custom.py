@@ -8,6 +8,16 @@ import subprocess
 import tempfile
 from typing import Tuple
 
+from sandbox.process import IsolatedRunnerHelper, RUNTIME_ENV
+
+# Not the contestant uid (65534): the checker directory holds the answer file.
+CHECKER_UID = 65533
+
+
+class CheckerError(Exception):
+    """The checker itself failed, so the output can be judged neither right nor wrong."""
+
+
 class CustomChecker:
     @staticmethod
     def run_custom(
@@ -21,21 +31,31 @@ class CustomChecker:
         Executes a custom checker.
         Supports both testlib binary and .py custom checker scripts.
         Command line convention: checker <input_file> <output_file> <answer_file>
+        Raises CheckerError when the checker crashes, times out or reports _fail.
         """
         if not os.path.exists(checker_path):
-            return False, f"Checker file not found: {checker_path}"
+            raise CheckerError("Checker file not found")
 
         with tempfile.TemporaryDirectory() as tmp_dir:
             inp_file = os.path.join(tmp_dir, "input.txt")
             out_file = os.path.join(tmp_dir, "user.out")
             ans_file = os.path.join(tmp_dir, "answer.ans")
 
-            with open(inp_file, "w", encoding="utf-8") as f:
+            with open(inp_file, "w", encoding="utf-8", newline="") as f:
                 f.write(input_data)
-            with open(out_file, "w", encoding="utf-8") as f:
+            with open(out_file, "w", encoding="utf-8", newline="") as f:
                 f.write(user_output)
-            with open(ans_file, "w", encoding="utf-8") as f:
+            with open(ans_file, "w", encoding="utf-8", newline="") as f:
                 f.write(expected_output)
+
+            preexec = None
+            if os.name != "nt" and IsolatedRunnerHelper:
+                if os.getuid() == 0:
+                    for path in (tmp_dir, inp_file, out_file, ans_file):
+                        os.chown(path, CHECKER_UID, CHECKER_UID)
+                preexec = IsolatedRunnerHelper.get_preexec_fn(
+                    time_limit_sec=time_limit_sec, memory_limit_mb=512,
+                    target_uid=CHECKER_UID, target_gid=CHECKER_UID)
 
             # Determine command
             if checker_path.endswith(".py"):
@@ -51,7 +71,10 @@ class CustomChecker:
                     text=True,
                     encoding="utf-8",
                     errors="replace",
-                    timeout=time_limit_sec
+                    timeout=time_limit_sec,
+                    cwd=tmp_dir,
+                    env={key: os.environ[key] for key in RUNTIME_ENV if key in os.environ},
+                    preexec_fn=preexec
                 )
 
                 # Testlib exit codes:
@@ -59,17 +82,16 @@ class CustomChecker:
                 # 1 = _wa
                 # 2 = _pe
                 # 3 = _fail
-                msg = (proc.stderr.strip() or proc.stdout.strip())
+                msg = (proc.stderr.strip() or proc.stdout.strip())[:1000]
                 if proc.returncode == 0:
                     return True, msg or "Custom checker: OK"
                 elif proc.returncode == 1:
                     return False, f"Custom checker: WA - {msg}"
                 elif proc.returncode == 2:
                     return False, f"Custom checker: PE - {msg}"
-                else:
-                    return False, f"Custom checker failure (exit {proc.returncode}): {msg}"
+                raise CheckerError(f"Custom checker failure (exit {proc.returncode}): {msg}")
 
             except subprocess.TimeoutExpired:
-                return False, "Custom checker timed out"
-            except Exception as e:
-                return False, f"Custom checker execution error: {str(e)}"
+                raise CheckerError("Custom checker timed out")
+            except OSError as e:
+                raise CheckerError(f"Custom checker execution error: {e}")

@@ -21,7 +21,10 @@ services:
     image: redis:7-alpine
     container_name: codeprooj_redis
     restart: always
-    command: redis-server --appendonly yes
+    # Contestant code runs in the judge container on this network, so Redis must require a password.
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
     volumes:
       - redisdata:/data
     networks:
@@ -74,7 +77,7 @@ services:
       dockerfile: infrastructure/docker/problem-storage-queue/Dockerfile
     restart: always
     environment:
-      REDIS_URL: redis://redis:6379/1
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/1
       PROBLEM_STORAGE_INTERNAL_TOKEN: ${PROBLEM_STORAGE_INTERNAL_TOKEN:?Set PROBLEM_STORAGE_INTERNAL_TOKEN in .env}
       BACKEND_VALIDATE_URL: http://backend:8000/api/v1/problem-storage/internal/validate
     depends_on:
@@ -112,7 +115,7 @@ services:
       EMAIL_USE_TLS: ${EMAIL_USE_TLS:-True}
       EMAIL_USE_SSL: ${EMAIL_USE_SSL:-False}
       DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-noreply@codeprooj.com}
-      REDIS_URL: redis://redis:6379/0
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
       PROBLEM_STORAGE_ENDPOINT: ${PROBLEM_STORAGE_ENDPOINT:?Set PROBLEM_STORAGE_ENDPOINT in .env}
       PROBLEM_STORAGE_PUBLIC_ENDPOINT: ${PROBLEM_STORAGE_PUBLIC_ENDPOINT:?Set PROBLEM_STORAGE_PUBLIC_ENDPOINT in .env}
       PROBLEM_STORAGE_ACCESS_KEY: ${PROBLEM_STORAGE_ACCESS_KEY:?Set PROBLEM_STORAGE_ACCESS_KEY in .env}
@@ -207,7 +210,7 @@ services:
       BACKEND_HOST: backend
       BACKEND_PORT: 8000
       JUDGE_AUTH_TOKEN: ${JUDGE_AUTH_TOKEN:?Set JUDGE_AUTH_TOKEN in .env}
-      JUDGE_QUEUE_REDIS_URL: redis://redis:6379/2
+      JUDGE_QUEUE_REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/2
       JUDGE_PROBLEM_DATA_DIR: /var/coding-platform/problem-data/problems
       TESTCASE_ENCRYPTION_KEY: ${TESTCASE_ENCRYPTION_KEY:?Set TESTCASE_ENCRYPTION_KEY in .env}
       JUDGE_STORAGE_DIR: /var/coding-platform/storage

@@ -88,6 +88,9 @@ def revoke_all_user_sessions(user: User, except_raw_token: str = None):
         current_hash = hash_token(except_raw_token)
         qs = qs.exclude(session_token_hash=current_hash)
     qs.update(is_active=False)
+    # The legacy DRF token is a second credential; it must not outlive a password reset/change.
+    from rest_framework.authtoken.models import Token
+    Token.objects.filter(user=user).delete()
 
 
 def get_user_active_sessions(user: User) -> list[dict]:

@@ -4,10 +4,14 @@ from rest_framework.authtoken.models import Token
 from rest_framework.test import APIClient
 
 from backend.judge.models import Profile
+from security.api_security.rate_limit import RateLimiter
 
 
 class PublicProfilePrivacyTests(TestCase):
     def setUp(self):
+        # The login limiter is process-wide; earlier suites' login POSTs would otherwise trigger 429 here.
+        with RateLimiter._lock:
+            RateLimiter._requests.clear()
         self.member = User.objects.create_user(
             username='member', email='private@example.com', password='secret123'
         )
