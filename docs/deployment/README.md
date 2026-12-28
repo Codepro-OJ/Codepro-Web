@@ -23,7 +23,7 @@ Clone mã ứng dụng vào `/srv/codeprooj`. Tải kho đề từ S3/MinIO vào
 └── storage/contests/                 # gói đề theo kỳ thi tải từ S3
 ```
 
-PostgreSQL (`pgdata`) và Redis (`redisdata`) dùng Docker volumes. Django static (`staticfiles`) cũng dùng volume để Nginx trong Compose phục vụ `/static/`; frontend tại `/frontend/` vẫn do gateway Node phục vụ. Các SQL mẫu cũ trong `database/schemas/` không được nạp vào PostgreSQL; schema ứng dụng do Django migrations tạo. Đừng đưa `.env`, whitelist thật, database, testcase riêng hoặc dữ liệu `storage/` vào Git. Việc build image không mang các thư mục dữ liệu bền vững vào image; Compose gắn chúng từ máy chủ.
+PostgreSQL (`pgdata`) và Redis (`redisdata`) dùng Docker volumes. Django static (`staticfiles`) cũng dùng volume để Nginx trong Compose phục vụ `/static/`; frontend tại `/frontend/` vẫn do gateway Node phục vụ. Schema ứng dụng do Django migrations tạo. Đừng đưa `.env`, whitelist thật, database, testcase riêng hoặc dữ liệu `storage/` vào Git. Việc build image không mang các thư mục dữ liệu bền vững vào image; Compose gắn chúng từ máy chủ.
 
 ## Chuẩn bị máy chủ
 
