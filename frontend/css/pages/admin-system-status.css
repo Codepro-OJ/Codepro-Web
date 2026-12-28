@@ -1,0 +1,6 @@
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+.metric-card { background: var(--color-card); border: 1px solid var(--color-border-subtle); border-radius: 12px; padding: 1.5rem; }
+.table-stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+.table-stat-box { background: var(--pill-bg); border: 1px solid var(--color-border-subtle); border-radius: 8px; padding: 1rem; }
+.table-stat-lbl { font-size: 0.75rem; color: var(--color-text-dim); text-transform: uppercase; font-weight: 700; }
+.table-stat-val { font-size: 1.8rem; font-weight: 800; color: var(--color-primary); margin-top: 0.25rem; }

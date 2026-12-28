@@ -41,6 +41,23 @@ def user_has_org_permission(user, organization, permission_name):
     return permission_name in perms
 
 
+def is_full_control_role(role):
+    from .models import OrganizationPermission
+    return bool(role) and (role.name.lower() == 'owner' or
+                           OrganizationPermission.objects.filter(role=role, permission='*').exists())
+
+
+def can_manage_member(actor, organization, target_user, new_role=None):
+    """Only the owner (or platform admins) may grant full control or act on a full-control member."""
+    if actor.is_superuser or actor.is_staff or organization.owner_id == actor.id:
+        return True
+    if target_user.id == organization.owner_id or is_full_control_role(new_role):
+        return False
+    from .models import OrganizationMember
+    current = OrganizationMember.objects.filter(organization=organization, user=target_user).select_related('role').first()
+    return not (current and is_full_control_role(current.role))
+
+
 def get_user_org_role(user, organization):
     """Return user's role name in organization or None."""
     if not user or not user.is_authenticated or not user.is_active:

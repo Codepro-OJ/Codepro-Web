@@ -24,7 +24,7 @@
 
   <main class="profile-container">
     <div id="profileHeaderContainer">
-      <div style="text-align: center; color: #94a3b8; padding: 3rem;">Đang tải thông tin hồ sơ...</div>
+      <div style="text-align: center; color: var(--color-text-muted); padding: 3rem;">Đang tải thông tin hồ sơ...</div>
     </div>
 
     <div class="profile-card">
@@ -46,7 +46,7 @@
             </tr>
           </thead>
           <tbody id="contestsTableBody">
-            <tr><td colspan="6" style="text-align: center; color: #94a3b8; padding: 2.5rem;">Đang tải lịch sử thi đấu...</td></tr>
+            <tr><td colspan="6" style="text-align: center; color: var(--color-text-muted); padding: 2.5rem;">Đang tải lịch sử thi đấu...</td></tr>
           </tbody>
         </table>
       </div>
@@ -74,7 +74,7 @@
 
         const tbody = document.getElementById('contestsTableBody');
         if (list.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #94a3b8; padding: 2.5rem;">Thành viên này chưa tham gia cuộc thi nào.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--color-text-muted); padding: 2.5rem;">Thành viên này chưa tham gia cuộc thi nào.</td></tr>';
           return;
         }
 
@@ -86,9 +86,9 @@
 
           return `
             <tr>
-              <td style="text-align: center; color: #94a3b8;">${i + 1}</td>
+              <td style="text-align: center; color: var(--color-text-muted);">${i + 1}</td>
               <td>
-                <a href="/contests/${c.contest_id}" style="color: #f8fafc; font-weight: 700; text-decoration: none;">
+                <a href="/contests/${c.contest_id}" style="color: var(--color-text); font-weight: 700; text-decoration: none;">
                   ${c.contest_name}
                 </a>
               </td>
@@ -101,7 +101,7 @@
               <td style="text-align: center; font-weight: 800; color: ${chColor}; font-family: monospace; font-size: 0.95rem;">
                 ${ch}
               </td>
-              <td style="color: #94a3b8; font-size: 0.85rem;">
+              <td style="color: var(--color-text-muted); font-size: 0.85rem;">
                 ${c.start_time || '—'}
               </td>
             </tr>

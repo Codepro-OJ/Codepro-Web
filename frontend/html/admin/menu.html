@@ -17,17 +17,17 @@
   <script src="/frontend/js/core/admin-guard.js"></script>
   <style>
     :root {
-      --admin-bg: #0b1120;
-      --admin-card-bg: #131c31;
-      --admin-card-border: #1e293b;
-      --admin-card-hover: #1e2942;
-      --admin-primary: #dc2626;
-      --admin-accent-blue: #3b82f6;
-      --admin-accent-purple: #8b5cf6;
+      --admin-bg: var(--color-bg);
+      --admin-card-bg: var(--color-card);
+      --admin-card-border: var(--color-border);
+      --admin-card-hover: var(--color-card-hover);
+      --admin-primary: var(--color-primary);
+      --admin-accent-blue: var(--color-primary);
+      --admin-accent-purple: var(--color-accent);
       --admin-accent-emerald: #10b981;
       --admin-accent-amber: #f59e0b;
-      --admin-text-main: #f8fafc;
-      --admin-text-muted: #94a3b8;
+      --admin-text-main: var(--color-text);
+      --admin-text-muted: var(--color-text-muted);
     }
 
     body {
@@ -41,7 +41,7 @@
 
     /* Hub Header */
     .hub-header {
-      background: linear-gradient(180deg, rgba(30, 41, 59, 0.7) 0%, rgba(11, 17, 32, 0.95) 100%);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--color-card) 70%, transparent) 0%, rgba(11, 17, 32, 0.95) 100%);
       border-bottom: 1px solid var(--admin-card-border);
       padding: 2.2rem 2rem 1.8rem;
     }
@@ -70,7 +70,7 @@
       border-radius: 9999px;
       font-size: 0.78rem;
       font-weight: 700;
-      color: #fca5a5;
+      color: var(--color-danger);
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
@@ -111,14 +111,14 @@
 
     .btn-hub-secondary {
       background: rgba(255, 255, 255, 0.05);
-      color: #cbd5e1;
+      color: var(--color-text-secondary);
       border: 1px solid var(--admin-card-border);
     }
 
     .btn-hub-secondary:hover {
       background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      border-color: #475569;
+      border-color: var(--color-border);
     }
 
     .btn-hub-primary {
@@ -136,7 +136,7 @@
     .hub-title-block h1 {
       font-size: 2rem;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--color-text);
       margin: 0 0 0.5rem;
       display: flex;
       align-items: center;
@@ -184,15 +184,15 @@
       left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: #64748b;
+      color: var(--color-text-dim);
       pointer-events: none;
     }
 
     .search-input-box input {
       width: 100%;
       padding: 0.75rem 1rem 0.75rem 2.6rem;
-      background: #0f172a;
-      border: 1px solid #334155;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
       border-radius: 10px;
       color: #ffffff;
       font-size: 0.9rem;
@@ -202,8 +202,8 @@
     }
 
     .search-input-box input:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
       background: #0d1527;
     }
 
@@ -211,7 +211,7 @@
       display: flex;
       align-items: center;
       gap: 1rem;
-      background: rgba(15, 23, 42, 0.8);
+      background: color-mix(in srgb, var(--color-card) 80%, transparent);
       border: 1px solid var(--admin-card-border);
       padding: 0.6rem 1.1rem;
       border-radius: 10px;
@@ -258,7 +258,7 @@
     .hub-section-title {
       font-size: 1.15rem;
       font-weight: 700;
-      color: #f1f5f9;
+      color: var(--color-text);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -276,11 +276,11 @@
     }
 
     .section-icon-red { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-    .section-icon-purple { background: rgba(139, 92, 246, 0.15); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.3); }
-    .section-icon-blue { background: rgba(59, 130, 246, 0.15); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .section-icon-purple { background: color-mix(in srgb, var(--color-accent) 15%, transparent); color: #c4b5fd; border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent); }
+    .section-icon-blue { background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary); border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent); }
     .section-icon-emerald { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .section-icon-amber { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
-    .section-icon-cyan { background: rgba(6, 182, 212, 0.15); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.3); }
+    .section-icon-amber { background: rgba(245, 158, 11, 0.15); color: var(--color-warning); border: 1px solid rgba(245, 158, 11, 0.3); }
+    .section-icon-cyan { background: rgba(6, 182, 212, 0.15); color: var(--color-primary); border: 1px solid rgba(6, 182, 212, 0.3); }
 
     .hub-section-count {
       font-size: 0.8rem;
@@ -327,14 +327,14 @@
 
     .admin-card:hover {
       background: var(--admin-card-hover);
-      border-color: #334155;
+      border-color: var(--color-border);
       transform: translateY(-3px);
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
     }
 
     .admin-card.featured-card {
       border-color: rgba(220, 38, 38, 0.45);
-      background: linear-gradient(145deg, #161e33, #111827);
+      background: linear-gradient(145deg, #161e33, var(--color-bg-secondary));
     }
 
     .admin-card.featured-card::before {
@@ -342,14 +342,14 @@
     }
 
     .admin-card.featured-purple {
-      border-color: rgba(139, 92, 246, 0.4);
+      border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
     }
     .admin-card.featured-purple::before {
-      background: #8b5cf6;
+      background: var(--color-accent);
     }
 
     .admin-card.featured-blue::before {
-      background: #3b82f6;
+      background: var(--color-primary);
     }
 
     .admin-card.featured-emerald::before {
@@ -393,7 +393,7 @@
     .card-title {
       font-size: 1.05rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--color-text);
       line-height: 1.3;
     }
 
@@ -407,12 +407,12 @@
       letter-spacing: 0.03em;
     }
 
-    .badge-red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
-    .badge-purple { background: rgba(139, 92, 246, 0.2); color: #d8b4fe; border: 1px solid rgba(139, 92, 246, 0.4); }
-    .badge-blue { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .badge-red { background: rgba(239, 68, 68, 0.2); color: var(--color-danger); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-purple { background: color-mix(in srgb, var(--color-accent) 20%, transparent); color: #d8b4fe; border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); }
+    .badge-blue { background: color-mix(in srgb, var(--color-primary) 20%, transparent); color: var(--color-primary); border: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent); }
     .badge-green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
-    .badge-amber { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.4); }
-    .badge-gray { background: rgba(255, 255, 255, 0.08); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .badge-amber { background: rgba(245, 158, 11, 0.2); color: var(--color-warning); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-gray { background: rgba(255, 255, 255, 0.08); color: var(--color-text-muted); border: 1px solid rgba(255, 255, 255, 0.1); }
 
     .card-desc {
       font-size: 0.85rem;
@@ -434,7 +434,7 @@
     .sublink-pill {
       font-size: 0.75rem;
       font-weight: 600;
-      color: #94a3b8;
+      color: var(--color-text-muted);
       background: rgba(255, 255, 255, 0.04);
       padding: 0.25rem 0.55rem;
       border-radius: 6px;
@@ -458,12 +458,12 @@
       justify-content: space-between;
       margin-top: 1.1rem;
       font-size: 0.82rem;
-      color: #64748b;
+      color: var(--color-text-dim);
       font-weight: 600;
     }
 
     .card-link-arrow {
-      color: #38bdf8;
+      color: var(--color-primary);
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -472,7 +472,7 @@
 
     .admin-card:hover .card-link-arrow {
       transform: translateX(4px);
-      color: #7dd3fc;
+      color: var(--color-primary);
     }
 
     /* Empty search indicator */
@@ -521,7 +521,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             <span>Về Trang Chủ</span>
           </a>
-          <button onclick="window.logoutUser && window.logoutUser()" class="btn-hub-nav btn-hub-primary" style="background:#b91c1c;border-color:#ef4444;">
+          <button onclick="window.logoutUser && window.logoutUser()" class="btn-hub-nav btn-hub-primary" style="background: #b91c1c;border-color: #ef4444;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             <span>Đăng Xuất</span>
           </button>
@@ -546,17 +546,17 @@
         </div>
         <div class="hub-pulse-status">
           <div class="status-item">
-            <span class="status-badge-online" id="judgeIndicator" style="background:#64748b;"></span>
-            <span style="color:#94a3b8;">Judge Server:</span>
-            <strong style="color:#94a3b8;" id="judgeStatusText">ĐANG KIỂM TRA</strong>
+            <span class="status-badge-online" id="judgeIndicator" style="background: #64748b;"></span>
+            <span style="color: var(--color-text-muted);">Judge Server:</span>
+            <strong style="color: var(--color-text-muted);" id="judgeStatusText">ĐANG KIỂM TRA</strong>
           </div>
-          <div class="status-item" style="border-left: 1px solid #334155; padding-left: 1rem;">
-            <span style="color:#94a3b8;">Chế độ:</span>
-            <strong style="color:#38bdf8;" id="systemModeText">VẬN HÀNH (LIVE)</strong>
+          <div class="status-item" style="border-left: 1px solid var(--color-border); padding-left: 1rem;">
+            <span style="color: var(--color-text-muted);">Chế độ:</span>
+            <strong style="color: var(--color-primary);" id="systemModeText">VẬN HÀNH (LIVE)</strong>
           </div>
-          <div class="status-item" style="border-left: 1px solid #334155; padding-left: 1rem;">
-            <span style="color:#94a3b8;">Bảo mật:</span>
-            <strong style="color:#a78bfa;">WAF ACTIVE</strong>
+          <div class="status-item" style="border-left: 1px solid var(--color-border); padding-left: 1rem;">
+            <span style="color: var(--color-text-muted);">Bảo mật:</span>
+            <strong style="color: var(--color-accent);">WAF ACTIVE</strong>
           </div>
         </div>
       </div>
@@ -635,7 +635,7 @@
         <!-- Card: Contest anti-cheat bot -->
         <div class="admin-card" data-keywords="bot chong gian lan anti cheat dao van ma nguon kiem tra bai nop khieu nai">
           <div class="card-top">
-            <div class="card-icon" style="background: rgba(59, 130, 246, 0.16); color: #93c5fd;">
+            <div class="card-icon" style="background: color-mix(in srgb, var(--color-primary) 16%, transparent); color: var(--color-primary);">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
             <div class="card-info">
@@ -710,7 +710,7 @@
         <!-- Card: Org Admin Control Panel -->
         <div class="admin-card featured-purple" data-keywords="to chuc organization clb truong hoc admin settings thanh vien role cuoc thi">
           <div class="card-top">
-            <div class="card-icon" style="background: rgba(139, 92, 246, 0.2); color: #c4b5fd;">
+            <div class="card-icon" style="background: color-mix(in srgb, var(--color-accent) 20%, transparent); color: #c4b5fd;">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
             <div class="card-info">
@@ -722,7 +722,7 @@
             </div>
           </div>
           <div class="card-sublinks">
-            <select id="orgAdminOrgSelect" aria-label="Chọn tổ chức để quản trị" style="width:100%;padding:.55rem .7rem;border:1px solid #475569;border-radius:8px;background:#111827;color:#f8fafc;"></select>
+            <select id="orgAdminOrgSelect" aria-label="Chọn tổ chức để quản trị" style="width:100%;padding:.55rem .7rem;border: 1px solid var(--color-border);border-radius:8px;background: var(--color-bg-secondary);color: var(--color-text);"></select>
             <a id="orgAdminMembersLink" href="/admin/organizations" class="sublink-pill">👥 Thành viên</a>
             <a id="orgAdminContestsLink" href="/admin/organizations" class="sublink-pill">🏆 Cuộc thi nội bộ</a>
             <a id="orgAdminRolesLink" href="/admin/organizations" class="sublink-pill">🛡️ Phân vai trò</a>
@@ -736,7 +736,7 @@
         <!-- Card: All Organizations Management -->
         <div class="admin-card" data-keywords="danh sach to chuc quan ly clb truong hoc organizations list">
           <div class="card-top">
-            <div class="card-icon" style="background: rgba(139, 92, 246, 0.15); color: #c4b5fd;">
+            <div class="card-icon" style="background: color-mix(in srgb, var(--color-accent) 15%, transparent); color: #c4b5fd;">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><line x1="9" y1="9" x2="9" y2="9.01"/><line x1="9" y1="13" x2="9" y2="13.01"/><line x1="9" y1="17" x2="9" y2="17.01"/></svg>
             </div>
             <div class="card-info">
@@ -791,7 +791,7 @@
         <!-- Card: Problems List -->
         <div class="admin-card featured-blue" data-keywords="bai tap problem de thi kho bai testcase tag difficulty">
           <div class="card-top">
-            <div class="card-icon" style="background: rgba(59, 130, 246, 0.2); color: #93c5fd;">
+            <div class="card-icon" style="background: color-mix(in srgb, var(--color-primary) 20%, transparent); color: var(--color-primary);">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </div>
             <div class="card-info">
@@ -896,7 +896,7 @@
         <!-- Card: System Dashboard -->
         <div class="admin-card" data-keywords="dashboard he thong admin tong quan thong ke he thong metrics">
           <div class="card-top">
-            <div class="card-icon" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa;">
+            <div class="card-icon" style="background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary);">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
             </div>
             <div class="card-info">
@@ -936,7 +936,7 @@
         <!-- Card: Security & WAF -->
         <div class="admin-card" data-keywords="bao mat waf chong ddos anti bot anti-dos ip jail whitelist">
           <div class="card-top">
-            <div class="card-icon" style="background: rgba(139, 92, 246, 0.15); color: #c4b5fd;">
+            <div class="card-icon" style="background: color-mix(in srgb, var(--color-accent) 15%, transparent); color: #c4b5fd;">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
             <div class="card-info">
@@ -971,7 +971,7 @@
         <!-- Card: User Management -->
         <div class="admin-card" data-keywords="nguoi dung user quan ly tai khoan rating ban khoa tai khoan phan quyen">
           <div class="card-top">
-            <div class="card-icon" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa;">
+            <div class="card-icon" style="background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary);">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
             <div class="card-info">
@@ -1036,7 +1036,7 @@
         <!-- Card: Blogs & Media -->
         <div class="admin-card" data-keywords="blog tin tuc bai viet thong bao truyen thong media editorial">
           <div class="card-top">
-            <div class="card-icon" style="background: rgba(139, 92, 246, 0.15); color: #c4b5fd;">
+            <div class="card-icon" style="background: color-mix(in srgb, var(--color-accent) 15%, transparent); color: #c4b5fd;">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
             </div>
             <div class="card-info">
@@ -1057,8 +1057,8 @@
 
     <!-- Empty Results Fallback -->
     <div class="no-results" id="noResultsMsg">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:1rem;color:#64748b;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <h3 style="color:#ffffff;margin:0 0 0.5rem;font-size:1.1rem;">Không tìm thấy trang quản trị phù hợp</h3>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:1rem;color: var(--color-text-dim);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <h3 style="color: var(--color-text);margin:0 0 0.5rem;font-size:1.1rem;">Không tìm thấy trang quản trị phù hợp</h3>
       <p style="margin:0;">Vui lòng thử từ khóa khác như "contest", "tổ chức", "máy chấm", "testcase", "rejudge"...</p>
     </div>
 

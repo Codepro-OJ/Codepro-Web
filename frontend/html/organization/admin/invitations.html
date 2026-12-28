@@ -32,10 +32,10 @@
       <section class="org-admin-content">
         <div class="org-admin-header">
           <div>
-            <h2 style="font-size:1.45rem;font-weight:800;color:var(--color-text);margin:0;">
+            <h2 style="font-size:1.45rem;font-weight:800;color: var(--color-text);margin:0;">
               ✉️ Lời Mời Gia Nhập Tổ Chức
             </h2>
-            <p style="font-size:.84rem;color:var(--color-text-muted);margin-top:2px;">
+            <p style="font-size:.84rem;color: var(--color-text-muted);margin-top:2px;">
               Gửi lời mời trực tiếp tới username hoặc email cùng vai trò tương ứng.
             </p>
           </div>
@@ -59,7 +59,7 @@
               </tr>
             </thead>
             <tbody id="adminInvsTbody">
-              <tr><td colspan="6" style="text-align:center;padding:2.5rem;color:#94a3b8;">Đang tải danh sách lời mời...</td></tr>
+              <tr><td colspan="6" style="text-align:center;padding:2.5rem;color: var(--color-text-muted);">Đang tải danh sách lời mời...</td></tr>
             </tbody>
           </table>
         </div>
@@ -71,8 +71,8 @@
   <div class="org-modal-overlay" id="inviteModal">
     <div class="org-modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
-        <h3 style="margin:0;color:#fff;font-size:1.15rem;">✉️ Gửi Lời Mời Tham Gia</h3>
-        <button onclick="closeInviteModal()" style="background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer;">&times;</button>
+        <h3 style="margin:0;color: var(--color-text);font-size:1.15rem;">✉️ Gửi Lời Mời Tham Gia</h3>
+        <button onclick="closeInviteModal()" style="background: none;border: none;color: var(--color-text-muted);font-size:1.3rem;cursor:pointer;">&times;</button>
       </div>
       <form onsubmit="event.preventDefault(); submitInvite();">
         <div class="org-admin-form-group">
@@ -115,26 +115,26 @@
       const res = await OrgAPI.getAdminInvitations(slug);
       const tbody = document.getElementById('adminInvsTbody');
       if (!res.data || res.data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2.5rem;color:#94a3b8;">Chưa có lời mời nào được gửi.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2.5rem;color: var(--color-text-muted);">Chưa có lời mời nào được gửi.</td></tr>';
         return;
       }
 
       tbody.innerHTML = res.data.map(i => `
         <tr>
-          <td><strong style="color:#60a5fa;">${i.invitee_username}</strong></td>
-          <td style="color:#94a3b8;">${i.email || '—'}</td>
+          <td><strong style="color: var(--color-primary);">${i.invitee_username}</strong></td>
+          <td style="color: var(--color-text-muted);">${i.email || '—'}</td>
           <td style="text-align:center;">
-            <span style="font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:4px;background:#0b0f19;border:1px solid #334155;color:#f8fafc;">
+            <span style="font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:4px;background: var(--color-bg);border: 1px solid var(--color-border);color: var(--color-text);">
               ${i.role_name}
             </span>
           </td>
-          <td style="color:#cbd5e1;">${i.inviter_username}</td>
+          <td style="color: var(--color-text-secondary);">${i.inviter_username}</td>
           <td style="text-align:center;">
-            <span style="font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:4px;background:rgba(245,158,11,.15);color:#f59e0b;">
+            <span style="font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:4px;background: rgba(245,158,11,.15);color: #f59e0b;">
               ${i.status.toUpperCase()}
             </span>
           </td>
-          <td style="text-align:right;color:#64748b;font-size:.82rem;">
+          <td style="text-align:right;color: var(--color-text-dim);font-size:.82rem;">
             ${new Date(i.created_at).toLocaleDateString('vi-VN')}
           </td>
         </tr>

@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="/frontend/css/admin/dashboard.css">
   <script src="/frontend/js/core/admin-guard.js"></script>
   <style>
-    .user-profile-header { display: flex; align-items: center; gap: 1.5rem; background: #131c31; border: 1px solid #1e293b; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
-    .user-avatar-lg { width: 72px; height: 72px; border-radius: 50%; background: #2563eb; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; border: 3px solid rgba(255,255,255,0.1); }
+    .user-profile-header { display: flex; align-items: center; gap: 1.5rem; background: var(--color-card); border: 1px solid var(--color-border-subtle); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .user-avatar-lg { width: 72px; height: 72px; border-radius: 50%; background: var(--color-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; border: 3px solid rgba(255,255,255,0.1); }
     .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
     @media(max-width: 900px) { .action-grid { grid-template-columns: 1fr; } }
   </style>
@@ -31,7 +31,7 @@
         <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#DC2626"/><path d="M12 12L7 20L12 28M24 12L29 20L24 28M19 10L17 30" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
         <div>
           <div class="brand-title">CodeProOJ <span class="brand-badge">ADMIN</span></div>
-          <div style="font-size:.7rem;color:#94a3b8;">CodeProOJ Control Center</div>
+          <div style="font-size:.7rem;color: var(--color-text-muted);">CodeProOJ Control Center</div>
         </div>
       </a>
 
@@ -63,12 +63,12 @@
       <div class="user-profile-header">
         <div class="user-avatar-lg" id="userAvatarText">?</div>
         <div>
-          <h2 style="margin:0;color:#fff;font-size:1.6rem;display:flex;align-items:center;gap:0.75rem;">
+          <h2 style="margin:0;color: var(--color-text);font-size:1.6rem;display:flex;align-items:center;gap:0.75rem;">
             <span id="txtDisplayName">...</span>
             <span id="badgeUserRole" class="badge-v bv-other">ROLE</span>
           </h2>
-          <div style="font-size:0.9rem;color:#94a3b8;margin-top:0.35rem;">
-            Tài khoản: <code id="txtUsername" style="color:#60a5fa;font-weight:700;">...</code> &bull;
+          <div style="font-size:0.9rem;color: var(--color-text-muted);margin-top:0.35rem;">
+            Tài khoản: <code id="txtUsername" style="color: var(--color-primary);font-weight:700;">...</code> &bull;
             Email: <span id="txtEmail">...</span> &bull;
             Ngày tạo: <span id="txtJoined">...</span>
           </div>
@@ -84,8 +84,8 @@
           </div>
           <div class="panel-bdy">
             <div class="form-group" style="margin-bottom:1.25rem;">
-              <label class="form-label" style="display:block;font-size:0.8rem;color:#cbd5e1;font-weight:700;margin-bottom:0.4rem;">Vai trò trong hệ thống</label>
-              <select id="selRole" class="form-control" style="width:100%;background:#090d16;border:1px solid #334155;border-radius:8px;padding:0.65rem 0.9rem;color:#fff;">
+              <label class="form-label" style="display:block;font-size:0.8rem;color: var(--color-text-secondary);font-weight:700;margin-bottom:0.4rem;">Vai trò trong hệ thống</label>
+              <select id="selRole" class="form-control" style="width:100%;background: var(--color-bg);border: 1px solid var(--color-border);border-radius:8px;padding:0.65rem 0.9rem;color: #fff;">
                 <option value="user">Người dùng thông thường (User)</option>
                 <option value="setter">Người ra đề / Tác giả (Problem Setter)</option>
                 <option value="admin">Quản trị viên toàn quyền (Super Admin)</option>
@@ -93,7 +93,7 @@
             </div>
 
             <div class="form-group" style="margin-bottom:1.5rem;">
-              <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;color:#cbd5e1;cursor:pointer;">
+              <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;color: var(--color-text-secondary);cursor:pointer;">
                 <input type="checkbox" id="chkIsActive" style="width:18px;height:18px;">
                 Tài khoản đang hoạt động (Bỏ tích để KHÓA / CẤM tài khoản)
               </label>
@@ -110,16 +110,16 @@
           </div>
           <div class="panel-bdy">
             <div class="form-group" style="margin-bottom:1rem;">
-              <label class="form-label" style="display:block;font-size:0.8rem;color:#cbd5e1;font-weight:700;margin-bottom:0.4rem;">Mật khẩu mới</label>
-              <input type="password" id="inputNewPassword" placeholder="Nhập mật khẩu mới ít nhất 6 ký tự" style="width:100%;background:#090d16;border:1px solid #334155;border-radius:8px;padding:0.65rem 0.9rem;color:#fff;">
+              <label class="form-label" style="display:block;font-size:0.8rem;color: var(--color-text-secondary);font-weight:700;margin-bottom:0.4rem;">Mật khẩu mới</label>
+              <input type="password" id="inputNewPassword" placeholder="Nhập mật khẩu mới ít nhất 6 ký tự" style="width:100%;background: var(--color-bg);border: 1px solid var(--color-border);border-radius:8px;padding:0.65rem 0.9rem;color: #fff;">
             </div>
 
             <div class="form-group" style="margin-bottom:1.5rem;">
-              <label class="form-label" style="display:block;font-size:0.8rem;color:#cbd5e1;font-weight:700;margin-bottom:0.4rem;">Xác nhận mật khẩu mới</label>
-              <input type="password" id="inputConfirmPassword" placeholder="Nhập lại mật khẩu mới" style="width:100%;background:#090d16;border:1px solid #334155;border-radius:8px;padding:0.65rem 0.9rem;color:#fff;">
+              <label class="form-label" style="display:block;font-size:0.8rem;color: var(--color-text-secondary);font-weight:700;margin-bottom:0.4rem;">Xác nhận mật khẩu mới</label>
+              <input type="password" id="inputConfirmPassword" placeholder="Nhập lại mật khẩu mới" style="width:100%;background: var(--color-bg);border: 1px solid var(--color-border);border-radius:8px;padding:0.65rem 0.9rem;color: #fff;">
             </div>
 
-            <button class="btn-top btn-top-secondary" style="color:#f87171;" onclick="resetPassword()"><cp-icon name="bolt" size="sm"></cp-icon> Đặt lại mật khẩu</button>
+            <button class="btn-top btn-top-secondary" style="color: #f87171;" onclick="resetPassword()"><cp-icon name="bolt" size="sm"></cp-icon> Đặt lại mật khẩu</button>
           </div>
         </div>
       </div>
@@ -144,7 +144,7 @@
               </tr>
             </thead>
             <tbody id="userSubsTbody">
-              <tr><td colspan="8" style="text-align:center;padding:2rem;color:#94a3b8;">Đang tải lịch sử bài nộp...</td></tr>
+              <tr><td colspan="8" style="text-align:center;padding:2rem;color: var(--color-text-muted);">Đang tải lịch sử bài nộp...</td></tr>
             </tbody>
           </table>
         </div>
@@ -212,19 +212,19 @@
         const tbody = document.getElementById('userSubsTbody');
 
         if (items.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:2rem;color:#94a3b8;">Người dùng chưa nộp bài nào.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:2rem;color: var(--color-text-muted);">Người dùng chưa nộp bài nào.</td></tr>';
           return;
         }
 
         tbody.innerHTML = items.map(s => `
           <tr>
-            <td><a href="/submissions/${s.id}" target="_blank" style="color:#60a5fa;font-weight:700;">#${s.id}</a></td>
+            <td><a href="/submissions/${s.id}" target="_blank" style="color: var(--color-primary);font-weight:700;">#${s.id}</a></td>
             <td><code>${s.problem_code || s.problem}</code></td>
             <td>${s.language_name || s.language}</td>
             <td><span class="badge-v ${s.result === 'AC' ? 'bv-AC' : (s.result === 'WA' ? 'bv-WA' : 'bv-other')}">${s.result}</span></td>
             <td>${s.score !== null ? s.score : '—'}</td>
             <td>${s.time !== null ? s.time + 's' : '—'}</td>
-            <td style="font-size:0.75rem;color:#94a3b8;">${new Date(s.date).toLocaleDateString('vi-VN')}</td>
+            <td style="font-size:0.75rem;color: var(--color-text-muted);">${new Date(s.date).toLocaleDateString('vi-VN')}</td>
             <td>
               <a href="/submissions/${s.id}" target="_blank" class="btn-act">Xem</a>
             </td>

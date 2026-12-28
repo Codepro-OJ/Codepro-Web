@@ -58,7 +58,7 @@
       const tbody = document.getElementById('problemsTbody');
       if (tbody) {
         tbody.innerHTML = `
-          <tr><td colspan="8" style="text-align:center;padding:3rem;color:#ef4444;">
+          <tr><td colspan="8" style="text-align:center;padding:3rem;color: #ef4444;">
             ⚠ Lỗi kết nối: ${err.message}
           </td></tr>
         `;
@@ -143,11 +143,14 @@
   };
 
   function renderTable(problems, solvedCodes, attemptedCodes) {
+    const h = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
     const tbody = document.getElementById('problemsTbody');
     if (!tbody) return;
 
     if (!problems.length) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:3rem;color:var(--color-text-muted);">Không tìm thấy bài tập nào phù hợp với bộ lọc.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:3rem;color: var(--color-text-muted);">Không tìm thấy bài tập nào phù hợp với bộ lọc.</td></tr>`;
       return;
     }
 
@@ -155,7 +158,7 @@
       const isAC = solvedCodes.has(p.code);
       const isAttempted = attemptedCodes.has(p.code);
       
-      let statusHtml = '<span class="status-dot st-none" title="Chưa làm" style="color: #64748b;">—</span>';
+      let statusHtml = '<span class="status-dot st-none" title="Chưa làm" style="color: var(--color-text-dim);">—</span>';
       if (isAC) statusHtml = '<span class="status-dot st-ac" title="Đã giải" style="color: #10b981;"><cp-icon name="check" size="xs"></cp-icon></span>';
       else if (isAttempted) statusHtml = '<span class="status-dot st-wa" title="Chưa AC" style="color: #ef4444;"><cp-icon name="cross" size="xs"></cp-icon></span>';
 
@@ -167,7 +170,7 @@
       const types = p.types || [];
       const tagsHtml = types.map(t => {
         const tName = typeof t === 'string' ? t : t.name;
-        return `<span class="pill-tag">${tName}</span>`;
+        return `<span class="pill-tag">${h(tName)}</span>`;
       }).join('');
 
       const memMB = p.memory_limit ? Math.round(p.memory_limit / 1024) : 256;
@@ -178,25 +181,25 @@
           <td style="text-align:center;">${statusHtml}</td>
           <td>
             <a href="/frontend/html/problem/problem.html?code=${encodeURIComponent(p.code)}" class="code-badge">
-              ${p.code}
+              ${h(p.code)}
             </a>
           </td>
           <td>
             <a href="/frontend/html/problem/problem.html?code=${encodeURIComponent(p.code)}" class="title-link">
-              ${p.name}
+              ${h(p.name)}
             </a>
             <div>${tagsHtml}</div>
           </td>
           <td>${diffBadge}</td>
-          <td style="font-weight:700;color:#34d399;">${pts}</td>
+          <td style="font-weight:700;color: #34d399;">${h(pts)}</td>
           <td>
             <div class="rate-bar-wrap">
-              <span style="font-size:.78rem;font-weight:700;color:#94a3b8;">${rate}%</span>
+              <span style="font-size:.78rem;font-weight:700;color: var(--color-text-muted);">${rate}%</span>
               <div class="rate-track"><div class="rate-fill" style="width:${rate}%;"></div></div>
             </div>
           </td>
-          <td style="color:#94a3b8;font-size:.8rem;font-family:monospace;">
-            ${p.time_limit || 1.0}s / ${memMB}MB
+          <td style="color: var(--color-text-muted);font-size:.8rem;font-family:monospace;">
+            ${h(p.time_limit || 1.0)}s / ${memMB}MB
           </td>
           <td style="text-align:center;">
             <a href="/frontend/html/problem/problem.html?code=${encodeURIComponent(p.code)}" class="btn-solve">

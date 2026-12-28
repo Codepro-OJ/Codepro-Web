@@ -76,26 +76,26 @@
           <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem;">
             <div>
               <label style="display: block; font-size: 0.875rem; margin-bottom: 0.4rem; font-weight: 600;">Mã bài (Code)*</label>
-              <input type="text" id="probCode" placeholder="Ví dụ: SUMA, KNAPSACK" style="width: 100%; background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md); font-family: monospace; font-weight: 700; text-transform: uppercase;" required>
+              <input type="text" id="probCode" placeholder="Ví dụ: SUMA, KNAPSACK" style="width: 100%; background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md); font-family: monospace; font-weight: 700; text-transform: uppercase;" required>
             </div>
             <div>
               <label style="display: block; font-size: 0.875rem; margin-bottom: 0.4rem; font-weight: 600;">Tên bài tập (Title)*</label>
-              <input type="text" id="probTitle" placeholder="Ví dụ: Tổng hai số nguyên lớn" style="width: 100%; background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md);" required>
+              <input type="text" id="probTitle" placeholder="Ví dụ: Tổng hai số nguyên lớn" style="width: 100%; background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md);" required>
             </div>
           </div>
 
           <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
             <div>
               <label style="display: block; font-size: 0.875rem; margin-bottom: 0.4rem; font-weight: 600;">Thời gian (giây)</label>
-              <input type="number" step="0.1" id="probTime" value="1.0" style="width: 100%; background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md);" required>
+              <input type="number" step="0.1" id="probTime" value="1.0" style="width: 100%; background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md);" required>
             </div>
             <div>
               <label style="display: block; font-size: 0.875rem; margin-bottom: 0.4rem; font-weight: 600;">Bộ nhớ (MB)</label>
-              <input type="number" id="probMemory" value="256" style="width: 100%; background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md);" required>
+              <input type="number" id="probMemory" value="256" style="width: 100%; background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md);" required>
             </div>
             <div>
               <label style="display: block; font-size: 0.875rem; margin-bottom: 0.4rem; font-weight: 600;">Độ khó</label>
-              <select id="probDifficulty" style="width: 100%; background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md);">
+              <select id="probDifficulty" style="width: 100%; background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md);">
                 <option value="easy">Dễ (Easy)</option>
                 <option value="medium" selected>Trung bình (Medium)</option>
                 <option value="hard">Khó (Hard)</option>
@@ -104,13 +104,13 @@
             </div>
             <div>
               <label style="display: block; font-size: 0.875rem; margin-bottom: 0.4rem; font-weight: 600;">Điểm tối đa</label>
-              <input type="number" id="probPoints" value="100" style="width: 100%; background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md);" required>
+              <input type="number" id="probPoints" value="100" style="width: 100%; background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md);" required>
             </div>
           </div>
 
           <div>
             <label style="display: block; font-size: 0.875rem; margin-bottom: 0.4rem; font-weight: 600;">Chủ đề / Tags (Cách nhau bởi dấu phẩy)</label>
-            <input type="text" id="probTags" placeholder="dp, math, greedy, implementation" style="width: 100%; background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md);">
+            <input type="text" id="probTags" placeholder="dp, math, greedy, implementation" style="width: 100%; background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.65rem 1rem; border-radius: var(--radius-md);">
           </div>
 
           <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1rem;">
@@ -137,12 +137,12 @@
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
           <div>
-            <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem; color: #94a3b8;">Trình soạn thảo Markdown</div>
+            <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem; color: var(--color-text-muted);">Trình soạn thảo Markdown</div>
             <textarea id="statementMarkdown" class="code-editor-box" style="height: 480px;"></textarea>
           </div>
           <div>
-            <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem; color: #94a3b8;">Xem trước nội dung (Preview)</div>
-            <div id="statementPreview" style="height: 480px; overflow-y: auto; background: #0f172a; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.5rem; line-height: 1.7;">
+            <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem; color: var(--color-text-muted);">Xem trước nội dung (Preview)</div>
+            <div id="statementPreview" style="height: 480px; overflow-y: auto; background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.5rem; line-height: 1.7;">
               <span style="color: var(--color-text-muted);">Nội dung preview sẽ hiển thị ở đây...</span>
             </div>
           </div>
@@ -184,24 +184,24 @@
             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
               <div>
                 <label style="display: block; font-size: 0.8rem; margin-bottom: 0.25rem;">Tên test (ID)</label>
-                <input type="text" id="manualTestId" placeholder="Ví dụ: 01, 02" style="width: 100%; background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.5rem; border-radius: var(--radius-md); font-family: monospace;">
+                <input type="text" id="manualTestId" placeholder="Ví dụ: 01, 02" style="width: 100%; background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.5rem; border-radius: var(--radius-md); font-family: monospace;">
               </div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
                 <label style="font-size: 0.8rem;">Điểm tối đa
-                  <input type="number" id="manualTestPoints" min="0" step="0.5" value="10" style="width: 100%; background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.5rem; border-radius: var(--radius-md);">
+                  <input type="number" id="manualTestPoints" min="0" step="0.5" value="10" style="width: 100%; background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.5rem; border-radius: var(--radius-md);">
                 </label>
                 <label style="font-size: 0.8rem;">Subtask
-                  <input type="number" id="manualTestSubtask" min="1" step="1" value="1" style="width: 100%; background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.5rem; border-radius: var(--radius-md);">
+                  <input type="number" id="manualTestSubtask" min="1" step="1" value="1" style="width: 100%; background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.5rem; border-radius: var(--radius-md);">
                 </label>
               </div>
               <label style="font-size: 0.8rem;"><input type="checkbox" id="manualTestSample"> Test ví dụ (sample)</label>
               <div>
                 <label style="display: block; font-size: 0.8rem; margin-bottom: 0.25rem;">Dữ liệu vào (Input .in)</label>
-                <textarea id="manualTestIn" style="width: 100%; height: 90px; background: #0f172a; border: 1px solid var(--color-border); color: #fff; font-family: monospace; padding: 0.5rem; border-radius: var(--radius-md); resize: vertical;"></textarea>
+                <textarea id="manualTestIn" style="width: 100%; height: 90px; background: var(--color-bg-secondary); border: 1px solid var(--color-border); color: #fff; font-family: monospace; padding: 0.5rem; border-radius: var(--radius-md); resize: vertical;"></textarea>
               </div>
               <div>
                 <label style="display: block; font-size: 0.8rem; margin-bottom: 0.25rem;">Đáp án chuẩn (Output .out)</label>
-                <textarea id="manualTestOut" style="width: 100%; height: 90px; background: #0f172a; border: 1px solid var(--color-border); color: #fff; font-family: monospace; padding: 0.5rem; border-radius: var(--radius-md); resize: vertical;"></textarea>
+                <textarea id="manualTestOut" style="width: 100%; height: 90px; background: var(--color-bg-secondary); border: 1px solid var(--color-border); color: #fff; font-family: monospace; padding: 0.5rem; border-radius: var(--radius-md); resize: vertical;"></textarea>
               </div>
               <button onclick="addManualTestcase()" class="btn btn-primary" style="margin-top: 0.5rem; width: 100%;">
                 Thêm testcase này
@@ -238,7 +238,7 @@
           </div>
           <div style="margin-bottom: 1rem;">
             <label style="font-size: 0.85rem; font-weight: 600; margin-right: 1rem;">Loại checker:</label>
-            <select id="checkerType" onchange="onCheckerTypeChange()" style="background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.4rem 0.8rem; border-radius: 6px;">
+            <select id="checkerType" onchange="onCheckerTypeChange()" style="background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.4rem 0.8rem; border-radius: 6px;">
               <option value="standard">Standard (Bỏ qua khoảng trắng thừa)</option>
               <option value="float">Số thực sai số 10^-6</option>
               <option value="custom">Custom Checker (C++ / Testlib)</option>
@@ -258,7 +258,7 @@
           </div>
           <div style="margin-bottom: 1rem;">
             <label style="font-size: 0.85rem; font-weight: 600; margin-right: 1rem;">Ngôn ngữ:</label>
-            <select id="validatorLang" style="background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.4rem 0.8rem; border-radius: 6px;">
+            <select id="validatorLang" style="background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.4rem 0.8rem; border-radius: 6px;">
               <option value="cpp">C++ (Testlib / IO)</option>
               <option value="python">Python 3</option>
             </select>
@@ -280,7 +280,7 @@
           </div>
           <div style="display: flex; gap: 0.75rem;">
             <button onclick="saveSolution()" class="btn btn-secondary">💾 Lưu Solution</button>
-            <button onclick="runSolutionVerification()" id="runSolBtn" class="btn btn-primary" style="background: #2563eb; font-weight: 700;">
+            <button onclick="runSolutionVerification()" id="runSolBtn" class="btn btn-primary" style="background: var(--color-primary); font-weight: 700;">
               ⚡ Chạy kiểm thử với toàn bộ testcases
             </button>
           </div>
@@ -288,7 +288,7 @@
 
         <div style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 1rem;">
           <label style="font-size: 0.85rem; font-weight: 600;">File solution:</label>
-          <select id="solutionFilename" onchange="onSolutionFileChange()" style="background: #1e293b; border: 1px solid var(--color-border); color: #fff; padding: 0.4rem 0.8rem; border-radius: 6px;">
+          <select id="solutionFilename" onchange="onSolutionFileChange()" style="background: var(--color-card); border: 1px solid var(--color-border); color: #fff; padding: 0.4rem 0.8rem; border-radius: 6px;">
             <option value="official.py">official.py (Python 3)</option>
             <option value="official.cpp">official.cpp (C++17)</option>
           </select>
@@ -327,8 +327,8 @@
               <h2 style="margin: 0;">Giao diện Thí sinh (Student View Preview)</h2>
               <span class="badge badge-pending">Live Simulation</span>
             </div>
-            <div id="publishPreviewBody" style="background: #0f172a; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 2rem; line-height: 1.8;">
-              <h1 id="prevHeadTitle" style="color: #60a5fa; margin-bottom: 0.5rem;">SUMA: Tổng hai số</h1>
+            <div id="publishPreviewBody" style="background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 2rem; line-height: 1.8;">
+              <h1 id="prevHeadTitle" style="color: var(--color-primary); margin-bottom: 0.5rem;">SUMA: Tổng hai số</h1>
               <div style="display: flex; gap: 1.5rem; color: var(--color-text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">
                 <span>Giới hạn thời gian: <strong id="prevHeadTime">1.0s</strong></span>
                 <span>Giới hạn bộ nhớ: <strong id="prevHeadMem">256 MB</strong></span>
@@ -341,7 +341,7 @@
 
         <div>
           <!-- Checklist Card -->
-          <div class="card" style="border-top: 4px solid #2563eb;">
+          <div class="card" style="border-top: 4px solid var(--color-primary);">
             <h3 style="margin-bottom: 1rem;">Kiểm tra điều kiện xuất bản (Publish Checklist)</h3>
             <ul id="publishChecklist" style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem;">
               <li>Đang kiểm tra...</li>

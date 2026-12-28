@@ -6,7 +6,7 @@ Selects and executes the appropriate checker strategy (standard, float, custom).
 from typing import Tuple, Optional
 from .standard import StandardChecker
 from .float import FloatChecker
-from .custom import CustomChecker
+from .custom import CustomChecker, CheckerError
 
 class Checker:
     @staticmethod
@@ -22,7 +22,9 @@ class Checker:
         Evaluates participant output against expected output or custom judge.
         Returns: (is_correct: bool, message: str)
         """
-        if checker_type == "custom" and checker_binary_or_script:
+        if checker_type == "custom":
+            if not checker_binary_or_script:
+                raise CheckerError("Problem has no custom checker")
             return CustomChecker.run_custom(
                 checker_path=checker_binary_or_script,
                 input_data=input_data,

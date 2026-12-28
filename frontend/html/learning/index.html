@@ -18,17 +18,17 @@
   
   <style>
     :root {
-      --wiki-bg: #0b0f19;
-      --wiki-card: #131c2e;
-      --wiki-card-hover: #1b263b;
-      --wiki-border: #23304a;
-      --wiki-text: #f8fafc;
-      --wiki-muted: #94a3b8;
-      --wiki-blue: #3b82f6;
+      --wiki-bg: var(--color-bg);
+      --wiki-card: var(--color-card);
+      --wiki-card-hover: var(--color-card-hover);
+      --wiki-border: var(--color-border);
+      --wiki-text: var(--color-text);
+      --wiki-muted: var(--color-text-muted);
+      --wiki-blue: var(--color-primary);
       --wiki-cyan: #06b6d4;
       --wiki-green: #10b981;
       --wiki-yellow: #f59e0b;
-      --wiki-purple: #a855f7;
+      --wiki-purple: var(--color-accent);
     }
 
     body {
@@ -39,7 +39,7 @@
 
     /* Hero Section */
     .wiki-hero {
-      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+      background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-primary) 20%, transparent) 0%, transparent 70%);
       padding: 3.5rem 1rem 2.5rem;
       text-align: center;
       border-bottom: 1px solid var(--wiki-border);
@@ -50,11 +50,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid rgba(59, 130, 246, 0.35);
+      background: color-mix(in srgb, var(--color-primary) 15%, transparent);
+      border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
       padding: 0.35rem 1rem;
       border-radius: 9999px;
-      color: #60a5fa;
+      color: var(--color-primary);
       font-size: 0.85rem;
       font-weight: 700;
       margin-bottom: 1rem;
@@ -65,9 +65,7 @@
       font-weight: 800;
       letter-spacing: -0.025em;
       margin-bottom: 0.75rem;
-      background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--color-text);
     }
 
     .wiki-desc {
@@ -86,7 +84,7 @@
 
     .wiki-search-input {
       width: 100%;
-      background: #111827;
+      background: var(--color-bg-secondary);
       border: 1px solid #374151;
       padding: 0.85rem 1.25rem 0.85rem 3rem;
       border-radius: 12px;
@@ -99,8 +97,8 @@
     }
 
     .wiki-search-input:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
     }
 
     .search-icon {
@@ -108,7 +106,7 @@
       left: 1rem;
       top: 50%;
       transform: translateY(-50%);
-      color: #64748b;
+      color: var(--color-text-dim);
       font-size: 1.1rem;
     }
 
@@ -122,7 +120,7 @@
     }
 
     .cat-chip {
-      background: #1e293b;
+      background: var(--color-card);
       border: 1px solid var(--wiki-border);
       color: var(--wiki-muted);
       padding: 0.45rem 1rem;
@@ -135,9 +133,9 @@
     }
 
     .cat-chip:hover, .cat-chip.active {
-      background: #2563eb;
+      background: var(--color-primary);
       color: #ffffff;
-      border-color: #3b82f6;
+      border-color: var(--color-primary);
     }
 
     /* Section & Cards */
@@ -165,7 +163,7 @@
     .section-title {
       font-size: 1.5rem;
       font-weight: 800;
-      color: #f8fafc;
+      color: var(--color-text);
       margin: 0;
     }
 
@@ -189,7 +187,7 @@
 
     .topic-card:hover {
       background: var(--wiki-card-hover);
-      border-color: #3b82f6;
+      border-color: var(--color-primary);
       transform: translateY(-2px);
       box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.4);
     }
@@ -211,19 +209,19 @@
     }
 
     .level-easy { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-    .level-medium { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    .level-medium { background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary); }
     .level-hard { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
     .level-expert { background: rgba(239, 68, 68, 0.15); color: #f87171; }
 
     .topic-name {
       font-size: 1.2rem;
       font-weight: 700;
-      color: #f8fafc;
+      color: var(--color-text);
       margin: 0 0 0.5rem 0;
     }
 
     .topic-summary {
-      color: #94a3b8;
+      color: var(--color-text-muted);
       font-size: 0.9rem;
       line-height: 1.5;
       margin: 0 0 1rem 0;
@@ -236,11 +234,11 @@
       padding-top: 0.85rem;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 0.82rem;
-      color: #cbd5e1;
+      color: var(--color-text-secondary);
     }
 
     .topic-link {
-      color: #38bdf8;
+      color: var(--color-primary);
       font-weight: 700;
       text-decoration: none;
       display: flex;
@@ -262,7 +260,7 @@
     }
 
     .wiki-modal-box {
-      background: #111827;
+      background: var(--color-bg-secondary);
       border: 1px solid #374151;
       border-radius: 14px;
       width: 100%;
@@ -280,7 +278,7 @@
       right: 1.25rem;
       background: #1f2937;
       border: 1px solid #374151;
-      color: #cbd5e1;
+      color: var(--color-text-secondary);
       border-radius: 50%;
       width: 32px;
       height: 32px;
@@ -292,11 +290,11 @@
     }
 
     .code-preview {
-      background: #0f172a;
-      border: 1px solid #1e293b;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-subtle);
       border-radius: 8px;
       padding: 1rem;
-      color: #38bdf8;
+      color: var(--color-primary);
       font-family: monospace;
       font-size: 0.9rem;
       overflow-x: auto;
@@ -354,7 +352,7 @@
         </div>
         <div>
           <h2 class="section-title">Giới Thiệu Nền Tảng CodeProOJ & Hướng Dẫn Sử Dụng</h2>
-          <div style="font-size:0.88rem; color:var(--wiki-muted); margin-top:2px;">Tổng quan về hệ thống chấm bài tự động, quy trình luyện tập, thể thức thi đấu và các quy chuẩn nộp bài.</div>
+          <div style="font-size:0.88rem; color: var(--wiki-muted); margin-top:2px;">Tổng quan về hệ thống chấm bài tự động, quy trình luyện tập, thể thức thi đấu và các quy chuẩn nộp bài.</div>
         </div>
       </div>
 
@@ -363,8 +361,8 @@
         <div class="topic-card" onclick="openTopic('about_oj')">
           <div>
             <div class="topic-badge-row">
-              <span class="topic-level level-medium" style="background:rgba(220,38,38,0.15);color:#fca5a5;">Tổng quan</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">Online Judge v2.4</span>
+              <span class="topic-level level-medium" style="background: rgba(220,38,38,0.15);color: var(--color-danger);">Tổng quan</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">Online Judge v2.4</span>
             </div>
             <h3 class="topic-name">CodeProOJ là gì? Sứ mệnh & Tính năng cốt lõi</h3>
             <p class="topic-summary">
@@ -382,7 +380,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-easy">Người mới</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">5 Bước cơ bản</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">5 Bước cơ bản</span>
             </div>
             <h3 class="topic-name">Quy trình 5 bước luyện tập & thi đấu trên CodeProOJ</h3>
             <p class="topic-summary">
@@ -399,8 +397,8 @@
         <div class="topic-card" onclick="openTopic('verdicts_explained')">
           <div>
             <div class="topic-badge-row">
-              <span class="topic-level level-hard" style="background:rgba(245,158,11,0.15);color:#fde68a;">Quy chuẩn</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">AC, WA, TLE, MLE, RTE, CE</span>
+              <span class="topic-level level-hard" style="background: rgba(245,158,11,0.15);color: var(--color-warning);">Quy chuẩn</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">AC, WA, TLE, MLE, RTE, CE</span>
             </div>
             <h3 class="topic-name">Ý nghĩa các trạng thái chấm bài (Verdict Cheatsheet)</h3>
             <p class="topic-summary">
@@ -417,8 +415,8 @@
         <div class="topic-card" onclick="openTopic('cpp_best_practices')">
           <div>
             <div class="topic-badge-row">
-              <span class="topic-level level-expert" style="background:rgba(139,92,246,0.15);color:#d8b4fe;">Kinh nghiệm</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">Tối ưu vào/ra C++</span>
+              <span class="topic-level level-expert" style="background: color-mix(in srgb, var(--color-accent) 15%, transparent);color: #d8b4fe;">Kinh nghiệm</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">Tối ưu vào/ra C++</span>
             </div>
             <h3 class="topic-name">Mẹo viết code C++ chuẩn thi đấu & Tối ưu Fast I/O</h3>
             <p class="topic-summary">
@@ -436,7 +434,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-medium">Quy chế</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">ICPC & IOI / Subtask</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">ICPC & IOI / Subtask</span>
             </div>
             <h3 class="topic-name">Thể thức thi đấu, Penalty & Đóng băng bảng điểm</h3>
             <p class="topic-summary">
@@ -453,8 +451,8 @@
         <div class="topic-card" onclick="openTopic('org_feature')">
           <div>
             <div class="topic-badge-row">
-              <span class="topic-level level-easy" style="background:rgba(6,182,212,0.15);color:#67e8f9;">Cộng đồng</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">Trường học & CLB</span>
+              <span class="topic-level level-easy" style="background: rgba(6,182,212,0.15);color: var(--color-primary);">Cộng đồng</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">Trường học & CLB</span>
             </div>
             <h3 class="topic-name">Mô hình Tổ chức: Dành cho Trường học & CLB Tin học</h3>
             <p class="topic-summary">
@@ -472,7 +470,7 @@
     <!-- 1. C++ & STL -->
     <div class="wiki-section" data-cat="cpp">
       <div class="section-header">
-        <div class="section-icon" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;"><cp-icon name="bolt" size="sm"></cp-icon> </div>
+        <div class="section-icon" style="background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary);"><cp-icon name="bolt" size="sm"></cp-icon> </div>
         <h2 class="section-title">Lập trình C++ & Thư viện STL</h2>
       </div>
       <div class="topic-grid">
@@ -480,7 +478,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-easy">Cơ bản</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">Độ phức tạp O(1) - O(log N)</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">Độ phức tạp O(1) - O(log N)</span>
             </div>
             <h3 class="topic-name">Thư viện chuẩn C++ STL toàn tập</h3>
             <p class="topic-summary">Làm chủ vector, pair, set, map, unordered_map, priority_queue và các hàm thuật toán sort, lower_bound, upper_bound.</p>
@@ -495,7 +493,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-easy">Cơ bản</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">O(log N)</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">O(log N)</span>
             </div>
             <h3 class="topic-name">Tìm kiếm nhị phân & Chặt nhị phân kết quả</h3>
             <p class="topic-summary">Kỹ thuật tìm kiếm nhị phân trên mảng đã sắp xếp và ứng dụng chặt nhị phân tìm kiếm nghiệm tối ưu (Binary Search on Answer).</p>
@@ -510,7 +508,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-medium">Trung bình</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">O(N)</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">O(N)</span>
             </div>
             <h3 class="topic-name">Kỹ thuật Hai con trỏ & Cửa sổ trượt (Sliding Window)</h3>
             <p class="topic-summary">Tối ưu độ phức tạp từ O(N^2) về O(N) cho các bài toán xử lý mảng con liên tiếp, tổng lớn nhất, đếm phần tử thỏa mãn điều kiện.</p>
@@ -534,7 +532,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-hard">Nâng cao</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">O(log N) / truy vấn</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">O(log N) / truy vấn</span>
             </div>
             <h3 class="topic-name">Cây phân đoạn (Segment Tree & Lazy Propagation)</h3>
             <p class="topic-summary">Cấu trúc dữ liệu kinh điển giải quyết bài toán cập nhật giá trị đoạn và truy vấn tổng, min/max trên đoạn trong O(log N).</p>
@@ -549,7 +547,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-medium">Trung bình</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">O(log N)</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">O(log N)</span>
             </div>
             <h3 class="topic-name">Cây chỉ số nhị phân (Binary Indexed Tree / Fenwick Tree)</h3>
             <p class="topic-summary">Cấu trúc siêu ngắn gọn, tiết kiệm bộ nhớ, hỗ trợ cập nhật điểm và truy vấn tiền tố (Prefix Sum) cực kỳ nhanh chóng.</p>
@@ -564,7 +562,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-medium">Trung bình</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">O(alpha(N)) ~ O(1)</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">O(alpha(N)) ~ O(1)</span>
             </div>
             <h3 class="topic-name">Disjoint Set Union (DSU)</h3>
             <p class="topic-summary">Cấu trúc các tập hợp rời nhau với kỹ thuật nén đường đi (Path Compression) và gộp theo kích thước (Union by Rank).</p>
@@ -588,7 +586,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-medium">Cơ bản - TB</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">O(N * W)</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">O(N * W)</span>
             </div>
             <h3 class="topic-name">Bài toán cái túi (0/1 Knapsack & Unbounded)</h3>
             <p class="topic-summary">Nền tảng của tư duy quy hoạch động: định nghĩa mảng trạng thái, công thức truy hồi và kỹ thuật tối ưu mảng 1 chiều.</p>
@@ -603,7 +601,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-medium">Trung bình</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">O(N log N)</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">O(N log N)</span>
             </div>
             <h3 class="topic-name">Dãy con tăng dài nhất (Longest Increasing Subsequence - LIS)</h3>
             <p class="topic-summary">Từ lời giải O(N^2) cơ bản đến phương pháp tối ưu O(N log N) kết hợp tìm kiếm nhị phân hoặc Fenwick Tree.</p>
@@ -618,7 +616,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-hard">Nâng cao</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">O(2^N * N)</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">O(2^N * N)</span>
             </div>
             <h3 class="topic-name">Quy hoạch động trạng thái (Bitmask DP)</h3>
             <p class="topic-summary">Sử dụng biểu diễn nhị phân để lưu trữ trạng thái tập hợp con trong các bài toán Người du lịch (TSP) và phân công công việc.</p>
@@ -634,7 +632,7 @@
     <!-- 4. Lý thuyết đồ thị -->
     <div class="wiki-section" data-cat="graph">
       <div class="section-header">
-        <div class="section-icon" style="background: rgba(168, 85, 247, 0.15); color: #a855f7;"><cp-icon name="globe" size="sm"></cp-icon> </div>
+        <div class="section-icon" style="background: color-mix(in srgb, var(--color-accent) 15%, transparent); color: #a855f7;"><cp-icon name="globe" size="sm"></cp-icon> </div>
         <h2 class="section-title">Lý thuyết đồ thị (Graph Theory)</h2>
       </div>
       <div class="topic-grid">
@@ -642,7 +640,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-medium">Trung bình</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">O(E log V)</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">O(E log V)</span>
             </div>
             <h3 class="topic-name">Đường đi ngắn nhất với thuật toán Dijkstra</h3>
             <p class="topic-summary">Tìm đường đi ngắn nhất từ một đỉnh nguồn trên đồ thị có trọng số không âm kết hợp hàng đợi ưu tiên (priority_queue).</p>
@@ -657,7 +655,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-medium">Trung bình</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">O(E log E)</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">O(E log E)</span>
             </div>
             <h3 class="topic-name">Cây khung nhỏ nhất (Kruskal & Prim)</h3>
             <p class="topic-summary">Tìm tập cạnh có tổng trọng số nhỏ nhất liên thông toàn bộ các đỉnh của đồ thị kết hợp cấu trúc DSU.</p>
@@ -672,7 +670,7 @@
           <div>
             <div class="topic-badge-row">
               <span class="topic-level level-hard">Nâng cao</span>
-              <span style="color: #94a3b8; font-size: 0.8rem;">O(log N) / truy vấn</span>
+              <span style="color: var(--color-text-muted); font-size: 0.8rem;">O(log N) / truy vấn</span>
             </div>
             <h3 class="topic-name">Tổ tiên chung gần nhất (Lowest Common Ancestor - LCA)</h3>
             <p class="topic-summary">Kỹ thuật nhảy nhị phân (Binary Lifting) tìm tổ tiên chung gần nhất và khoảng cách giữa 2 đỉnh bất kỳ trên cây.</p>
@@ -695,14 +693,14 @@
     </div>
   </div>
 
-  <footer style="background: #0f172a; border-top: 1px solid #1e293b; padding: 2.5rem 0; margin-top: auto;">
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; color: #94a3b8; font-size: 0.88rem;">
+  <footer style="background: var(--color-bg-secondary); border-top: 1px solid var(--color-border-subtle); padding: 2.5rem 0; margin-top: auto;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; color: var(--color-text-muted); font-size: 0.88rem;">
       <div>&copy; 2026 CodeProOJ • CodePro Wiki Competitive Programming Platform. All rights reserved.</div>
       <div style="display: flex; gap: 1.5rem;">
-        <a href="/" style="color: #38bdf8; text-decoration: none;">Trang chủ</a>
-        <a href="/problems" style="color: #cbd5e1; text-decoration: none;">Kho bài tập</a>
-        <a href="/contests" style="color: #cbd5e1; text-decoration: none;">Cuộc thi</a>
-        <a href="/ranking" style="color: #cbd5e1; text-decoration: none;">Bảng xếp hạng</a>
+        <a href="/" style="color: var(--color-primary); text-decoration: none;">Trang chủ</a>
+        <a href="/problems" style="color: var(--color-text-secondary); text-decoration: none;">Kho bài tập</a>
+        <a href="/contests" style="color: var(--color-text-secondary); text-decoration: none;">Cuộc thi</a>
+        <a href="/ranking" style="color: var(--color-text-secondary); text-decoration: none;">Bảng xếp hạng</a>
       </div>
     </div>
   </footer>
@@ -747,38 +745,38 @@
         content: `
           <p>Khi bạn nộp bài, hệ thống Sandbox sẽ biên dịch và chạy thử chương trình của bạn trên toàn bộ các testcase bí mật. Dưới đây là ý nghĩa các kết quả máy chấm trả về:</p>
           <table style="width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.9rem;">
-            <tr style="background:#1e293b; border-bottom:1px solid #334155;">
+            <tr style="background: var(--color-card); border-bottom: 1px solid var(--color-border);">
               <th style="padding:8px 12px; text-align:left;">Ký hiệu</th>
               <th style="padding:8px 12px; text-align:left;">Tên trạng thái</th>
               <th style="padding:8px 12px; text-align:left;">Ý nghĩa & Cách khắc phục</th>
             </tr>
-            <tr style="border-bottom:1px solid #1e293b;">
-              <td style="padding:8px 12px; color:#10b981; font-weight:bold;">AC</td>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding:8px 12px; color: #10b981; font-weight:bold;">AC</td>
               <td style="padding:8px 12px;">Accepted</td>
               <td style="padding:8px 12px;">Bài giải chính xác 100%, chạy đúng thời gian và bộ nhớ. Chúc mừng bạn!</td>
             </tr>
-            <tr style="border-bottom:1px solid #1e293b;">
-              <td style="padding:8px 12px; color:#ef4444; font-weight:bold;">WA</td>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding:8px 12px; color: #ef4444; font-weight:bold;">WA</td>
               <td style="padding:8px 12px;">Wrong Answer</td>
               <td style="padding:8px 12px;">Kết quả in ra sai khác so với đáp án chuẩn. Kiểm tra lại thuật toán, các trường hợp biên (corner cases).</td>
             </tr>
-            <tr style="border-bottom:1px solid #1e293b;">
-              <td style="padding:8px 12px; color:#f59e0b; font-weight:bold;">TLE</td>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding:8px 12px; color: #f59e0b; font-weight:bold;">TLE</td>
               <td style="padding:8px 12px;">Time Limit Exceeded</td>
               <td style="padding:8px 12px;">Chương trình chạy quá thời gian giới hạn (thường 1.0s). Cần tối ưu độ phức tạp thời gian thuật toán từ O(N²) xuống O(N log N) hoặc thêm Fast I/O.</td>
             </tr>
-            <tr style="border-bottom:1px solid #1e293b;">
-              <td style="padding:8px 12px; color:#f97316; font-weight:bold;">MLE</td>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding:8px 12px; color: #f97316; font-weight:bold;">MLE</td>
               <td style="padding:8px 12px;">Memory Limit Exceeded</td>
               <td style="padding:8px 12px;">Chương trình ngốn quá nhiều RAM cho phép (thường 256MB). Giảm kích thước mảng tĩnh hoặc giải phóng bộ nhớ thừa.</td>
             </tr>
-            <tr style="border-bottom:1px solid #1e293b;">
-              <td style="padding:8px 12px; color:#a855f7; font-weight:bold;">RTE</td>
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding:8px 12px; color: #a855f7; font-weight:bold;">RTE</td>
               <td style="padding:8px 12px;">Runtime Error</td>
               <td style="padding:8px 12px;">Chương trình dừng đột ngột: do truy cập ngoài biên mảng (Index Out of Bounds), chia cho 0 (Divide by Zero), hoặc đệ quy quá sâu gây tràn Stack.</td>
             </tr>
             <tr>
-              <td style="padding:8px 12px; color:#94a3b8; font-weight:bold;">CE</td>
+              <td style="padding:8px 12px; color: var(--color-text-muted); font-weight:bold;">CE</td>
               <td style="padding:8px 12px;">Compilation Error</td>
               <td style="padding:8px 12px;">Lỗi cú pháp không thể biên dịch. Bấm vào chi tiết bài nộp để xem log thông báo lỗi từ trình biên dịch g++.</td>
             </tr>
@@ -943,9 +941,9 @@ while (!pq.empty()) {
       };
 
       document.getElementById('modalContent').innerHTML = `
-        <span style="font-size:0.8rem; font-weight:700; color:#38bdf8; text-transform:uppercase;">${topic.badge}</span>
-        <h2 style="font-size:1.75rem; color:#fff; margin:0.5rem 0 1rem 0;">${topic.title}</h2>
-        <div style="color:#cbd5e1; line-height:1.6;">${topic.content}</div>
+        <span style="font-size:0.8rem; font-weight:700; color: var(--color-primary); text-transform:uppercase;">${topic.badge}</span>
+        <h2 style="font-size:1.75rem; color: var(--color-text); margin:0.5rem 0 1rem 0;">${topic.title}</h2>
+        <div style="color: var(--color-text-secondary); line-height:1.6;">${topic.content}</div>
         <div style="margin-top:1.5rem; text-align:right;">
           <a href="/problems" class="btn btn-primary" style="padding:0.5rem 1.25rem; font-size:0.88rem; text-decoration:none;">Vào kho bài tập rèn luyện &rarr;</a>
         </div>

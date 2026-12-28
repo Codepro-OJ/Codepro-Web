@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { securityDefense } = require('./security');
 const { createLiveSync } = require('./live-sync');
+const { availableDownloads } = require('./client-downloads');
 
 const PORT = process.env.PORT || 8888;
 const BACKEND_HOST = process.env.DJANGO_BACKEND_HOST || '127.0.0.1';
@@ -98,7 +99,6 @@ function hasVerifiedAdminSession(req) {
 const ROUTE_ALIASES = {
   '/': '/frontend/html/home/index.html',
   '/home': '/frontend/html/home/index.html',
-  '/client': '/frontend/html/client/index.html',
   '/problems': '/frontend/html/problems/index.html',
   '/problem': '/frontend/html/problems/problem.html',
   '/submit': '/frontend/html/problem/submit.html',
@@ -230,22 +230,43 @@ const server = http.createServer(async (req, res) => {
     }));
   }
 
-  if (reqUrl === '/client/download/windows') {
+  // Client download page is hidden for now. To bring it back: delete this block, restore the
+  // '/client' alias above, the menu item in Navbar.tsx and the footer link in home/index.tsx.
+  if (/^\/(client(\/(index(\.html)?)?)?|((frontend\/)?(dist\/)?html\/client)(\/.*)?)$/i.test(reqUrl)) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Trang tải client tạm thời không có.');
+  }
+
+  if (reqUrl === '/client/releases' || /^\/client\/download\/(windows|mac-arm64|mac-x64|linux-x64)$/.test(reqUrl)) {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.writeHead(405, { Allow: 'GET, HEAD' });
       return res.end();
     }
     const downloadsDir = path.join(ROOT_DIR, 'frontend', 'downloads');
-    try {
-      const manifest = JSON.parse(await fs.promises.readFile(path.join(downloadsDir, 'client-manifest.json'), 'utf8'));
-      if (!/^CodeProOJ-Client-\d+\.\d+\.\d+\.exe$/.test(manifest.file)) throw new Error('Invalid installer name');
-      const installer = path.join(downloadsDir, manifest.file);
-      const stat = await fs.promises.stat(installer);
-      if (!stat.isFile() || stat.size !== manifest.bytes) throw new Error('Installer unavailable');
+    const downloads = await availableDownloads(downloadsDir);
+    if (reqUrl === '/client/releases') {
+      const body = JSON.stringify({ downloads });
       res.writeHead(200, {
-        'Content-Type': 'application/octet-stream',
-        'Content-Disposition': `attachment; filename="${manifest.file}"`,
-        'Content-Length': stat.size,
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Length': Buffer.byteLength(body),
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff'
+      });
+      return res.end(req.method === 'HEAD' ? undefined : body);
+    }
+    const platform = reqUrl.slice('/client/download/'.length);
+    const entry = downloads[platform];
+    if (!entry) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      return res.end('Bản cài chưa được phát hành trên máy chủ.');
+    }
+    try {
+      const installer = path.join(downloadsDir, entry.file);
+      res.writeHead(200, {
+        'Content-Type': platform.startsWith('mac-') ? 'application/x-apple-diskimage'
+          : platform === 'linux-x64' ? 'application/vnd.debian.binary-package' : 'application/octet-stream',
+        'Content-Disposition': `attachment; filename="${entry.file}"`,
+        'Content-Length': entry.bytes,
         'Cache-Control': 'public, max-age=3600',
         'X-Content-Type-Options': 'nosniff'
       });
@@ -598,7 +619,7 @@ const server = http.createServer(async (req, res) => {
     const [, key] = mCA_Audit;
     res.writeHead(302, { Location: `/frontend/html/contest-admin/audit/index.html?contest=${key}` });
     return res.end();
-  } else if (mCA_Base) {
+  } else if (mCA_Base && !ROUTE_ALIASES[reqUrl]) {
     const [, key] = mCA_Base;
     res.writeHead(302, { Location: `/frontend/html/contest-admin/dashboard/index.html?contest=${key}` });
     return res.end();
@@ -964,10 +985,11 @@ const server = http.createServer(async (req, res) => {
     ? reqUrl.substring('/frontend/'.length)
     : reqUrl.replace(/^\/+/, '');
 
-  candidatePaths.push(path.join(FRONTEND_DIR, cleanMapped));
-  candidatePaths.push(path.join(FRONTEND_DIR, cleanReq));
-  candidatePaths.push(path.join(FRONTEND_DIR, 'html', cleanReq));
-  candidatePaths.push(path.join(FRONTEND_DIR, 'html', 'ranking', cleanReq.replace(/^ranking\/?/, '')));
+  // A built TSX page (dist/html) wins over the old HTML page at the same path.
+  for (const relative of [cleanMapped, cleanReq, `html/${cleanReq}`, `html/ranking/${cleanReq.replace(/^ranking\/?/, '')}`]) {
+    if (/^html[\\/]/i.test(relative)) candidatePaths.push(path.join(FRONTEND_DIR, 'dist', relative));
+    candidatePaths.push(path.join(FRONTEND_DIR, relative));
+  }
 
   function tryServe(index) {
     if (index >= candidatePaths.length) {
@@ -1040,13 +1062,22 @@ const server = http.createServer(async (req, res) => {
         const realInsideFrontend = realTarget.startsWith(FRONTEND_DIR + path.sep);
         const realAllowedRoot = isAllowedRoot && realTarget === resolvedTarget;
         if (!realInsideFrontend && !realAllowedRoot) return tryServe(index + 1);
+        // Admin pages reached through an alias path (/html/admin/..., "admin." on Windows) skipped the admin gate.
+        const isAdminFile = ['html', path.join('dist', 'html')].some(folder =>
+          realTarget.toLowerCase().startsWith((path.join(FRONTEND_DIR, folder, 'admin') + path.sep).toLowerCase()));
+        if (!isAdminRoute && isAdminFile &&
+            !path.basename(realTarget).toLowerCase().includes('login')) {
+          return tryServe(candidatePaths.length);
+        }
         fs.stat(realTarget, (statErr, realStats) => {
           if (statErr || !realStats.isFile() || realStats.size > 2 * 1024 * 1024) {
             return tryServe(index + 1);
           }
           if (ext !== '.html') {
             const etag = `W/"${realStats.size.toString(16)}-${Math.trunc(realStats.mtimeMs).toString(16)}"`;
-            res.setHeader('Cache-Control', 'no-cache');
+            // Vite puts a content hash in these file names, so they never change.
+            const isHashed = realTarget.startsWith(path.join(FRONTEND_DIR, 'dist', 'assets') + path.sep);
+            res.setHeader('Cache-Control', isHashed ? 'public, max-age=31536000, immutable' : 'no-cache');
             res.setHeader('ETag', etag);
             if (req.headers['if-none-match'] === etag) {
               res.writeHead(304);

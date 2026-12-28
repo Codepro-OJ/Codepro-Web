@@ -7,6 +7,8 @@
     "start": "node backend/server.js",
     "dev": "nodemon backend/server.js",
     "worker": "node apps/worker/index.js",
+    "build:web": "node apps/frontend/build.mjs",
+    "typecheck": "tsc -p apps/frontend",
     "lint": "eslint .",
     "test": "jest tests/",
     "build:obfuscate": "node scripts/protect_frontend.js --obfuscate",
@@ -14,23 +16,38 @@
     "status:protection": "node scripts/protect_frontend.js --status",
     "protect:backend": "python scripts/protect_backend.py --compile"
   },
-  "keywords": ["online-judge", "competitive-programming", "algorithms", "codeprooj", "codeforces"],
+  "keywords": [
+    "online-judge",
+    "competitive-programming",
+    "algorithms",
+    "codeprooj",
+    "codeforces"
+  ],
   "author": "Coding Platform Core Team",
   "license": "MIT",
   "dependencies": {
-    "express": "^4.19.2",
+    "bcrypt": "^6.0.0",
+    "bullmq": "^5.7.9",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
-    "jsonwebtoken": "^9.0.2",
-    "bcrypt": "^6.0.0",
-    "pg": "^8.11.5",
+    "express": "^4.19.2",
     "ioredis": "^5.4.1",
-    "bullmq": "^5.7.9",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.11.5",
     "ws": "^8.17.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "dompurify": "^3.5.1",
+    "eslint": "^8.57.1",
     "jest": "^29.7.0",
-    "eslint": "^8.57.1"
+    "marked": "^18.4.2",
+    "nodemon": "^3.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
   }
 }

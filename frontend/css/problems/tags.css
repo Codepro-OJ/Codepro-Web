@@ -3,20 +3,20 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 body {
-  background: var(--color-bg, #0f172a);
-  color: var(--color-text, #f8fafc);
+  background: var(--color-bg, var(--color-bg-secondary));
+  color: var(--color-text, var(--color-text));
 }
 
 .page-title-box {
   padding: 1.5rem 0 1rem;
-  border-bottom: 1px solid var(--color-border, #334155);
+  border-bottom: 1px solid var(--color-border, var(--color-border));
   margin-bottom: 1.5rem;
 }
 
 .page-title-box h1 {
   font-size: 1.85rem;
   font-weight: 800;
-  color: #fff;
+  color: var(--color-text);
   margin-bottom: .3rem;
 }
 
@@ -32,8 +32,8 @@ body {
 }
 
 .tag-card {
-  background: var(--color-surface, #1e293b);
-  border: 1px solid var(--color-border, #334155);
+  background: var(--color-surface, var(--color-card));
+  border: 1px solid var(--color-border, var(--color-border));
   border-radius: 12px;
   padding: 1.25rem 1.5rem;
   text-decoration: none;
@@ -46,14 +46,14 @@ body {
 
 .tag-card:hover {
   transform: translateY(-2px);
-  border-color: #3b82f6;
-  box-shadow: 0 4px 15px rgba(59, 130, 246, .2);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--color-primary) 20%, transparent);
 }
 
 .tag-info h3 {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--color-text);
   margin-bottom: .25rem;
 }
 
@@ -65,8 +65,8 @@ body {
 .tag-count {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #60a5fa;
-  background: rgba(59, 130, 246, .15);
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 15%, transparent);
   padding: .35rem .75rem;
   border-radius: 8px;
 }

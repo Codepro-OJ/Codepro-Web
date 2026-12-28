@@ -1,5 +1,6 @@
 module.exports = {
   root: true,
+  ignorePatterns: ['frontend/dist/', 'dist-vercel/'],
   env: {
     browser: true,
     node: true,

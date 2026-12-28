@@ -18,10 +18,14 @@ const Auth = {
   getRedirectUrl() {
     const params = new URLSearchParams(window.location.search);
     const next = params.get('next');
-    if (next && next.startsWith('/') && !next.startsWith('//')) {
-      return next;
+    if (!next) return '/';
+    try {
+      // Browsers treat "/\evil.com" as "//evil.com", so check the resolved origin, not the prefix.
+      const url = new URL(next, window.location.origin);
+      return url.origin === window.location.origin ? url.pathname + url.search + url.hash : '/';
+    } catch {
+      return '/';
     }
-    return '/';
   },
 
   async getCurrentUser() {

@@ -37,6 +37,19 @@ class ScanJob(models.Model):
         indexes = [models.Index(fields=['status', 'created_at'])]
 
 
+class SubmissionFingerprint(models.Model):
+    submission = models.OneToOneField('judge.Submission', on_delete=models.CASCADE, related_name='anti_cheat_fingerprint')
+    source_sha256 = models.CharField(max_length=64)
+    algorithm_version = models.CharField(max_length=32)
+    language = models.CharField(max_length=50)
+    token_count = models.PositiveIntegerField()
+    # Packed big-endian uint64: BigIntegerField and SQLite integers are signed.
+    hashes = models.BinaryField()
+
+    class Meta:
+        db_table = 'anti_cheat_submission_fingerprints'
+
+
 class SimilarityResult(models.Model):
     contest = models.ForeignKey('judge.Contest', on_delete=models.CASCADE, related_name='anti_cheat_results')
     problem = models.ForeignKey('judge.Problem', on_delete=models.CASCADE)

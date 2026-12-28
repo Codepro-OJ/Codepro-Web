@@ -58,7 +58,7 @@
       <div class="ca-panel">
         <div class="ca-panel-header">
           <h3 class="ca-panel-title">📄 Danh Sách Bài Nộp Trong Kỳ Thi</h3>
-          <span id="subsCountBadge" style="font-size:.8rem;color:#94a3b8;font-weight:700;">Đang tải...</span>
+          <span id="subsCountBadge" style="font-size:.8rem;color: var(--color-text-muted);font-weight:700;">Đang tải...</span>
         </div>
         <div style="overflow-x:auto;">
           <table class="ca-table">
@@ -77,7 +77,7 @@
               </tr>
             </thead>
             <tbody id="subsTbody">
-              <tr><td colspan="10" style="text-align:center;padding:2.5rem;color:#94a3b8;">Đang tải bài nộp...</td></tr>
+              <tr><td colspan="10" style="text-align:center;padding:2.5rem;color: var(--color-text-muted);">Đang tải bài nộp...</td></tr>
             </tbody>
           </table>
         </div>
@@ -89,21 +89,21 @@
   <div class="ca-modal-overlay" id="subDetailModal">
     <div class="ca-modal-box" style="max-width:850px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-        <h3 id="subModalTitle" style="margin:0;color:#fff;font-size:1.15rem;">Chi Tiết Bài Nộp</h3>
-        <button onclick="closeSubDetailModal()" style="background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer;">&times;</button>
+        <h3 id="subModalTitle" style="margin:0;color: var(--color-text);font-size:1.15rem;">Chi Tiết Bài Nộp</h3>
+        <button onclick="closeSubDetailModal()" style="background: none;border: none;color: var(--color-text-muted);font-size:1.3rem;cursor:pointer;">&times;</button>
       </div>
 
-      <div id="subMetaInfo" style="display:flex;gap:1.5rem;background:#090d16;padding:.75rem 1rem;border-radius:8px;border:1px solid #1e293b;margin-bottom:1rem;flex-wrap:wrap;font-size:.85rem;">
+      <div id="subMetaInfo" style="display:flex;gap:1.5rem;background: var(--color-bg);padding:.75rem 1rem;border-radius:8px;border: 1px solid var(--color-border-subtle);margin-bottom:1rem;flex-wrap:wrap;font-size:.85rem;">
         <!-- Meta details -->
       </div>
 
       <div style="margin-bottom:1rem;">
-        <div style="font-size:.78rem;font-weight:700;color:#cbd5e1;text-transform:uppercase;margin-bottom:.4rem;">Mã nguồn bài nộp (Source Code):</div>
-        <pre id="subSourceCode" style="background:#050811;border:1px solid #1e293b;border-radius:8px;padding:1rem;font-family:monospace;font-size:.84rem;max-height:260px;overflow-y:auto;color:#f8fafc;white-space:pre-wrap;"></pre>
+        <div style="font-size:.78rem;font-weight:700;color: var(--color-text-secondary);text-transform:uppercase;margin-bottom:.4rem;">Mã nguồn bài nộp (Source Code):</div>
+        <pre id="subSourceCode" style="background: #050811;border: 1px solid var(--color-border-subtle);border-radius:8px;padding:1rem;font-family:monospace;font-size:.84rem;max-height:260px;overflow-y:auto;color: var(--color-text);white-space:pre-wrap;"></pre>
       </div>
 
       <div>
-        <div style="font-size:.78rem;font-weight:700;color:#cbd5e1;text-transform:uppercase;margin-bottom:.4rem;">Chi tiết từng Testcase:</div>
+        <div style="font-size:.78rem;font-weight:700;color: var(--color-text-secondary);text-transform:uppercase;margin-bottom:.4rem;">Chi tiết từng Testcase:</div>
         <div style="max-height:180px;overflow-y:auto;">
           <table class="ca-table">
             <thead>
@@ -116,7 +116,7 @@
               </tr>
             </thead>
             <tbody id="subCasesTbody">
-              <tr><td colspan="5" style="text-align:center;padding:1rem;color:#94a3b8;">Không có dữ liệu testcase chi tiết.</td></tr>
+              <tr><td colspan="5" style="text-align:center;padding:1rem;color: var(--color-text-muted);">Không có dữ liệu testcase chi tiết.</td></tr>
             </tbody>
           </table>
         </div>
@@ -153,7 +153,7 @@
       const countEl = document.getElementById('subsCountBadge');
 
       if (!res.data || res.data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:2.5rem;color:#94a3b8;">Không có bài nộp nào phù hợp.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:2.5rem;color: var(--color-text-muted);">Không có bài nộp nào phù hợp.</td></tr>';
         countEl.textContent = '0 bài';
         return;
       }
@@ -161,24 +161,24 @@
       countEl.textContent = `${res.data.length} bài nộp`;
       tbody.innerHTML = res.data.map(s => `
         <tr>
-          <td style="font-family:monospace;font-weight:700;color:#60a5fa;">#${s.id}</td>
-          <td><strong style="color:#fff;">${s.user}</strong></td>
-          <td><span style="font-weight:700;color:#fff;">${s.problem_code}</span></td>
-          <td style="text-align:center;color:#94a3b8;font-size:.78rem;">${s.language}</td>
+          <td style="font-family:monospace;font-weight:700;color: var(--color-primary);">#${s.id}</td>
+          <td><strong style="color: #fff;">${s.user}</strong></td>
+          <td><span style="font-weight:700;color: #fff;">${s.problem_code}</span></td>
+          <td style="text-align:center;color: var(--color-text-muted);font-size:.78rem;">${s.language}</td>
           <td style="text-align:center;">
-            <span style="font-size:.76rem;font-weight:800;padding:.2rem .55rem;border-radius:6px;background:${s.result === 'AC' ? 'rgba(16,185,129,.15);color:#10b981;' : (s.result === 'WA' ? 'rgba(239,68,68,.15);color:#ef4444;' : 'rgba(245,158,11,.15);color:#f59e0b;')}">
+            <span style="font-size:.76rem;font-weight:800;padding:.2rem .55rem;border-radius:6px;background: ${s.result === 'AC' ? 'rgba(16,185,129,.15);color: #10b981;' : (s.result === 'WA' ? 'rgba(239,68,68,.15);color: #ef4444;' : 'rgba(245,158,11,.15);color: #f59e0b;')}">
               ${s.result}
             </span>
           </td>
-          <td style="text-align:center;font-weight:800;color:${s.score > 0 ? '#10b981' : '#ef4444'};">${s.score}</td>
-          <td style="text-align:center;font-size:.8rem;color:#cbd5e1;">${s.time_used}s</td>
-          <td style="text-align:center;font-size:.8rem;color:#cbd5e1;">${s.memory_used}MB</td>
-          <td style="text-align:center;font-size:.76rem;color:#94a3b8;">${s.date}</td>
+          <td style="text-align:center;font-weight:800;color: ${s.score > 0 ? '#10b981' : '#ef4444'};">${s.score}</td>
+          <td style="text-align:center;font-size:.8rem;color: var(--color-text-secondary);">${s.time_used}s</td>
+          <td style="text-align:center;font-size:.8rem;color: var(--color-text-secondary);">${s.memory_used}MB</td>
+          <td style="text-align:center;font-size:.76rem;color: var(--color-text-muted);">${s.date}</td>
           <td style="text-align:right;white-space:nowrap;">
             <button onclick="viewDetail(${s.id})" class="ca-btn ca-btn-secondary" style="padding:.25rem .55rem;font-size:.75rem;margin-right:3px;">
               Xem
             </button>
-            <button onclick="rejudgeSingle(${s.id})" class="ca-btn ca-btn-secondary" style="padding:.25rem .55rem;font-size:.75rem;color:#60a5fa;">
+            <button onclick="rejudgeSingle(${s.id})" class="ca-btn ca-btn-secondary" style="padding:.25rem .55rem;font-size:.75rem;color: var(--color-primary);">
               Rejudge
             </button>
           </td>
@@ -197,7 +197,7 @@
 
       document.getElementById('subModalTitle').textContent = `Chi Tiết Bài Nộp #${s.id} - ${s.user} (${s.problem_code})`;
       document.getElementById('subMetaInfo').innerHTML = `
-        <div>Kết quả: <strong style="color:${s.result === 'AC' ? '#10b981' : '#ef4444'};">${s.result} (${s.points}đ)</strong></div>
+        <div>Kết quả: <strong style="color: ${s.result === 'AC' ? '#10b981' : '#ef4444'};">${s.result} (${s.points}đ)</strong></div>
         <div>Ngôn ngữ: <strong>${s.language}</strong></div>
         <div>Thời gian: <strong>${s.time}s</strong></div>
         <div>Bộ nhớ: <strong>${Math.round(s.memory/1024)}MB</strong></div>
@@ -209,14 +209,14 @@
         casesTbody.innerHTML = s.testcases.map(tc => `
           <tr>
             <td style="font-family:monospace;font-weight:700;">#${tc.case}</td>
-            <td><span style="font-weight:700;color:${tc.status === 'AC' ? '#10b981' : '#ef4444'};">${tc.status}</span></td>
+            <td><span style="font-weight:700;color: ${tc.status === 'AC' ? '#10b981' : '#ef4444'};">${tc.status}</span></td>
             <td>${tc.time}s</td>
             <td>${Math.round(tc.memory/1024)}MB</td>
             <td>${tc.points}đ</td>
           </tr>
         `).join('');
       } else {
-        casesTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:1rem;color:#94a3b8;">Không có dữ liệu testcase chi tiết.</td></tr>';
+        casesTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:1rem;color: var(--color-text-muted);">Không có dữ liệu testcase chi tiết.</td></tr>';
       }
 
       document.getElementById('btnModalRejudge').onclick = () => {

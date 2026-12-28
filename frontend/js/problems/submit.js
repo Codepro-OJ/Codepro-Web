@@ -22,6 +22,7 @@
     CPP17: `#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    // Viết lời giải ở đây\n    \n    return 0;\n}`,
     CPP14: `#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}`,
     PY3: `import sys\n\ndef main():\n    input = sys.stdin.readline\n    # Viết lời giải ở đây\n    pass\n\nif __name__ == '__main__':\n    main()`,
+    PYPY3: `def main():\n    # Viết lời giải ở đây\n    pass\n\nif __name__ == '__main__':\n    main()`,
     JAVA: `import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        // Viết lời giải ở đây\n    }\n}`,
     RUST: `use std::io::{self, BufRead};\n\nfn main() {\n    let stdin = io::stdin();\n}`,
     GO: `package main\n\nimport "fmt"\n\nfunc main() {\n}`,
@@ -71,11 +72,12 @@
       const json = await resp.json();
       const probs = json?.data?.objects || [];
       
-      problemSelect.innerHTML = probs.map(p => `
-        <option value="${p.code}" ${p.code === preCode ? 'selected' : ''}>
-          ${p.code} - ${p.name}
-        </option>
-      `).join('');
+      const options = probs.map(p => {
+        const option = new Option(`${p.code} - ${p.name}`, p.code);
+        option.selected = p.code === preCode;
+        return option;
+      });
+      problemSelect.replaceChildren(...options);
     } catch (err) {
       problemSelect.innerHTML = '<option value="">Lỗi tải danh sách bài</option>';
     }

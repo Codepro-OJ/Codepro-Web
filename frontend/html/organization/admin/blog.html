@@ -32,10 +32,10 @@
       <section class="org-admin-content">
         <div class="org-admin-header">
           <div>
-            <h2 style="font-size:1.45rem;font-weight:800;color:var(--color-text);margin:0;">
+            <h2 style="font-size:1.45rem;font-weight:800;color: var(--color-text);margin:0;">
               📰 Quản Lý Bài Viết &amp; Tin Tức Blog
             </h2>
-            <p style="font-size:.84rem;color:var(--color-text-muted);margin-top:2px;">
+            <p style="font-size:.84rem;color: var(--color-text-muted);margin-top:2px;">
               Biên tập, ghim bài viết quan trọng và công bố tin tức tới cộng đồng.
             </p>
           </div>
@@ -58,7 +58,7 @@
               </tr>
             </thead>
             <tbody id="adminBlogTbody">
-              <tr><td colspan="5" style="text-align:center;padding:2.5rem;color:#94a3b8;">Đang tải danh sách bài viết...</td></tr>
+              <tr><td colspan="5" style="text-align:center;padding:2.5rem;color: var(--color-text-muted);">Đang tải danh sách bài viết...</td></tr>
             </tbody>
           </table>
         </div>
@@ -70,8 +70,8 @@
   <div class="org-modal-overlay" id="createPostModal">
     <div class="org-modal-box" style="max-width:650px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
-        <h3 style="margin:0;color:#fff;font-size:1.15rem;">✍️ Viết Bài Đăng Mới</h3>
-        <button onclick="closeCreatePostModal()" style="background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer;">&times;</button>
+        <h3 style="margin:0;color: var(--color-text);font-size:1.15rem;">✍️ Viết Bài Đăng Mới</h3>
+        <button onclick="closeCreatePostModal()" style="background: none;border: none;color: var(--color-text-muted);font-size:1.3rem;cursor:pointer;">&times;</button>
       </div>
       <form onsubmit="event.preventDefault(); submitCreatePost();">
         <div class="org-admin-form-group">
@@ -87,7 +87,7 @@
           <textarea id="post_content" class="org-admin-textarea" rows="6" required placeholder="Viết nội dung bài viết..."></textarea>
         </div>
         <div class="org-admin-form-group">
-          <label style="display:flex;align-items:center;gap:.65rem;cursor:pointer;color:#f8fafc;font-size:.88rem;">
+          <label style="display:flex;align-items:center;gap:.65rem;cursor:pointer;color: var(--color-text);font-size:.88rem;">
             <input type="checkbox" id="post_pinned" style="width:16px;height:16px;accent-color:#ef4444;">
             <span>Ghim lên đầu trang (Pinned Post)</span>
           </label>
@@ -120,28 +120,28 @@
       const res = await OrgAPI.getBlog(slug);
       const tbody = document.getElementById('adminBlogTbody');
       if (!res.data || res.data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2.5rem;color:#94a3b8;">Chưa có bài viết nào.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2.5rem;color: var(--color-text-muted);">Chưa có bài viết nào.</td></tr>';
         return;
       }
 
       tbody.innerHTML = res.data.map(p => `
         <tr>
           <td>
-            <div style="font-weight:700;color:var(--color-text);">${p.title}</div>
-            <div style="font-size:.78rem;color:var(--color-text-muted);">${p.summary || ''}</div>
+            <div style="font-weight:700;color: var(--color-text);">${p.title}</div>
+            <div style="font-size:.78rem;color: var(--color-text-muted);">${p.summary || ''}</div>
           </td>
-          <td style="color:#60a5fa;font-weight:600;">${p.author_display_name || p.author_username}</td>
+          <td style="color: var(--color-primary);font-weight:600;">${p.author_display_name || p.author_username}</td>
           <td style="text-align:center;">
-            ${p.is_pinned ? '<span style="color:#ef4444;font-weight:700;">📌 Có</span>' : '<span style="color:#64748b;">—</span>'}
+            ${p.is_pinned ? '<span style="color: #ef4444;font-weight:700;">📌 Có</span>' : '<span style="color: var(--color-text-dim);">—</span>'}
           </td>
-          <td style="text-align:center;color:var(--color-text-muted);font-size:.84rem;">
+          <td style="text-align:center;color: var(--color-text-muted);font-size:.84rem;">
             ${new Date(p.created_at).toLocaleDateString('vi-VN')}
           </td>
           <td style="text-align:right;">
             <a href="/organizations/${slug}/blog/${p.id}" class="btn-org-outline" style="padding:.3rem .65rem;font-size:.78rem;margin-right:.35rem;">
               Xem
             </a>
-            <button onclick="deletePost(${p.id})" class="btn-org-outline" style="padding:.3rem .65rem;font-size:.78rem;color:#ef4444;">
+            <button onclick="deletePost(${p.id})" class="btn-org-outline" style="padding:.3rem .65rem;font-size:.78rem;color: #ef4444;">
               Xóa
             </button>
           </td>

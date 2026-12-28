@@ -271,10 +271,14 @@ class ProblemCheckerAPI(ProblemAuthoringAPIView):
 
     def post(self, request, pk):
         p = get_problem_by_id_or_code(pk)
-        code = request.data.get('code', '')
-        filename = request.data.get('filename', 'checker.cpp')
-        pkg.save_checker(p.code, code, filename)
-        return api_response({'message': 'Đã lưu checker'})
+        checker_type = request.data.get('type', 'custom')
+        try:
+            if checker_type == 'custom':
+                pkg.save_checker(p.code, str(request.data.get('code', '')), str(request.data.get('filename', 'checker.cpp')))
+            pkg.set_checker_type(p.code, checker_type)
+        except ValueError as exc:
+            return api_response(error={'message': str(exc)}, status_code=400)
+        return api_response({'message': 'Đã lưu checker', 'type': checker_type})
 
 class ProblemValidatorAPI(ProblemAuthoringAPIView):
     permission_classes = [IsStaff]
@@ -345,7 +349,7 @@ class ProblemSolutionsTestAPI(ProblemAuthoringAPIView):
             'job_id': job_id, 'problem_code': p.code, 'language': judge_language,
             'source_code': source, 'time_limit': p.time_limit,
             'memory_limit': min(1024, max(16, (int(p.memory_limit) + 1023) // 1024)),
-            'checker_type': getattr(p, 'checker_type', 'standard') or 'standard',
+            'checker_type': pkg.get_checker_type(p.code),
             'subtask_mode': True, 'priority': 5,
         }
         try:

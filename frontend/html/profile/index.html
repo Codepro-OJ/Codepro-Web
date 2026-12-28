@@ -25,7 +25,7 @@
   <main class="profile-container">
     <!-- Shared Profile Header & Tabs -->
     <div id="profileHeaderContainer">
-      <div style="text-align: center; color: #94a3b8; padding: 3rem;">Đang tải thông tin hồ sơ...</div>
+      <div style="text-align: center; color: var(--color-text-muted); padding: 3rem;">Đang tải thông tin hồ sơ...</div>
     </div>
 
     <!-- Overview Content -->
@@ -39,7 +39,7 @@
             <div class="desc">Solved (Đã giải)</div>
           </div>
           <div class="stat-box">
-            <div class="num" id="statAttempt" style="color: #60a5fa;">0</div>
+            <div class="num" id="statAttempt" style="color: var(--color-primary);">0</div>
             <div class="desc">Attempt (Đã thử)</div>
           </div>
           <div class="stat-box">
@@ -47,14 +47,14 @@
             <div class="desc">Contests (Kỳ thi)</div>
           </div>
           <div class="stat-box">
-            <div class="num" id="statRating" style="color: #94a3b8;">0</div>
+            <div class="num" id="statRating" style="color: var(--color-text-muted);">0</div>
             <div class="desc">Rating hiện tại</div>
           </div>
         </div>
 
         <!-- Verdict Distribution Bar -->
         <div style="margin-top: 1.5rem;">
-          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; color: #94a3b8;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; color: var(--color-text-muted);">
             <span>Phân bố kết quả bài nộp</span>
             <span id="statTotalSubs">0 bài nộp</span>
           </div>
@@ -66,11 +66,11 @@
             <div class="verdict-seg" id="segCE" style="background: #64748b; width: 0%;"></div>
           </div>
           <div class="verdict-legend">
-            <div class="legend-item"><span class="legend-dot" style="background: #10b981;"></span> AC: <strong id="cntAC" style="color:#34d399; margin-left:3px;">0</strong></div>
-            <div class="legend-item"><span class="legend-dot" style="background: #ef4444;"></span> WA: <strong id="cntWA" style="color:#f87171; margin-left:3px;">0</strong></div>
-            <div class="legend-item"><span class="legend-dot" style="background: #f59e0b;"></span> TLE: <strong id="cntTLE" style="color:#fbbf24; margin-left:3px;">0</strong></div>
-            <div class="legend-item"><span class="legend-dot" style="background: #f97316;"></span> RTE: <strong id="cntRTE" style="color:#fb923c; margin-left:3px;">0</strong></div>
-            <div class="legend-item"><span class="legend-dot" style="background: #64748b;"></span> CE: <strong id="cntCE" style="color:#cbd5e1; margin-left:3px;">0</strong></div>
+            <div class="legend-item"><span class="legend-dot" style="background: #10b981;"></span> AC: <strong id="cntAC" style="color: #34d399; margin-left:3px;">0</strong></div>
+            <div class="legend-item"><span class="legend-dot" style="background: #ef4444;"></span> WA: <strong id="cntWA" style="color: #f87171; margin-left:3px;">0</strong></div>
+            <div class="legend-item"><span class="legend-dot" style="background: #f59e0b;"></span> TLE: <strong id="cntTLE" style="color: #fbbf24; margin-left:3px;">0</strong></div>
+            <div class="legend-item"><span class="legend-dot" style="background: #f97316;"></span> RTE: <strong id="cntRTE" style="color: #fb923c; margin-left:3px;">0</strong></div>
+            <div class="legend-item"><span class="legend-dot" style="background: #64748b;"></span> CE: <strong id="cntCE" style="color: var(--color-text-secondary); margin-left:3px;">0</strong></div>
           </div>
         </div>
       </div>
@@ -79,7 +79,7 @@
       <div class="profile-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
           <h3 class="profile-card-title" style="margin: 0;"><cp-icon name="document" size="sm"></cp-icon> Bài nộp gần đây (Recent Submissions)</h3>
-          <a id="linkAllSubs" href="#" style="color: #38bdf8; text-decoration: none; font-size: 0.88rem; font-weight: 600;">Xem tất cả &rarr;</a>
+          <a id="linkAllSubs" href="#" style="color: var(--color-primary); text-decoration: none; font-size: 0.88rem; font-weight: 600;">Xem tất cả &rarr;</a>
         </div>
         <div style="overflow-x: auto;">
           <table class="profile-table">
@@ -94,7 +94,7 @@
               </tr>
             </thead>
             <tbody id="recentSubsBody">
-              <tr><td colspan="6" style="text-align: center; color: #94a3b8; padding: 2rem;">Đang tải bài nộp...</td></tr>
+              <tr><td colspan="6" style="text-align: center; color: var(--color-text-muted); padding: 2rem;">Đang tải bài nộp...</td></tr>
             </tbody>
           </table>
         </div>
@@ -116,9 +116,9 @@
         if (data.error) {
           document.getElementById('profileHeaderContainer').innerHTML = `
             <div class="profile-card" style="text-align:center; padding: 4rem;">
-              <h2 style="color:#ef4444; margin-bottom:0.5rem;">Không tìm thấy người dùng</h2>
-              <p style="color:#94a3b8;">Tài khoản "${username}" không tồn tại trên hệ thống.</p>
-              <a href="/" style="display:inline-block; margin-top:1rem; color:#38bdf8;">&larr; Về trang chủ</a>
+              <h2 style="color: #ef4444; margin-bottom:0.5rem;">Không tìm thấy người dùng</h2>
+              <p style="color: var(--color-text-muted);">Tài khoản "${username}" không tồn tại trên hệ thống.</p>
+              <a href="/" style="display:inline-block; margin-top:1rem; color: var(--color-primary);">&larr; Về trang chủ</a>
             </div>`;
           return;
         }
@@ -166,7 +166,7 @@
         const tbody = document.getElementById('recentSubsBody');
         const subs = data.recent_submissions || [];
         if (subs.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #94a3b8; padding: 2rem;">Chưa có bài nộp nào.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--color-text-muted); padding: 2rem;">Chưa có bài nộp nào.</td></tr>';
         } else {
           tbody.innerHTML = subs.map(sub => {
             const v = sub.result || 'WA';
@@ -178,16 +178,16 @@
 
             return `
               <tr>
-                <td><a href="/submissions/${sub.id}" style="color:#38bdf8; font-weight:700; text-decoration:none;">#${sub.id}</a></td>
+                <td><a href="/submissions/${sub.id}" style="color: var(--color-primary); font-weight:700; text-decoration:none;">#${sub.id}</a></td>
                 <td>
-                  <a href="/problems/${sub.problem_code}" style="color:#f8fafc; font-weight:600; text-decoration:none;">
-                    <span style="font-family:monospace; color:#38bdf8;">${sub.problem_code}</span> - ${sub.problem_name || sub.problem_code}
+                  <a href="/problems/${sub.problem_code}" style="color: var(--color-text); font-weight:600; text-decoration:none;">
+                    <span style="font-family:monospace; color: var(--color-primary);">${sub.problem_code}</span> - ${sub.problem_name || sub.problem_code}
                   </a>
                 </td>
-                <td style="color:#94a3b8; font-family:monospace;">${sub.language}</td>
+                <td style="color: var(--color-text-muted); font-family:monospace;">${sub.language}</td>
                 <td><span class="verdict-pill ${vClass}">${v}</span></td>
-                <td style="font-family:monospace; color:#cbd5e1;">${sub.time_ms != null ? sub.time_ms + ' ms' : '—'}</td>
-                <td style="color:#94a3b8; font-size:0.82rem;">${sub.date || '—'}</td>
+                <td style="font-family:monospace; color: var(--color-text-secondary);">${sub.time_ms != null ? sub.time_ms + ' ms' : '—'}</td>
+                <td style="color: var(--color-text-muted); font-size:0.82rem;">${sub.date || '—'}</td>
               </tr>
             `;
           }).join('');

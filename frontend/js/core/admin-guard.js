@@ -25,23 +25,23 @@
     const overlay = document.createElement('div');
     overlay.id = 'adminForbiddenOverlay';
     overlay.style.cssText = `
-      position: fixed; inset: 0; background: rgba(11, 15, 25, 0.95);
+      position: fixed; inset: 0; background: color-mix(in srgb, var(--color-card) 95%, transparent);
       backdrop-filter: blur(12px); display: flex; align-items: center;
       justify-content: center; z-index: 999999; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding: 1rem;
     `;
 
     overlay.innerHTML = `
-      <div style="background: #1e293b; border: 1px solid #ef4444; border-radius: 16px; padding: 2.5rem; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7);">
+      <div style="background: var(--color-card); border: 1px solid #ef4444; border-radius: 16px; padding: 2.5rem; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7);">
         <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(239, 68, 68, 0.15); color: #f87171; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 1.25rem;">
           &#9888;
         </div>
         <h2 style="color: #ffffff; font-size: 1.35rem; margin: 0 0 0.5rem 0;">Từ chối truy cập Quản trị</h2>
-        <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.5; margin: 0 0 1.5rem 0;">
+        <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.5; margin: 0 0 1.5rem 0;">
           Tài khoản <strong id="adminForbiddenUsername"></strong> chưa có quyền quản trị hệ thống.
         </p>
         <div style="display: flex; gap: 0.75rem; justify-content: center;">
-          <a href="/" style="flex: 1; padding: 0.75rem 1rem; border-radius: 8px; background: #334155; color: #fff; text-decoration: none; font-weight: 500; font-size: 0.9rem;">
+          <a href="/" style="flex: 1; padding: 0.75rem 1rem; border-radius: 8px; background: var(--color-surface-hover); color: #fff; text-decoration: none; font-weight: 500; font-size: 0.9rem;">
             Về Trang chủ
           </a>
           <a href="/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}" style="flex: 1; padding: 0.75rem 1rem; border-radius: 8px; background: #dc2626; color: #fff; text-decoration: none; font-weight: 500; font-size: 0.9rem;">

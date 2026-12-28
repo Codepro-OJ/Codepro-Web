@@ -24,7 +24,9 @@ from .serializers import (
     OrganizationAnnouncementSerializer, OrganizationActivitySerializer,
     OrganizationAuditLogSerializer, OrganizationInvitationSerializer
 )
-from .permissions import user_has_org_permission, get_user_org_role
+from .permissions import user_has_org_permission, get_user_org_role, can_manage_member
+from backend.contest_admin.permissions.permissions import has_contest_permission
+from backend.problem_storage.views import can_edit as can_edit_problem
 
 
 class OrganizationAPIView(APIView):
@@ -239,6 +241,8 @@ class OrganizationMembersAPIView(OrganizationAPIView):
         role = OrganizationRole.objects.filter(organization=org, name=role_name).first()
         if not role:
             role = OrganizationRole.objects.filter(organization=org, is_default=True).first()
+        if not can_manage_member(actor, org, target_user, role):
+            return Response({'status': 403, 'error': 'Chỉ Chủ sở hữu mới được gán quyền này.'}, status=403)
 
         mem, created = OrganizationMember.objects.get_or_create(
             organization=org, user=target_user,
@@ -271,10 +275,12 @@ class OrganizationMemberDetailAPIView(OrganizationAPIView):
         data = request.data
         if 'role' in data:
             new_role = OrganizationRole.objects.filter(organization=org, name=data['role']).first()
-            if not new_role:
+            if not new_role and str(data['role']).isdigit():
                 new_role = OrganizationRole.objects.filter(organization=org, id=data['role']).first()
             if new_role:
                 mem.role = new_role
+        if not can_manage_member(actor, org, target_user, mem.role if 'role' in data else None):
+            return Response({'status': 403, 'error': 'Chỉ Chủ sở hữu mới được thay đổi thành viên này.'}, status=403)
         if 'status' in data:
             mem.status = data['status']
         mem.save()
@@ -293,6 +299,8 @@ class OrganizationMemberDetailAPIView(OrganizationAPIView):
         mem = get_object_or_404(OrganizationMember, organization=org, user=target_user)
         if mem.role.name.lower() == 'owner':
             return Response({'status': 400, 'error': 'Không thể xóa Chủ sở hữu (Owner) của tổ chức.'}, status=400)
+        if not can_manage_member(actor, org, target_user):
+            return Response({'status': 403, 'error': 'Chỉ Chủ sở hữu mới được xóa thành viên này.'}, status=403)
 
         mem.delete()
         org.member_count = org.org_members.filter(status='active').count()
@@ -422,6 +430,10 @@ class OrganizationContestsAPIView(OrganizationAPIView):
             contest = Contest.objects.filter(Q(key=contest_key) | Q(id=contest_key if str(contest_key).isdigit() else -1)).first()
             if not contest:
                 return Response({'status': 404, 'error': f'Không tìm thấy cuộc thi {contest_key}.'}, status=404)
+            # Linking makes the org owner a contest admin, so it must not grant rights the actor lacks.
+            already_owned = OrganizationContest.objects.filter(contest=contest).exclude(organization=org).exists()
+            if already_owned or not has_contest_permission(actor, contest, 'contest.edit'):
+                return Response({'status': 403, 'error': 'Bạn không có quyền quản trị cuộc thi này.'}, status=403)
 
         oc, created = OrganizationContest.objects.get_or_create(
             organization=org, contest=contest,
@@ -556,7 +568,8 @@ class OrganizationProblemsAPIView(OrganizationAPIView):
 
         # Mode 2: Link existing problem by code
         prob = Problem.objects.filter(code=code).first()
-        if not prob:
+        # Linking exposes the problem to org members, so hidden problems need edit rights.
+        if not prob or not (prob.is_public or can_edit_problem(actor, prob)):
             return Response({'status': 404, 'error': f'Không tìm thấy bài tập mã {code}.'}, status=404)
 
         OrganizationProblem.objects.get_or_create(organization=org, problem=prob)
@@ -737,6 +750,8 @@ class OrganizationAdminRolesAPIView(OrganizationAPIView):
 class OrganizationAdminInvitationsAPIView(OrganizationAPIView):
     def get(self, request, slug):
         org = get_object_or_404(Organization, slug=slug)
+        if not user_has_org_permission(resolve_user(request), org, 'member.add'):
+            return Response({'status': 403, 'error': 'Không có quyền xem lời mời.'}, status=403)
         invs = OrganizationInvitation.objects.filter(organization=org).select_related('inviter', 'role')
         serializer = OrganizationInvitationSerializer(invs, many=True)
         return Response({'status': 200, 'data': serializer.data})

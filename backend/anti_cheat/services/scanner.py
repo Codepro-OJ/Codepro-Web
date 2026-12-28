@@ -1,13 +1,17 @@
+import logging
+import struct
 from collections import Counter, defaultdict
 
-from django.db import connection, transaction
+from django.db import DatabaseError, connection, transaction
 from django.utils import timezone
 
 from backend.judge.models import Submission
 from backend.contest_admin.services.audit_service import log_contest_audit
-from backend.anti_cheat.models import AntiCheatCase, AntiCheatSettings, ScanJob, SimilarityResult
-from .similarity import fingerprint, normalize_tokens, source_digest
+from backend.anti_cheat.models import AntiCheatCase, AntiCheatSettings, ScanJob, SimilarityResult, SubmissionFingerprint
+from .similarity import ALGORITHM_VERSION, fingerprint_hashes, normalize_tokens, source_digest
 from .similarity_client import compare
+
+logger = logging.getLogger(__name__)
 
 
 def enqueue_scan(contest, actor=None, submission=None):
@@ -36,11 +40,36 @@ def claim_scan():
         return job.pk
 
 
-def _submission_data(submission, minimum):
-    tokens = normalize_tokens(submission.source, submission.language.key or submission.language.name)
-    if len(tokens) < minimum:
+def _submission_data(submission, minimum, cached, missing):
+    language = submission.language.key or submission.language.name
+    digest = source_digest(submission.source)
+    row = cached.get(submission.pk)
+    if not row or (row.source_sha256, row.algorithm_version, row.language) != (digest, ALGORITHM_VERSION, language):
+        tokens = normalize_tokens(submission.source, language)
+        hashes = fingerprint_hashes(tokens)
+        row = SubmissionFingerprint(
+            submission=submission, source_sha256=digest, algorithm_version=ALGORITHM_VERSION,
+            language=language, token_count=len(tokens), hashes=struct.pack(f'>{len(hashes)}Q', *hashes),
+        )
+        missing.append(row)
+    if row.token_count < minimum:
         return None
-    return fingerprint(tokens)
+    # Stored order keeps set iteration, and so ties in the candidate cap, the same as uncached.
+    return set(struct.unpack(f'>{len(row.hashes) // 8}Q', row.hashes))
+
+
+def _save_fingerprints(rows):
+    # MySQL upserts on any unique key and rejects an explicit target.
+    target = ['submission'] if connection.features.supports_update_conflicts_with_target else None
+    try:
+        with transaction.atomic():
+            SubmissionFingerprint.objects.bulk_create(
+                rows, batch_size=500, update_conflicts=True, unique_fields=target,
+                update_fields=['source_sha256', 'algorithm_version', 'language', 'token_count', 'hashes'],
+            )
+    except DatabaseError:
+        # Only a cache: a submission deleted mid-scan must not fail the scan.
+        logger.warning('Could not cache %s anti-cheat fingerprints', len(rows), exc_info=True)
 
 
 def _record_match(job, first, second, score, algorithm_version, evidence):
@@ -73,13 +102,16 @@ def process_scan(job_id):
         for submission in submissions:
             groups[(submission.problem_id, submission.language_id)].append(submission)
 
+        cached = {row.submission_id: row for row in
+                  SubmissionFingerprint.objects.filter(submission__contest=job.contest)}
         processed = matches = 0
         for entries in groups.values():
+            missing = []
             index = defaultdict(list)
             prepared = {}
             for submission in entries:
                 try:
-                    current = _submission_data(submission, config.min_tokens)
+                    current = _submission_data(submission, config.min_tokens, cached, missing)
                 except ValueError:
                     current = None
                 if current:
@@ -107,6 +139,8 @@ def process_scan(job_id):
                     processed += 1
                 if processed and processed % 20 == 0:
                     ScanJob.objects.filter(pk=job_id).update(processed=processed, matches=matches)
+            if missing:
+                _save_fingerprints(missing)
         job.status = 'COMPLETED'
         job.processed = processed
         job.matches = matches

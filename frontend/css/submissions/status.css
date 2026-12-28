@@ -19,51 +19,51 @@
 /* Verdict Styles */
 .status-badge.verdict-ac {
   background: rgba(22, 163, 74, 0.18);
-  color: #4ade80;
+  color: var(--color-success);
   border: 1px solid rgba(74, 222, 128, 0.35);
 }
 
 .status-badge.verdict-wa {
   background: rgba(220, 38, 38, 0.18);
-  color: #f87171;
+  color: var(--color-danger);
   border: 1px solid rgba(248, 113, 113, 0.35);
 }
 
 .status-badge.verdict-tle {
   background: rgba(245, 158, 11, 0.18);
-  color: #fbbf24;
+  color: var(--color-warning);
   border: 1px solid rgba(251, 191, 36, 0.35);
 }
 
 .status-badge.verdict-mle {
-  background: rgba(168, 85, 247, 0.18);
-  color: #c084fc;
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  color: var(--color-accent);
   border: 1px solid rgba(192, 132, 252, 0.35);
 }
 
 .status-badge.verdict-rte {
   background: rgba(236, 72, 153, 0.18);
-  color: #f472b6;
+  color: var(--color-accent);
   border: 1px solid rgba(244, 114, 182, 0.35);
 }
 
 .status-badge.verdict-ce {
   background: rgba(234, 179, 8, 0.18);
-  color: #fde047;
+  color: var(--color-warning);
   border: 1px solid rgba(253, 224, 71, 0.35);
 }
 
 .status-badge.verdict-queued {
   background: rgba(100, 116, 139, 0.18);
-  color: #94a3b8;
+  color: var(--color-text-muted);
   border: 1px solid rgba(148, 163, 184, 0.35);
 }
 
 .status-badge.verdict-judging,
 .status-badge.verdict-running,
 .status-badge.verdict-compiling {
-  background: rgba(37, 99, 235, 0.2);
-  color: #60a5fa;
+  background: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  color: var(--color-primary);
   border: 1px solid rgba(96, 165, 250, 0.4);
   animation: pulse-border 1.5s infinite;
 }

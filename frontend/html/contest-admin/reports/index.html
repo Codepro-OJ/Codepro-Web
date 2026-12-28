@@ -39,11 +39,11 @@
         </div>
         <div class="ca-stat-card">
           <div class="ca-stat-label">Bài Nộp AC</div>
-          <div class="ca-stat-value" id="repAcSubs" style="color:#10b981;">0</div>
+          <div class="ca-stat-value" id="repAcSubs" style="color: #10b981;">0</div>
         </div>
         <div class="ca-stat-card">
           <div class="ca-stat-label">Tỷ Lệ Thành Công</div>
-          <div class="ca-stat-value" id="repSuccessRate" style="color:#60a5fa;">0%</div>
+          <div class="ca-stat-value" id="repSuccessRate" style="color: var(--color-primary);">0%</div>
         </div>
       </div>
 
@@ -85,7 +85,7 @@
               </tr>
             </thead>
             <tbody id="repProblemsTbody">
-              <tr><td colspan="5" style="text-align:center;padding:2rem;color:#94a3b8;">Đang tổng hợp dữ liệu...</td></tr>
+              <tr><td colspan="5" style="text-align:center;padding:2rem;color: var(--color-text-muted);">Đang tổng hợp dữ liệu...</td></tr>
             </tbody>
           </table>
         </div>
@@ -117,17 +117,17 @@
 
       // Results Breakdown
       const rContainer = document.getElementById('repResultsBreakdown');
-      const colors = { AC: '#10b981', WA: '#ef4444', TLE: '#f59e0b', MLE: '#8b5cf6', CE: '#64748b', RTE: '#ec4899' };
+      const colors = { AC: '#10b981', WA: '#ef4444', TLE: '#f59e0b', MLE: '#0e7490', CE: '#64748b', RTE: '#9a3412' };
       rContainer.innerHTML = Object.entries(d.results_breakdown).map(([k, v]) => {
         const pct = d.total_submissions > 0 ? Math.round((v / d.total_submissions) * 100) : 0;
         return `
           <div style="margin-bottom:.85rem;">
             <div style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin-bottom:.25rem;">
-              <span style="color:${colors[k] || '#fff'};">${k} (${v} bài)</span>
-              <span style="color:#94a3b8;">${pct}%</span>
+              <span style="color: ${colors[k] || '#fff'};">${k} (${v} bài)</span>
+              <span style="color: var(--color-text-muted);">${pct}%</span>
             </div>
-            <div style="background:#090d16;height:8px;border-radius:4px;overflow:hidden;border:1px solid #1e293b;">
-              <div style="background:${colors[k] || '#3b82f6'};width:${pct}%;height:100%;"></div>
+            <div style="background: var(--color-bg);height:8px;border-radius:4px;overflow:hidden;border: 1px solid var(--color-border-subtle);">
+              <div style="background: ${colors[k] || '#3b82f6'};width:${pct}%;height:100%;"></div>
             </div>
           </div>
         `;
@@ -137,12 +137,12 @@
       const lContainer = document.getElementById('repLangBreakdown');
       const langs = Object.entries(d.languages_breakdown);
       if (langs.length === 0) {
-        lContainer.innerHTML = '<div style="color:#94a3b8;font-size:.85rem;">Chưa có dữ liệu ngôn ngữ.</div>';
+        lContainer.innerHTML = '<div style="color: var(--color-text-muted);font-size:.85rem;">Chưa có dữ liệu ngôn ngữ.</div>';
       } else {
         lContainer.innerHTML = langs.map(([l, c]) => `
-          <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #1e293b;">
-            <strong style="color:#fff;">${l}</strong>
-            <span style="color:#60a5fa;font-weight:700;">${c} bài nộp</span>
+          <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom: 1px solid var(--color-border-subtle);">
+            <strong style="color: #fff;">${l}</strong>
+            <span style="color: var(--color-primary);font-weight:700;">${c} bài nộp</span>
           </div>
         `).join('');
       }
@@ -151,20 +151,20 @@
       const tbodyP = document.getElementById('repProblemsTbody');
       const probs = d.problems_stats || [];
       if (probs.length === 0) {
-        tbodyP.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:#94a3b8;">Chưa có dữ liệu bài tập.</td></tr>';
+        tbodyP.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color: var(--color-text-muted);">Chưa có dữ liệu bài tập.</td></tr>';
       } else {
         tbodyP.innerHTML = probs.map(p => `
           <tr>
-            <td style="font-family:monospace;font-weight:800;color:#60a5fa;text-align:center;">${p.prefix}</td>
-            <td><strong style="color:#fff;">${p.name}</strong> <span style="font-size:.72rem;color:#94a3b8;">(${p.code})</span></td>
+            <td style="font-family:monospace;font-weight:800;color: var(--color-primary);text-align:center;">${p.prefix}</td>
+            <td><strong style="color: #fff;">${p.name}</strong> <span style="font-size:.72rem;color: var(--color-text-muted);">(${p.code})</span></td>
             <td style="text-align:center;font-weight:700;">${p.total_submissions}</td>
-            <td style="text-align:center;font-weight:700;color:#10b981;">${p.accepted_count}</td>
+            <td style="text-align:center;font-weight:700;color: #10b981;">${p.accepted_count}</td>
             <td>
               <div style="display:flex;align-items:center;gap:.65rem;">
-                <div style="flex:1;background:#090d16;height:8px;border-radius:4px;overflow:hidden;border:1px solid #1e293b;">
-                  <div style="background:#10b981;width:${p.ac_rate}%;height:100%;"></div>
+                <div style="flex:1;background: var(--color-bg);height:8px;border-radius:4px;overflow:hidden;border: 1px solid var(--color-border-subtle);">
+                  <div style="background: #10b981;width:${p.ac_rate}%;height:100%;"></div>
                 </div>
-                <span style="font-size:.8rem;font-weight:700;color:#34d399;width:45px;">${p.ac_rate}%</span>
+                <span style="font-size:.8rem;font-weight:700;color: #34d399;width:45px;">${p.ac_rate}%</span>
               </div>
             </td>
           </tr>

@@ -67,7 +67,7 @@
             </div>
             <div class="wc-row">
               <span class="wc-lbl">Role / Tác vụ:</span>
-              <span class="wc-val" style="color:#60a5fa;font-weight:600;">${role}</span>
+              <span class="wc-val" style="color:var(--color-primary);font-weight:600;">${role}</span>
             </div>
             <div class="wc-row">
               <span class="wc-lbl">Capacity / RAM:</span>

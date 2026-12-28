@@ -30,7 +30,7 @@ const ContestAdminUI = {
         <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#3B82F6"/><path d="M12 12L7 20L12 28M24 12L29 20L24 28M19 10L17 30" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
         <div>
           <div class="ca-brand-title">Contest Admin <span class="ca-brand-badge">OJ</span></div>
-          <div style="font-size:.68rem;color:#64748b;font-family:monospace;">${htmlKey}</div>
+          <div style="font-size:.68rem;color: var(--color-text-dim);font-family:monospace;">${htmlKey}</div>
         </div>
       </div>
 
@@ -42,16 +42,16 @@ const ContestAdminUI = {
         </a>
       `).join('')}
 
-      <div style="margin-top:auto;padding-top:1.25rem;border-top:1px solid #1e293b;">
-        <a href="/admin/menu" class="ca-nav-item" style="color:#fca5a5;font-weight:700;">
+      <div style="margin-top:auto;padding-top:1.25rem;border-top: 1px solid var(--color-border-subtle);">
+        <a href="/admin/menu" class="ca-nav-item" style="color: #fca5a5;font-weight:700;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           <span>Menu Quản Trị</span>
         </a>
-        <a href="/contests/${pathKey}" target="_blank" class="ca-nav-item" style="color:#60a5fa;">
+        <a href="/contests/${pathKey}" target="_blank" class="ca-nav-item" style="color: var(--color-primary);">
           <cp-icon name="arrow-left" size="sm"></cp-icon>
           <span>Trang thi công khai &rarr;</span>
         </a>
-        <a href="/admin/contests" class="ca-nav-item" style="color:#94a3b8;font-size:.8rem;">
+        <a href="/admin/contests" class="ca-nav-item" style="color: var(--color-text-muted);font-size:.8rem;">
           <span>&larr; Đổi kỳ thi khác</span>
         </a>
       </div>
@@ -76,7 +76,7 @@ const ContestAdminUI = {
           <div class="ca-subtitle">${subtitle || ''}</div>
         </div>
         <div class="ca-topbar-actions">
-          <a href="/admin/menu" class="ca-btn ca-btn-secondary" style="border-color:rgba(239,68,68,0.4);color:#fca5a5;" title="Trở về Menu Quản Trị">
+          <a href="/admin/menu" class="ca-btn ca-btn-secondary" style="border-color: rgba(239,68,68,0.4);color: #fca5a5;" title="Trở về Menu Quản Trị">
             ⊞ Menu Admin
           </a>
           ${extraButtons}

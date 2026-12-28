@@ -30,7 +30,7 @@
 .forum-cat-title {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--color-text);
   margin-bottom: 0.4rem;
   display: flex;
   align-items: center;
@@ -49,7 +49,7 @@
   align-items: center;
   gap: 1rem;
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--color-text-dim);
   font-weight: 600;
 }
 
@@ -63,18 +63,18 @@
   text-align: left;
   padding: 0.75rem 1rem;
   font-size: 0.8rem;
-  color: #64748b;
+  color: var(--color-text-dim);
   text-transform: uppercase;
   border-bottom: 1px solid var(--comm-border);
 }
 
 .forum-thread-row {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--color-border-subtle);
   transition: background 0.15s;
 }
 
 .forum-thread-row:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--pill-bg);
 }
 
 .forum-thread-row td {
@@ -85,7 +85,7 @@
 .forum-thread-title {
   font-size: 0.98rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--color-text);
   text-decoration: none;
 }
 
@@ -95,7 +95,7 @@
 
 .pinned-badge {
   background: rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
+  color: var(--color-warning);
   font-size: 0.7rem;
   padding: 0.15rem 0.45rem;
   border-radius: 4px;
@@ -105,7 +105,7 @@
 
 .locked-badge {
   background: rgba(239, 68, 68, 0.2);
-  color: #f87171;
+  color: var(--color-danger);
   font-size: 0.7rem;
   padding: 0.15rem 0.45rem;
   border-radius: 4px;

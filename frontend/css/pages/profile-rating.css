@@ -1,0 +1,26 @@
+/* Moved from the inline <style> of frontend/html/profile/rating.html */
+  /* Rating Legend Strip */
+  .rating-tier-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+    padding: 0.65rem 1rem;
+    background: color-mix(in srgb, var(--color-card) 60%, transparent);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 8px;
+    font-size: 0.8rem;
+  }
+  .legend-tier-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+  .legend-tier-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }

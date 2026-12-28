@@ -358,13 +358,14 @@ class TestRunView(JudgeAdminView):
         from backend.judge.bridge import _map_language_key
         if not _map_language_key(language.key):
             return Response({'error': 'Language is not configured on Judge Manager'}, status=400)
+        from backend.judge.problem_package import get_checker_type
         job_id = f'admin_test_{uuid.uuid4().hex[:12]}'
         payload = {
             'job_id': job_id, 'problem_code': problem.code,
             'language': _map_language_key(language.key), 'source_code': source,
             'time_limit': problem.time_limit,
             'memory_limit': min(1024, max(16, (int(problem.memory_limit) + 1023) // 1024)),
-            'checker_type': 'standard', 'priority': 5,
+            'checker_type': get_checker_type(problem.code), 'priority': 5,
         }
         try:
             data = call_manager('submissions', 'POST', payload)

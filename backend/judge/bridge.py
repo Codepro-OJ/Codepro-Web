@@ -96,6 +96,7 @@ def _map_language_key(lang_key: str) -> str:
     """Maps Django language keys to judge-system language identifiers."""
     mapping = {
         'PY3': 'python',   'PYTHON3': 'python', 'PY': 'python',
+        'PYPY': 'pypy',    'PYPY3': 'pypy',
         'CPP': 'cpp',      'CPP17': 'cpp',       'CPP14': 'cpp',
         'CPP20': 'cpp',    'GCC': 'cpp',
         'C': 'c',          'C11': 'c',
@@ -162,8 +163,8 @@ def grade_submission(submission_id):
     if _judge_server_online():
         time_limit = float(getattr(prob, 'time_limit', 1.0) or 1.0)
         memory_limit = min(1024, max(16, (int(getattr(prob, 'memory_limit', 262144) or 262144) + 1023) // 1024))
-        checker_type = getattr(prob, 'checker_type', 'standard') or 'standard'
         from . import problem_package
+        checker_type = problem_package.get_checker_type(prob.code)
 
         queued = _submit_to_judge_server(
             job_id=job_id,

@@ -1,0 +1,90 @@
+body { background: var(--color-bg); color: var(--color-text); }
+.admin-layout { display: flex; min-height: 100vh; }
+.admin-sidebar {
+  width: 260px; min-width: 260px;
+  background: var(--color-bg-secondary);
+  border-right: 1px solid var(--color-border-subtle);
+  display: flex; flex-direction: column;
+  position: sticky; top: 0; height: 100vh;
+  overflow-y: auto; z-index: 100;
+}
+.sidebar-brand {
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: center; gap: .75rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-decoration: none !important;
+}
+.brand-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 800; font-size: 1.1rem;
+}
+.brand-text { font-size: 1.1rem; font-weight: 800; color: var(--color-text); }
+.brand-sub { font-size: .7rem; color: var(--color-danger); font-weight: 700; letter-spacing: .08em; }
+
+.nav-group-title {
+  padding: 1rem 1.5rem .35rem 1.5rem;
+  font-size: .7rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--color-text-dim);
+}
+.admin-nav-item {
+  display: flex; align-items: center; gap: .65rem;
+  padding: .65rem 1.5rem;
+  color: var(--color-text-muted); font-size: .88rem; font-weight: 600;
+  text-decoration: none !important;
+  transition: all .15s; position: relative;
+  white-space: nowrap; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; overflow: hidden;
+}
+.admin-nav-item:hover { color: var(--color-text); background: var(--pill-bg); }
+.admin-nav-item.active {
+  color: var(--color-primary) !important; background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  font-weight: 700; border-left: 3px solid var(--color-primary);
+}
+.nav-badge {
+  margin-left: auto; font-size: .72rem; padding: .15rem .55rem;
+  border-radius: 9999px; background: var(--color-card); color: var(--color-text-secondary); font-weight: 700;
+  white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1.25;
+}
+
+.admin-main { flex: 1; min-width: 0; padding: 2rem 2.5rem; }
+.admin-topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+}
+.stat-card {
+  background: var(--color-bg-secondary); border: 1px solid var(--color-border-subtle); border-radius: 12px;
+  padding: 1.25rem 1.5rem; text-align: center;
+}
+.stat-num { font-size: 1.85rem; font-weight: 800; color: var(--color-primary); line-height: 1.2; }
+.stat-lbl { font-size: .78rem; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; margin-top: 4px; }
+
+.btn-act {
+  background: var(--color-bg-secondary); border: 1px solid var(--color-border); color: var(--color-text-secondary);
+  padding: .5rem 1rem; border-radius: 8px; font-size: .85rem; font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; gap: .4rem;
+  text-decoration: none !important; transition: all .15s;
+}
+.btn-act:hover { background: var(--pill-bg); color: var(--color-text); border-color: #64748b; }
+.btn-act-primary {
+  background: var(--color-primary); color: var(--color-on-primary) !important; border-color: var(--color-primary);
+}
+.btn-act-primary:hover { background: var(--color-primary-hover); }
+
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.75); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal-box {
+  background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 14px;
+  width: 90%; max-width: 580px; padding: 1.75rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,.7);
+}
+
+/* AdminLayout brand: this page does not load admin/dashboard.css. */
+.admin-brand { display: flex; align-items: center; gap: .75rem; text-decoration: none !important; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--color-border-subtle); }
+.brand-title { font-weight: 800; font-size: 1.1rem; color: var(--color-text); }
+.brand-badge { font-size: .65rem; background: #dc2626; color: #fff; padding: .15rem .45rem; border-radius: 4px; font-weight: 800; margin-left: 4px; }
+@media (max-width: 1024px) {
+  .admin-layout { flex-direction: column; }
+  .admin-sidebar { width: 100%; min-width: 0; position: static; height: auto; max-height: 45vh; border-right: 0; }
+}

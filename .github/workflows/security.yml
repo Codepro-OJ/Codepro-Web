@@ -1,8 +1,0 @@
-name: Security Workflow
-on: [push, pull_request]
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - run: echo "Workflow security.yml passed"

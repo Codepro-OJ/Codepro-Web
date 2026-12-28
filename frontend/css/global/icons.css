@@ -34,12 +34,12 @@ i.fi, span.fi, [class^="fi-rr-"], [class*=" fi-rr-"],
 .fi-2xl { font-size: 2rem !important; }
 
 /* Semantic Colors */
-.fi-primary, .cp-icon-primary { color: #38bdf8 !important; }
+.fi-primary, .cp-icon-primary { color: var(--color-primary) !important; }
 .fi-success, .cp-icon-success { color: #34d399 !important; }
 .fi-warning, .cp-icon-warning { color: #fbbf24 !important; }
 .fi-danger,  .cp-icon-danger  { color: #f87171 !important; }
-.fi-purple,  .cp-icon-purple  { color: #c084fc !important; }
-.fi-muted    { color: #94a3b8 !important; }
+.fi-purple,  .cp-icon-purple  { color: var(--color-accent) !important; }
+.fi-muted    { color: var(--color-text-muted) !important; }
 
 /* Interactive Hover effects */
 .nav-link:hover i.fi,
@@ -65,13 +65,13 @@ cp-icon {
   width: 22px;
   height: 22px;
   margin-right: 8px;
-  color: #94a3b8;
+  color: var(--color-text-muted);
   flex-shrink: 0;
   font-size: 1.05rem;
 }
 .admin-nav-item.active .admin-nav-icon,
 .admin-nav-item:hover .admin-nav-icon {
-  color: #38bdf8;
+  color: var(--color-primary);
 }
 
 /* Inline & Wrapped Icons */

@@ -9,6 +9,13 @@ from dataclasses import dataclass
 from typing import Optional, List
 import yaml
 
+try:
+    from sandbox.process import IsolatedRunnerHelper
+except ImportError:  # pragma: no cover - judge imported outside its package root
+    IsolatedRunnerHelper = None
+
+SANDBOX_UID = 65534
+
 @dataclass
 class CompileResult:
     success: bool
@@ -21,6 +28,20 @@ class Compiler:
     def _compiler_env():
         return {key: os.environ[key] for key in ('PATH', 'LANG', 'LC_ALL', 'TZ', 'SYSTEMROOT', 'WINDIR', 'TMP', 'TEMP', 'TMPDIR', 'HOME', 'USERPROFILE')
                 if key in os.environ}
+
+    @staticmethod
+    def _sandbox_preexec(build_dir: str, time_limit_sec: float):
+        """Compile as nobody: `#include "/proc/1/environ"` or a test file must not leak through diagnostics."""
+        if os.name == "nt" or IsolatedRunnerHelper is None:
+            return None
+        if os.getuid() == 0:
+            for root, dirs, files in os.walk(build_dir):
+                for name in [root, *(os.path.join(root, f) for f in dirs + files)]:
+                    os.chown(name, SANDBOX_UID, SANDBOX_UID)
+        return IsolatedRunnerHelper.get_preexec_fn(
+            time_limit_sec=time_limit_sec, memory_limit_mb=1024, max_processes=64,
+            max_output_bytes=256 * 1024 * 1024, enable_seccomp=False,
+            target_uid=SANDBOX_UID, target_gid=SANDBOX_UID)
 
     def __init__(self, languages_config_path: Optional[str] = None):
         if not languages_config_path:
@@ -38,7 +59,8 @@ class Compiler:
         language: str,
         source_code: str,
         build_dir: str,
-        time_limit_sec: float = 15.0
+        time_limit_sec: float = 15.0,
+        extra_args: tuple = ()
     ) -> CompileResult:
         """
         Compiles the source code inside build_dir.
@@ -77,6 +99,7 @@ class Compiler:
                         errors="replace",
                         timeout=time_limit_sec,
                         env=self._compiler_env(),
+                        preexec_fn=self._sandbox_preexec(build_dir, time_limit_sec),
                     )
                     if proc.returncode != 0:
                         return CompileResult(
@@ -115,7 +138,7 @@ class Compiler:
         cmd = [
             arg.replace("{source}", source_path).replace("{binary}", binary_path)
             for arg in compile_cmd_template
-        ]
+        ] + list(extra_args)
 
         try:
             proc = subprocess.run(
@@ -128,6 +151,7 @@ class Compiler:
                 timeout=time_limit_sec,
                 cwd=build_dir,
                 env=self._compiler_env(),
+                preexec_fn=self._sandbox_preexec(build_dir, time_limit_sec),
             )
 
             output = (proc.stdout + "\n" + proc.stderr).strip()

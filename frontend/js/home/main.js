@@ -15,7 +15,17 @@ function getRankColor(rating) {
   if (r >= 1200) return '#06b6d4'; // Pupil
   return '#94a3b8'; // Newbie
 }
+const escapeHomeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[char]);
+const safeHomeUrl = value => {
+  try {
+    const url = new URL(String(value), window.location.origin);
+    return ['http:', 'https:'].includes(url.protocol) ? escapeHomeHtml(url.href) : '#';
+  } catch { return '#'; }
+};
 async function initHomePage() {
+  const h = escapeHomeHtml;
   const API_BASE = (typeof window.API_BASE === 'string')
     ? window.API_BASE
     : (window.location.origin && window.location.origin.startsWith('http') ? '' : 'http://localhost:8000');
@@ -37,30 +47,30 @@ async function initHomePage() {
     if (probTbody) {
       const probs = data.featured_problems || [];
       if (probs.length === 0) {
-        probTbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #94a3b8; padding: 2rem;">Chưa có bài tập.</td></tr>';
+        probTbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--color-text-muted); padding: 2rem;">Chưa có bài tập.</td></tr>';
       } else {
         probTbody.innerHTML = probs.map(p => `
           <tr>
             <td>
-              <a href="/problems/${p.code}" style="font-family: monospace; font-weight: 700; color: #38bdf8; text-decoration: none;">
-                ${p.code}
+              <a href="/problems/${encodeURIComponent(p.code)}" style="font-family: monospace; font-weight: 700; color: #38bdf8; text-decoration: none;">
+                ${h(p.code)}
               </a>
             </td>
             <td>
-              <a href="/problems/${p.code}" style="color: #f8fafc; font-weight: 600; text-decoration: none;">
-                ${p.name}
+              <a href="/problems/${encodeURIComponent(p.code)}" style="color: var(--color-text); font-weight: 600; text-decoration: none;">
+                ${h(p.name)}
               </a>
             </td>
             <td style="text-align: center;">
-              <span class="badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; font-weight: 700;">
-                ★ ${p.difficulty}
+              <span class="badge" style="background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary); font-weight: 700;">
+                ★ ${h(p.difficulty)}
               </span>
             </td>
             <td style="text-align: center; font-weight: 700; color: #10b981;">
-              ${p.points}
+              ${h(p.points)}
             </td>
-            <td style="text-align: center; font-weight: 600; color: #cbd5e1;">
-              ${p.ac_rate}% <span style="font-size: 0.75rem; color: #94a3b8;">(${p.ac_count})</span>
+            <td style="text-align: center; font-weight: 600; color: var(--color-text-secondary);">
+              ${h(p.ac_rate)}% <span style="font-size: 0.75rem; color: var(--color-text-muted);">(${h(p.ac_count)})</span>
             </td>
           </tr>
         `).join('');
@@ -88,14 +98,14 @@ async function initHomePage() {
 
         contestBox.innerHTML = `
           <h3 style="margin: 0 0 0.5rem 0; font-size: 1.15rem;">
-            <a href="/contests/${fc.key}" style="color: #fff; text-decoration: none; font-weight: 800;">
-              ${fc.name}
+            <a href="/contests/${encodeURIComponent(fc.key)}" style="color: #fff; text-decoration: none; font-weight: 800;">
+              ${h(fc.name)}
             </a>
           </h3>
-          <div style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.75rem;">
-            Thể thức: <strong>${fc.format}</strong> • Số bài: <strong>${fc.problem_count}</strong> bài
+          <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.75rem;">
+            Thể thức: <strong>${h(fc.format)}</strong> • Số bài: <strong>${h(fc.problem_count)}</strong> bài
           </div>
-          <a href="/contests/${fc.key}" class="btn btn-primary" style="width: 100%; text-align: center; display: block; padding: 0.6rem 1rem; font-weight: 700; text-decoration: none; border-radius: 8px;">
+          <a href="/contests/${encodeURIComponent(fc.key)}" class="btn btn-primary" style="width: 100%; text-align: center; display: block; padding: 0.6rem 1rem; font-weight: 700; text-decoration: none; border-radius: 8px;">
             Tham gia cuộc thi &rarr;
           </a>
         `;
@@ -103,10 +113,10 @@ async function initHomePage() {
         const badge = document.getElementById('contestStatusBadge');
         if (badge) badge.style.display = 'none';
         contestBox.innerHTML = `
-          <div style="text-align: center; color: #94a3b8; padding: 1.5rem 0;">
+          <div style="text-align: center; color: var(--color-text-muted); padding: 1.5rem 0;">
             <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">🏆</div>
-            <div style="font-weight: 600; color: #cbd5e1; margin-bottom: 0.25rem;">Chưa có kỳ thi nào diễn ra</div>
-            <div style="font-size: 0.82rem; color: #64748b;">Các kỳ thi thuật toán sắp tới sẽ được cập nhật tại đây.</div>
+            <div style="font-weight: 600; color: var(--color-text-secondary); margin-bottom: 0.25rem;">Chưa có kỳ thi nào diễn ra</div>
+            <div style="font-size: 0.82rem; color: var(--color-text-dim);">Các kỳ thi thuật toán sắp tới sẽ được cập nhật tại đây.</div>
           </div>
         `;
       }
@@ -117,21 +127,21 @@ async function initHomePage() {
     if (topTbody) {
       const users = data.top_users || [];
       if (users.length === 0) {
-        topTbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: #94a3b8;">Chưa có dữ liệu.</td></tr>';
+        topTbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: var(--color-text-muted);">Chưa có dữ liệu.</td></tr>';
       } else {
         topTbody.innerHTML = users.map((u, i) => {
           const color = getRankColor(u.rating);
           return `
             <tr>
-              <td style="font-weight: 800; color: #94a3b8;">#${i + 1}</td>
+              <td style="font-weight: 800; color: var(--color-text-muted);">#${i + 1}</td>
               <td>
                 <a href="/profile/${encodeURIComponent(u.username)}" style="color: ${color}; font-weight: 700; text-decoration: none;">
-                  ${u.username}
+                  ${h(u.username)}
                 </a>
-                <div style="font-size: 0.75rem; color: #64748b;">${u.rank}</div>
+                <div style="font-size: 0.75rem; color: var(--color-text-dim);">${h(u.rank)}</div>
               </td>
               <td style="text-align: right; font-weight: 800; color: ${color}; font-family: monospace;">
-                ${u.rating}
+                ${h(u.rating)}
               </td>
             </tr>
           `;
@@ -144,7 +154,7 @@ async function initHomePage() {
     if (recentSubsBox) {
       const subs = data.recent_submissions || [];
       if (subs.length === 0) {
-        recentSubsBox.innerHTML = '<div style="color: #94a3b8; padding: 0.5rem 0;">Chưa có bài nộp nào.</div>';
+        recentSubsBox.innerHTML = '<div style="color: var(--color-text-muted); padding: 0.5rem 0;">Chưa có bài nộp nào.</div>';
       } else {
         recentSubsBox.innerHTML = subs.map(s => {
           const isAC = (s.result === 'AC');
@@ -154,19 +164,19 @@ async function initHomePage() {
           return `
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
               <div>
-                <a href="/problems/${s.problem_code}" style="color: #38bdf8; font-weight: 700; text-decoration: none; font-family: monospace;">
-                  ${s.problem_code}
+                <a href="/problems/${encodeURIComponent(s.problem_code)}" style="color: #38bdf8; font-weight: 700; text-decoration: none; font-family: monospace;">
+                  ${h(s.problem_code)}
                 </a>
-                <span style="color: #94a3b8; font-size: 0.78rem; margin-left: 0.25rem;">bởi</span>
-                <a href="/profile/${encodeURIComponent(s.user)}" style="color: #cbd5e1; font-weight: 600; text-decoration: none; font-size: 0.82rem;">
-                  ${s.user}
+                <span style="color: var(--color-text-muted); font-size: 0.78rem; margin-left: 0.25rem;">bởi</span>
+                <a href="/profile/${encodeURIComponent(s.user)}" style="color: var(--color-text-secondary); font-weight: 600; text-decoration: none; font-size: 0.82rem;">
+                  ${h(s.user)}
                 </a>
               </div>
               <div style="display: flex; align-items: center; gap: 0.5rem;">
                 <span style="background: ${pillBg}; color: ${pillColor}; font-weight: 800; font-size: 0.75rem; padding: 0.15rem 0.45rem; border-radius: 4px; font-family: monospace;">
-                  ${s.result}
+                  ${h(s.result)}
                 </span>
-                <span style="color: #64748b; font-size: 0.75rem;">${s.time_ms != null ? s.time_ms + 'ms' : ''}</span>
+                <span style="color: var(--color-text-dim); font-size: 0.75rem;">${h(s.time_ms != null ? s.time_ms + 'ms' : '')}</span>
               </div>
             </div>
           `;
@@ -179,20 +189,20 @@ async function initHomePage() {
     if (newsBox) {
       const news = data.announcements || [];
       newsBox.innerHTML = news.map(item => `
-        <article style="background: #0f172a; border: 1px solid var(--home-border); border-radius: 10px; padding: 1.1rem 1.25rem;">
+        <article style="background: var(--color-bg-secondary); border: 1px solid var(--home-border); border-radius: 10px; padding: 1.1rem 1.25rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-            <span style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; font-weight: 700; font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 4px;">
-              ${item.tag}
+            <span style="background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary); font-weight: 700; font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 4px;">
+              ${h(item.tag)}
             </span>
-            <span style="font-size: 0.78rem; color: #64748b;">${item.date}</span>
+            <span style="font-size: 0.78rem; color: var(--color-text-dim);">${h(item.date)}</span>
           </div>
           <h3 style="margin: 0 0 0.35rem 0; font-size: 1.05rem;">
-            <a href="${item.link}" style="color: #f8fafc; text-decoration: none; font-weight: 700;">
-              ${item.title}
+            <a href="${safeHomeUrl(item.link)}" style="color: var(--color-text); text-decoration: none; font-weight: 700;">
+              ${h(item.title)}
             </a>
           </h3>
-          <p style="color: #94a3b8; font-size: 0.88rem; line-height: 1.5; margin: 0;">
-            ${item.summary}
+          <p style="color: var(--color-text-muted); font-size: 0.88rem; line-height: 1.5; margin: 0;">
+            ${h(item.summary)}
           </p>
         </article>
       `).join('');

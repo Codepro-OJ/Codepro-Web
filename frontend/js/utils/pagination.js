@@ -22,16 +22,16 @@ const PaginationUtils = {
 
     if (start > 1) {
       html += `<button class="btn-act" onclick="${onPageChange}(1)">1</button>`;
-      if (start > 2) html += '<span style="color:#64748b;padding:0 0.25rem;">...</span>';
+      if (start > 2) html += '<span style="color: var(--color-text-dim);padding:0 0.25rem;">...</span>';
     }
 
     for (let p = start; p <= end; p++) {
-      const activeStyle = p === currentPage ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '';
+      const activeStyle = p === currentPage ? 'background: var(--color-primary);color: #fff;border-color: var(--color-primary);' : '';
       html += `<button class="btn-act" style="${activeStyle}" onclick="${onPageChange}(${p})">${p}</button>`;
     }
 
     if (end < totalPages) {
-      if (end < totalPages - 1) html += '<span style="color:#64748b;padding:0 0.25rem;">...</span>';
+      if (end < totalPages - 1) html += '<span style="color: var(--color-text-dim);padding:0 0.25rem;">...</span>';
       html += `<button class="btn-act" onclick="${onPageChange}(${totalPages})">${totalPages}</button>`;
     }
 

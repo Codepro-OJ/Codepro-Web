@@ -25,6 +25,8 @@ Các lệnh bridge quan sát được cho thấy các nhóm chức năng riêng:
 
 ## Quyết định cho CodeProOJ Client 1.0.0
 
-Client mới dùng API đã có của CodeProOJ (`/api/v2/problems`, `/api/v2/problem/{code}`, `/api/v2/languages`, `/api/v2/auth/login`, `/api/v2/submit`, `/api/v2/submissions`, `/api/v2/submission/{id}`). Giao diện và logic viết mới trong `apps/client/`. Bản đầu tập trung vào vòng làm bài thực tế: tìm đề, viết mã, chạy thử, nộp và xem kết quả. Cuộc thi mở trên web vì client chưa có cơ chế thi chuyên dụng; điều này tránh tạo cảm giác rằng chức năng khóa thi từ TMATH đã được hỗ trợ.
+Client mới dùng API đã có của CodeProOJ (`/api/v2/problems`, `/api/v2/problem/{code}`, `/api/v2/languages`, `/api/v2/auth/login`, `/api/v2/submit`, `/api/v2/submissions`, `/api/v2/submission/{id}`). Giao diện và logic viết mới trong `../../../Codepro-Client/`. Bản đầu tập trung vào vòng làm bài thực tế: tìm đề, viết mã, chạy thử, nộp và xem kết quả. Cuộc thi mở trên web vì client chưa có cơ chế thi chuyên dụng; điều này tránh tạo cảm giác rằng chức năng khóa thi từ TMATH đã được hỗ trợ.
 
-Thông tin trang tải và lệnh đóng gói nằm trong `apps/client/README.md`.
+Thông tin trang tải và lệnh đóng gói nằm trong `../../../Codepro-Client/README.md`.
+
+

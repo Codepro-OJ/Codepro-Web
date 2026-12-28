@@ -52,7 +52,6 @@ function initNavbar() {
     { label: 'Trang chủ', key: 'nav.home', icon: 'home', href: '/', exactMatch: true },
     { label: 'Bài tập', key: 'nav.problems', icon: 'code', href: '/problems', match: ['/problems', '/frontend/html/problem', '/frontend/html/problems'] },
     { label: 'Cuộc thi', key: 'nav.contests', icon: 'trophy', href: '/contests', match: ['/contests', '/frontend/html/contest'] },
-    { label: 'Tải Client', key: 'nav.client', icon: 'download', href: '/client', match: ['/client'] },
     { label: 'Xếp hạng', key: 'nav.rankings', icon: 'award', href: '/ranking', match: ['/ranking', '/frontend/html/ranking'] },
     { label: 'Tổ chức', key: 'nav.organizations', icon: 'shield', href: '/organizations', match: ['/organizations', '/frontend/html/organization'] },
     { label: 'Bài nộp', key: 'nav.submissions', icon: 'send', href: '/submissions', match: ['/submissions', '/frontend/html/submissions'] }
@@ -112,7 +111,7 @@ function initNavbar() {
     authHtml = `
       <div style="display: flex; align-items: center; gap: 0.5rem;">
         <a href="/frontend/html/auth/login.html" class="btn-nav-control" style="font-size: 0.88rem; font-weight: 600; padding: 0.35rem 0.75rem;" data-i18n="nav.login">${loginText}</a>
-        <a href="/frontend/html/auth/register.html" class="btn-nav-control" style="background: var(--color-primary, #2563eb); color: #fff; font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.85rem; border-color: transparent;" data-i18n="nav.register">${registerText}</a>
+        <a href="/frontend/html/auth/register.html" class="btn-nav-control" style="background: var(--color-primary, var(--color-primary)); color: #fff; font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.85rem; border-color: transparent;" data-i18n="nav.register">${registerText}</a>
       </div>
     `;
   }
@@ -122,7 +121,7 @@ function initNavbar() {
   navContainer.innerHTML = `
     <div class="nav-left-group">
       <a href="/" class="nav-brand">
-        <img class="brand-badge-code" src="/frontend/assets/icons/favicon.svg" width="28" height="28" alt="">
+        <img src="/frontend/assets/logos/mark-on-dark.svg" width="28" height="22" alt="">
         <span class="brand-text">CodeProOJ</span>
       </a>
       ${isAdmin ? `
@@ -179,7 +178,7 @@ function initNavbar() {
       document.body.prepend(banner);
     } else if (data.announcement_active && data.global_announcement) {
       const banner = document.createElement('div');
-      banner.style.cssText = 'background: rgba(37, 99, 235, 0.15); border-bottom: 1px solid rgba(59, 130, 246, 0.3); color: #93c5fd; text-align: center; padding: 0.5rem 1rem; font-size: 0.85rem; font-weight: 600; display: flex; justify-content: center; align-items: center; gap: 0.5rem;';
+      banner.style.cssText = 'background: color-mix(in srgb, var(--color-primary) 15%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent); color: var(--color-primary); text-align: center; padding: 0.5rem 1rem; font-size: 0.85rem; font-weight: 600; display: flex; justify-content: center; align-items: center; gap: 0.5rem;';
       const icon = document.createElement('span');
       icon.textContent = '📢';
       const message = document.createElement('span');
@@ -208,4 +207,34 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initNavbar);
 } else {
   initNavbar();
+}
+
+// Mobile menu: the link list is hidden under 900px, so give it a real toggle.
+function initMobileNavToggle() {
+  const navbar = document.querySelector('.navbar');
+  const container = navbar && navbar.querySelector('.nav-container');
+  const links = container && container.querySelector('.nav-links');
+  if (!links || container.querySelector('.nav-menu-toggle')) return;
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'nav-menu-toggle';
+  toggle.setAttribute('aria-label', 'Mở menu');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  toggle.addEventListener('click', () => {
+    const open = navbar.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+  });
+  links.addEventListener('click', event => {
+    if (event.target.closest('a')) navbar.classList.remove('nav-open');
+  });
+  const anchor = container.querySelector('.nav-right-group, .nav-actions');
+  container.insertBefore(toggle, anchor || null);
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMobileNavToggle);
+} else {
+  initMobileNavToggle();
 }

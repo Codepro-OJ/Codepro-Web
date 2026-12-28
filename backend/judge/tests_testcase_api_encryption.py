@@ -15,7 +15,7 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 from rest_framework.test import APIClient
 
-from backend.judge.models import Contest, Problem
+from backend.judge.models import Contest, ContestProblem, Problem
 from security.encryption import file_cipher
 
 
@@ -111,6 +111,9 @@ class EncryptedTestcaseAPITests(TestCase):
         contest = Contest.objects.create(key='ENC_CONTEST', name='Encryption test',
                                          start_time=now, end_time=now + timedelta(hours=1))
         url = f'/api/v1/contest-admin/contests/{contest.key}/problems/{self.problem.code}/testcases'
+        # Contest rights must not reach problems outside the contest.
+        self.assertEqual(self.api.post(url, {'id': '05', 'input': 'x', 'output': 'y'}, format='json').status_code, 404)
+        ContestProblem.objects.create(contest=contest, problem=self.problem, order=1, output_prefix='A')
         rejected = self.api.post(url, {'id': '../escape', 'input': 'x', 'output': 'y'}, format='json')
         self.assertEqual(rejected.status_code, 400, rejected.content)
         created = self.api.post(url, {'id': '04', 'input': '8\n', 'output': '8\n'}, format='json')

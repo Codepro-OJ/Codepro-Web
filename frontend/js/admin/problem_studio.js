@@ -120,10 +120,10 @@ In ra một số nguyên duy nhất là kết quả $A + B$.
       if (preview) {
         // Simple client-side Markdown styling converter
         let html = md
-          .replace(/^# (.*$)/gim, '<h1 style="color: #60a5fa; margin-bottom: 0.5rem;">$1</h1>')
-          .replace(/^## (.*$)/gim, '<h3 style="color: #93c5fd; margin-top: 1.25rem; margin-bottom: 0.4rem;">$1</h3>')
-          .replace(/^### (.*$)/gim, '<h4 style="color: #cbd5e1; margin-top: 0.75rem; margin-bottom: 0.2rem;">$1</h4>')
-          .replace(/```([^`]+)```/gim, '<pre style="background: #1e293b; padding: 0.75rem; border-radius: 6px; overflow-x: auto; color: #f8fafc; font-family: monospace;">$1</pre>')
+          .replace(/^# (.*$)/gim, '<h1 style="color: var(--color-primary); margin-bottom: 0.5rem;">$1</h1>')
+          .replace(/^## (.*$)/gim, '<h3 style="color: var(--color-primary); margin-top: 1.25rem; margin-bottom: 0.4rem;">$1</h3>')
+          .replace(/^### (.*$)/gim, '<h4 style="color: var(--color-text-secondary); margin-top: 0.75rem; margin-bottom: 0.2rem;">$1</h4>')
+          .replace(/```([^`]+)```/gim, '<pre style="background: var(--color-card); padding: 0.75rem; border-radius: 6px; overflow-x: auto; color: var(--color-text); font-family: monospace;">$1</pre>')
           .replace(/\$([^\$]+)\$/gim, '<code style="background: rgba(255,255,255,0.1); padding: 1px 4px; border-radius: 4px; color: #f472b6;">$1</code>')
           .replace(/\n/gim, '<br>');
         preview.innerHTML = html;
@@ -228,8 +228,8 @@ In ra một số nguyên duy nhất là kết quả $A + B$.
           tbody.innerHTML = tests.map(t => `
             <tr>
               <td style="font-family: monospace; font-weight: 700;">${escapeCell(t.id)}</td>
-              <td><pre style="margin: 0; font-size: 0.8rem; max-height: 50px; overflow: hidden; background: #0f172a; padding: 4px 8px; border-radius: 4px;">${escapeCell(t.in_preview || '(rỗng)')}</pre></td>
-              <td><pre style="margin: 0; font-size: 0.8rem; max-height: 50px; overflow: hidden; background: #0f172a; padding: 4px 8px; border-radius: 4px;">${escapeCell(t.out_preview || '(rỗng)')}</pre></td>
+              <td><pre style="margin: 0; font-size: 0.8rem; max-height: 50px; overflow: hidden; background: var(--color-bg-secondary); padding: 4px 8px; border-radius: 4px;">${escapeCell(t.in_preview || '(rỗng)')}</pre></td>
+              <td><pre style="margin: 0; font-size: 0.8rem; max-height: 50px; overflow: hidden; background: var(--color-bg-secondary); padding: 4px 8px; border-radius: 4px;">${escapeCell(t.out_preview || '(rỗng)')}</pre></td>
               <td style="font-size: 0.8rem; color: var(--color-text-muted);">${t.in_size}B / ${t.out_size}B</td>
               <td style="font-size: 0.8rem;">${escapeCell(t.points)} điểm · ST ${escapeCell(t.subtask)}${t.sample ? ' · Sample' : ''}</td>
               <td style="text-align: right;">
@@ -459,7 +459,7 @@ if __name__ == '__main__':
       const overallBadge = document.getElementById('solutionOverallBadge');
 
       resultsCard.style.display = 'block';
-      tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 1.5rem; color: #60a5fa;">Đang gửi solution tới Judge Manager...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 1.5rem; color: var(--color-primary);">Đang gửi solution tới Judge Manager...</td></tr>`;
 
       try {
         const filename = document.getElementById('solutionFilename').value;

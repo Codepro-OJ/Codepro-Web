@@ -30,12 +30,26 @@ from ..permissions.permissions import resolve_admin_user, has_contest_permission
 from ..services.audit_service import log_contest_audit
 from ..services.rejudge_service import rejudge_contest_submission, rejudge_contest_problem, rejudge_entire_contest
 from ..services.package_service import get_problem_storage_dir, sync_problem_to_contest_storage
+from backend.problem_storage.views import can_edit as can_edit_problem
 
 
 def get_contest(contest_id):
     if str(contest_id).isdigit():
         return get_object_or_404(Contest, id=int(contest_id))
     return get_object_or_404(Contest, key=contest_id)
+
+
+def get_contest_problem(contest, problem_code):
+    """Contest rights only reach problems attached to that contest."""
+    return get_object_or_404(ContestProblem.objects.select_related('problem'),
+                             contest=contest, problem__code=problem_code).problem
+
+
+def forbid_problem_edit(user, prob):
+    # Problems are shared across contests, so editing one needs rights on the problem itself.
+    if can_edit_problem(user, prob):
+        return None
+    return Response({'status': 403, 'error': 'Bạn không có quyền chỉnh sửa bài tập này.'}, status=403)
 
 
 class ContestAdminAPIView(APIView):
@@ -95,6 +109,8 @@ class ContestAdminListView(ContestAdminAPIView):
         name = d.get('name', '').strip()
         if not key or not name:
             return Response({'status': 400, 'error': 'Mã và tên kỳ thi không được để trống.'}, status=400)
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', key):
+            return Response({'status': 400, 'error': 'Mã kỳ thi chỉ gồm chữ, số, "_" hoặc "-".'}, status=400)
 
         if Contest.objects.filter(key=key).exists():
             return Response({'status': 400, 'error': f'Kỳ thi mã {key} đã tồn tại.'}, status=400)
@@ -322,11 +338,15 @@ class ContestAdminProblemsView(ContestAdminAPIView):
         if not prefix:
             existing_count = c.contest_problems.count()
             prefix = chr(ord('A') + existing_count)
+        if not re.fullmatch(r'[A-Z0-9]{1,8}', prefix):
+            return Response({'status': 400, 'error': 'Ký hiệu bài không hợp lệ.'}, status=400)
 
         if is_new:
             name = d.get('name', '').strip()
             if not code or not name:
                 return Response({'status': 400, 'error': 'Mã và tên bài tập không được để trống.'}, status=400)
+            if not re.fullmatch(r'[A-Z0-9][A-Z0-9_-]{0,63}', code):
+                return Response({'status': 400, 'error': 'Mã bài tập chỉ gồm chữ, số, "_" hoặc "-".'}, status=400)
             if Problem.objects.filter(code=code).exists():
                 return Response({'status': 400, 'error': f'Mã bài tập {code} đã tồn tại.'}, status=400)
 
@@ -342,11 +362,13 @@ class ContestAdminProblemsView(ContestAdminAPIView):
                 is_organization_private=True,
                 status='published'
             )
+            prob.authors.add(Profile.objects.get_or_create(user=user)[0])
             # Create cases dir
             os.makedirs(os.path.join(settings.DMOJ_PROBLEM_DATA_ROOT, code, 'cases'), exist_ok=True)
         else:
             prob = Problem.objects.filter(code=code).first()
-            if not prob:
+            # Hidden problems would leak their statement and tests into this contest.
+            if not prob or not (prob.is_public or can_edit_problem(user, prob)):
                 return Response({'status': 404, 'error': f'Không tìm thấy bài tập có mã "{code}".'}, status=404)
 
         order = c.contest_problems.count() + 1
@@ -392,7 +414,7 @@ class ContestAdminProblemStatementView(ContestAdminAPIView):
         if not has_contest_permission(user, c, 'problem.view'):
             return Response({'status': 403, 'error': 'Từ chối truy cập.'}, status=403)
 
-        prob = get_object_or_404(Problem, code=problem_code)
+        prob = get_contest_problem(c, problem_code)
         return Response({
             'status': 200,
             'data': {
@@ -410,7 +432,10 @@ class ContestAdminProblemStatementView(ContestAdminAPIView):
         if not has_contest_permission(user, c, 'problem.edit'):
             return Response({'status': 403, 'error': 'Không có quyền chỉnh sửa đề bài.'}, status=403)
 
-        prob = get_object_or_404(Problem, code=problem_code)
+        prob = get_contest_problem(c, problem_code)
+        denied = forbid_problem_edit(user, prob)
+        if denied:
+            return denied
         stmt = request.data.get('statement', '')
         prob.description = stmt
         if 'name' in request.data: prob.name = request.data['name'].strip()
@@ -434,7 +459,7 @@ class ContestAdminProblemTestcasesView(ContestAdminAPIView):
         if not has_contest_permission(user, c, 'testcase.manage'):
             return Response({'status': 403, 'error': 'Từ chối truy cập.'}, status=403)
 
-        prob = get_object_or_404(Problem, code=problem_code)
+        prob = get_contest_problem(c, problem_code)
         cases_dir = os.path.join(settings.DMOJ_PROBLEM_DATA_ROOT, prob.code, 'cases')
         testcases = []
         if os.path.isdir(cases_dir):
@@ -461,7 +486,10 @@ class ContestAdminProblemTestcasesView(ContestAdminAPIView):
         if not has_contest_permission(user, c, 'testcase.manage'):
             return Response({'status': 403, 'error': 'Không có quyền thêm testcase.'}, status=403)
 
-        prob = get_object_or_404(Problem, code=problem_code)
+        prob = get_contest_problem(c, problem_code)
+        denied = forbid_problem_edit(user, prob)
+        if denied:
+            return denied
         cases_dir = os.path.join(settings.DMOJ_PROBLEM_DATA_ROOT, prob.code, 'cases')
         os.makedirs(cases_dir, exist_ok=True)
 
@@ -489,7 +517,10 @@ class ContestAdminProblemTestcasesView(ContestAdminAPIView):
         if not has_contest_permission(user, c, 'testcase.manage'):
             return Response({'status': 403, 'error': 'Không có quyền xóa testcase.'}, status=403)
 
-        prob = get_object_or_404(Problem, code=problem_code)
+        prob = get_contest_problem(c, problem_code)
+        denied = forbid_problem_edit(user, prob)
+        if denied:
+            return denied
         test_id = request.data.get('id') or request.GET.get('id')
         if not isinstance(test_id, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', test_id):
             return Response({'status': 400, 'error': 'Mã testcase không hợp lệ.'}, status=400)
@@ -662,12 +693,14 @@ class ContestAdminRejudgeView(ContestAdminAPIView):
         problem_code = request.data.get('problem_code')
 
         if sub_id:
+            if not Submission.objects.filter(id=sub_id, contest=c).exists():
+                return Response({'status': 404, 'error': 'Không tìm thấy bài nộp trong kỳ thi.'}, status=404)
             ok, msg = rejudge_contest_submission(sub_id)
             log_contest_audit(c, user, 'REJUDGE', 'submission', str(sub_id), f"Rejudge bài #{sub_id}")
             return Response({'status': 200 if ok else 400, 'message': msg})
 
         elif problem_code:
-            prob = get_object_or_404(Problem, code=problem_code)
+            prob = get_contest_problem(c, problem_code)
             count = rejudge_contest_problem(c, prob)
             log_contest_audit(c, user, 'REJUDGE_PROBLEM', 'problem', problem_code, f"Rejudge {count} bài nộp của {problem_code}")
             return Response({'status': 200, 'message': f'Đã gửi chấm lại toàn bộ {count} bài nộp của {problem_code}!'})

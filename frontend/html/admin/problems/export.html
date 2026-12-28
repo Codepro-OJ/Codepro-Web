@@ -28,20 +28,20 @@
     }
     .prob-sublink {
       padding: 0.75rem 1.25rem;
-      color: #94a3b8;
+      color: var(--color-text-muted);
       text-decoration: none;
       font-weight: 600;
       border-bottom: 2px solid transparent;
       transition: all 0.2s;
     }
     .prob-sublink:hover { color: #fff; }
-    .prob-sublink.active { color: #38bdf8; border-bottom-color: #38bdf8; }
+    .prob-sublink.active { color: var(--color-primary); border-bottom-color: #38bdf8; }
     .upload-zone {
-      border: 2px dashed #334155;
+      border: 2px dashed var(--color-border);
       border-radius: 12px;
       padding: 3rem 2rem;
       text-align: center;
-      background: rgba(15, 23, 42, 0.4);
+      background: color-mix(in srgb, var(--color-card) 40%, transparent);
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
     }
@@ -52,10 +52,10 @@
     .code-editor-area {
       width: 100%;
       height: 380px;
-      background: #090d16;
-      border: 1px solid #1e293b;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border-subtle);
       border-radius: 8px;
-      color: #38bdf8;
+      color: var(--color-primary);
       font-family: 'Fira Code', 'Consolas', monospace;
       padding: 1rem;
       font-size: 0.95rem;
@@ -73,7 +73,7 @@
         <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#DC2626"/><path d="M12 12L7 20L12 28M24 12L29 20L24 28M19 10L17 30" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
         <div>
           <div class="brand-title">CodeProOJ <span class="brand-badge">ADMIN</span></div>
-          <div style="font-size:.7rem;color:#94a3b8;">CodeProOJ Control Center</div>
+          <div style="font-size:.7rem;color: var(--color-text-muted);">CodeProOJ Control Center</div>
         </div>
       </a>
 
@@ -96,7 +96,7 @@
       <div class="admin-topbar">
         <div>
           <h1>Export Gói Đề (ZIP Package)</h1>
-          <p style="color:#94a3b8;font-size:0.95rem;margin-top:0.25rem;">Đóng gói toàn bộ dữ liệu bài toán và lời giải</p>
+          <p style="color: var(--color-text-muted);font-size:0.95rem;margin-top:0.25rem;">Đóng gói toàn bộ dữ liệu bài toán và lời giải</p>
         </div>
         <a href="/admin/problems" class="btn btn-secondary">&larr; Về danh sách bài</a>
       </div>
@@ -113,14 +113,14 @@
 
       
 <div class="card" style="padding: 2.5rem; max-width: 800px;">
-  <h3 style="color:#38bdf8; margin-bottom: 1rem;">📤 Xuất Đề Bài sang Gói Độc Lập (Export ZIP)</h3>
-  <p style="color:#94a3b8; font-size:0.95rem; line-height:1.6; margin-bottom:2rem;">
+  <h3 style="color: var(--color-primary); margin-bottom: 1rem;">📤 Xuất Đề Bài sang Gói Độc Lập (Export ZIP)</h3>
+  <p style="color: var(--color-text-muted); font-size:0.95rem; line-height:1.6; margin-bottom:2rem;">
     Đóng gói toàn bộ thông tin bài toán bao gồm Markdown statement, toàn bộ testcase .in/.out và mã nguồn lời giải mẫu sang chuẩn lưu trữ quốc tế.
   </p>
 
   <div class="form-group" style="margin-bottom: 1.5rem;">
-    <label style="color:#cbd5e1; font-weight:600; display:block; margin-bottom:0.5rem;">Chọn bài tập muốn xuất</label>
-    <select class="form-control" style="width:100%; background:#0f172a; border:1px solid var(--color-border); padding:0.75rem; border-radius:6px; color:#fff;">
+    <label style="color: var(--color-text-secondary); font-weight:600; display:block; margin-bottom:0.5rem;">Chọn bài tập muốn xuất</label>
+    <select class="form-control" style="width:100%; background: var(--color-bg-secondary); border: 1px solid var(--color-border); padding:0.75rem; border-radius:6px; color: #fff;">
       <option value="A_PLUS_B">[SUM_AB] Tính tổng hai số A + B</option>
       <option value="HELLO_OJ">[HELLO_OJ] Xin chào CodeProOJ</option>
       <option value="DP_KNAPSACK">[DP_KNAPSACK] Bài toán Cái Balo 0/1</option>
@@ -129,9 +129,9 @@
   </div>
 
   <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:2rem;">
-    <label style="color:#cbd5e1; display:flex; align-items:center; gap:0.5rem;"><input type="checkbox" checked> Bao gồm toàn bộ file testcase (.in / .out)</label>
-    <label style="color:#cbd5e1; display:flex; align-items:center; gap:0.5rem;"><input type="checkbox" checked> Bao gồm lời giải mẫu (solution.cpp / solution.py)</label>
-    <label style="color:#cbd5e1; display:flex; align-items:center; gap:0.5rem;"><input type="checkbox" checked> Bao gồm Testlib Checker &amp; Validator</label>
+    <label style="color: var(--color-text-secondary); display:flex; align-items:center; gap:0.5rem;"><input type="checkbox" checked> Bao gồm toàn bộ file testcase (.in / .out)</label>
+    <label style="color: var(--color-text-secondary); display:flex; align-items:center; gap:0.5rem;"><input type="checkbox" checked> Bao gồm lời giải mẫu (solution.cpp / solution.py)</label>
+    <label style="color: var(--color-text-secondary); display:flex; align-items:center; gap:0.5rem;"><input type="checkbox" checked> Bao gồm Testlib Checker &amp; Validator</label>
   </div>
 
   <button class="btn btn-primary" onclick="alert('Đã tạo file zip thành công! Đang tải xuống...');" style="padding:0.75rem 2rem;">📦 Tải Gói ZIP Đề Bài</button>

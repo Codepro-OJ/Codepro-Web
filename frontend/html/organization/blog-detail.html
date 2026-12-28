@@ -25,7 +25,7 @@
 
   <main class="org-container" style="max-width:960px;">
     <div style="margin-bottom:1.5rem;">
-      <a id="backBlogLink" href="#" style="color:#60a5fa;font-size:.88rem;display:inline-flex;align-items:center;gap:.35rem;">
+      <a id="backBlogLink" href="#" style="color:var(--color-primary);font-size:.88rem;display:inline-flex;align-items:center;gap:.35rem;">
         &larr; Quay lại danh sách bài viết
       </a>
     </div>
@@ -67,7 +67,7 @@
       document.title = `${p.title} | CodeProOJ`;
       document.getElementById('postTitle').textContent = p.title;
       document.getElementById('postMeta').innerHTML = `
-        Tác giả: <strong style="color:#60a5fa;">${p.author_display_name || p.author_username}</strong> • Ngày đăng: ${new Date(p.created_at).toLocaleDateString('vi-VN')}
+        Tác giả: <strong style="color:var(--color-primary);">${p.author_display_name || p.author_username}</strong> • Ngày đăng: ${new Date(p.created_at).toLocaleDateString('vi-VN')}
       `;
       document.getElementById('postContent').textContent = p.content;
     })();

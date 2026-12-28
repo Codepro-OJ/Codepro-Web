@@ -32,10 +32,10 @@
       <section class="org-admin-content">
         <div class="org-admin-header">
           <div>
-            <h2 style="font-size:1.45rem;font-weight:800;color:var(--color-text);margin:0;">
+            <h2 style="font-size:1.45rem;font-weight:800;color: var(--color-text);margin:0;">
               🛡️ Quản Lý Vai Trò &amp; Cấp Bậc (Roles)
             </h2>
-            <p style="font-size:.84rem;color:var(--color-text-muted);margin-top:2px;">
+            <p style="font-size:.84rem;color: var(--color-text-muted);margin-top:2px;">
               Danh sách các vai trò nội bộ và số lượng thành viên đang nắm giữ.
             </p>
           </div>
@@ -58,7 +58,7 @@
               </tr>
             </thead>
             <tbody id="rolesTbody">
-              <tr><td colspan="5" style="text-align:center;padding:2.5rem;color:#94a3b8;">Đang tải danh sách vai trò...</td></tr>
+              <tr><td colspan="5" style="text-align:center;padding:2.5rem;color: var(--color-text-muted);">Đang tải danh sách vai trò...</td></tr>
             </tbody>
           </table>
         </div>
@@ -80,28 +80,28 @@
       const res = await OrgAPI.getAdminRoles(slug);
       const tbody = document.getElementById('rolesTbody');
       if (!res.data || res.data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2.5rem;color:#94a3b8;">Không có vai trò nào.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2.5rem;color: var(--color-text-muted);">Không có vai trò nào.</td></tr>';
         return;
       }
 
       tbody.innerHTML = res.data.map(r => `
         <tr>
           <td>
-            <strong style="color:${r.color};font-size:.95rem;">${r.name}</strong>
+            <strong style="color: ${r.color};font-size:.95rem;">${r.name}</strong>
           </td>
           <td style="text-align:center;">
-            <span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:${r.color};border:1px solid #334155;vertical-align:middle;"></span>
-            <span style="font-size:.78rem;color:#94a3b8;margin-left:4px;">${r.color}</span>
+            <span style="display:inline-block;width:18px;height:18px;border-radius:4px;background: ${r.color};border: 1px solid var(--color-border);vertical-align:middle;"></span>
+            <span style="font-size:.78rem;color: var(--color-text-muted);margin-left:4px;">${r.color}</span>
           </td>
           <td style="text-align:center;font-weight:700;">
             ${r.member_count}
           </td>
           <td style="text-align:center;">
-            ${r.is_default ? '<span style="color:#10b981;font-weight:700;">✓ Mặc định</span>' : '<span style="color:#64748b;">—</span>'}
+            ${r.is_default ? '<span style="color: #10b981;font-weight:700;">✓ Mặc định</span>' : '<span style="color: var(--color-text-dim);">—</span>'}
           </td>
           <td>
             <div style="display:flex;flex-wrap:wrap;gap:4px;">
-              ${r.permissions.map(p => `<span style="font-size:.72rem;background:#0b0f19;border:1px solid #334155;padding:1px 6px;border-radius:4px;color:#93c5fd;">${p}</span>`).join('')}
+              ${r.permissions.map(p => `<span style="font-size:.72rem;background: var(--color-bg);border: 1px solid var(--color-border);padding:1px 6px;border-radius:4px;color: var(--color-primary);">${p}</span>`).join('')}
             </div>
           </td>
         </tr>

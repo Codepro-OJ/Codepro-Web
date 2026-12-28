@@ -17,14 +17,14 @@
 .otp-box {
   width: 48px;
   height: 58px;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1.5px solid #334155;
+  background: color-mix(in srgb, var(--color-card) 80%, transparent);
+  border: 1.5px solid var(--color-border);
   border-radius: 10px;
   text-align: center;
   font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
   font-size: 1.75rem;
   font-weight: 700;
-  color: #38bdf8;
+  color: var(--color-primary);
   outline: none;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -32,7 +32,7 @@
 
 .otp-box:focus {
   border-color: #38bdf8;
-  background: rgba(15, 23, 42, 0.95);
+  background: color-mix(in srgb, var(--color-card) 95%, transparent);
   box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25), 0 4px 12px rgba(2, 132, 199, 0.2);
   transform: translateY(-2px);
 }
@@ -44,14 +44,14 @@
 
 .resend-timer-box {
   font-size: 0.875rem;
-  color: #94a3b8;
+  color: var(--color-text-muted);
   margin-top: 1.25rem;
 }
 
 .btn-resend-otp {
   background: none;
   border: none;
-  color: #38bdf8;
+  color: var(--color-primary);
   font-weight: 600;
   cursor: pointer;
   padding: 0;
@@ -61,11 +61,11 @@
 }
 
 .btn-resend-otp:hover:not(:disabled) {
-  color: #7dd3fc;
+  color: var(--color-primary);
 }
 
 .btn-resend-otp:disabled {
-  color: #64748b;
+  color: var(--color-text-dim);
   cursor: not-allowed;
   text-decoration: none;
 }

@@ -8,7 +8,7 @@
   --border-color: var(--color-border, #374151);
   --text-main: var(--color-text, #f9fafb);
   --text-muted: var(--color-text-muted, #9ca3af);
-  --accent-blue: var(--color-primary, #3b82f6);
+  --accent-blue: var(--color-primary, var(--color-primary));
   --accent-cyan: var(--color-info, #06b6d4);
   --accent-gold: var(--color-warning, #f59e0b);
   --accent-green: var(--color-success, #10b981);
@@ -46,7 +46,7 @@ a, a:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #38bdf8;
+  color: var(--color-primary);
   text-decoration: none !important;
   font-size: 14px;
   font-weight: 600;
@@ -59,7 +59,7 @@ a, a:hover {
 }
 
 .ranking-back-link:hover {
-  color: #ffffff;
+  color: var(--color-text);
   background: rgba(56, 189, 248, 0.2);
   border-color: #38bdf8;
   transform: translateX(-3px);
@@ -97,9 +97,9 @@ a, a:hover {
   line-height: 1;
 }
 
-.medal-gold { color: #fbbf24; }
-.medal-silver { color: #cbd5e1; }
-.medal-bronze { color: #d97706; }
+.medal-gold { color: var(--color-warning); }
+.medal-silver { color: var(--color-text-secondary); }
+.medal-bronze { color: var(--color-warning); }
 
 .ranking-title-group p {
   color: var(--text-muted);
@@ -127,12 +127,12 @@ a, a:hover {
 }
 
 .ranking-tab:hover {
-  color: #fff;
+  color: var(--color-text);
 }
 
 .ranking-tab.active {
   background: var(--accent-blue);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .ranking-card {
@@ -152,8 +152,8 @@ a, a:hover {
 }
 
 .ranking-input {
-  background: var(--input-bg, #1e293b);
-  border: 1px solid var(--input-border, #334155);
+  background: var(--input-bg, var(--color-card));
+  border: 1px solid var(--input-border, var(--color-border));
   color: var(--color-text, #fff);
   padding: 10px 14px;
   border-radius: 8px;
@@ -167,8 +167,8 @@ a, a:hover {
 }
 
 .ranking-select {
-  background: var(--input-bg, #1e293b);
-  border: 1px solid var(--input-border, #334155);
+  background: var(--input-bg, var(--color-card));
+  border: 1px solid var(--input-border, var(--color-border));
   color: var(--color-text, #fff);
   padding: 10px 14px;
   border-radius: 8px;

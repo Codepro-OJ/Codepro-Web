@@ -5,6 +5,7 @@ Executes testcases and performs comparison checks.
 
 from typing import Dict, Any
 from judging.execute import Executor, TestcaseExecutionResult
+from checker.custom import CheckerError
 from judging.compare import Comparator
 from judging.verdict import Verdict
 from testcase.subtask import TestCaseInfo
@@ -49,16 +50,19 @@ class WorkerRunner:
             }
 
         # Sandbox completed normally -> run checker
-        is_ok, check_msg = Comparator.compare(
-            user_output=exec_res.user_output,
-            expected_output=testcase.expected_output,
-            input_data=testcase.input_data,
-            checker_type=checker_type,
-            checker_path=checker_path,
-            float_epsilon=float_epsilon
-        )
+        try:
+            is_ok, check_msg = Comparator.compare(
+                user_output=exec_res.user_output,
+                expected_output=testcase.expected_output,
+                input_data=testcase.input_data,
+                checker_type=checker_type,
+                checker_path=checker_path,
+                float_epsilon=float_epsilon
+            )
+            verdict = Verdict.AC if is_ok else Verdict.WA
+        except CheckerError as error:
+            is_ok, check_msg, verdict = False, str(error), Verdict.SE
 
-        verdict = Verdict.AC if is_ok else Verdict.WA
         score = testcase.points if is_ok else 0.0
 
         return {

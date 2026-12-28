@@ -66,6 +66,15 @@ def has_contest_permission(user, contest, permission_name):
 
     return False
 
+def public_results_cutoff(user, contest):
+    """None = viewer may see live results; otherwise only results submitted before this time."""
+    from django.utils import timezone
+    if not contest.hide_scoreboard or timezone.now() > contest.end_time:
+        return None
+    if has_contest_permission(user, contest, 'ranking.manage'):
+        return None
+    return contest.scoreboard_freeze or contest.start_time
+
 def get_user_contest_role(user, contest):
     """Return user's assigned role name or 'Admin' for superusers."""
     if not user or not user.is_authenticated or not user.is_active:

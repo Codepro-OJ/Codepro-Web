@@ -32,7 +32,7 @@
       </div>
 
       <div id="annContainer" style="display:flex;flex-direction:column;gap:1.25rem;">
-        <div style="text-align:center;padding:3rem;color:#94a3b8;">Đang tải thông báo...</div>
+        <div style="text-align:center;padding:3rem;color: var(--color-text-muted);">Đang tải thông báo...</div>
       </div>
     </div>
   </main>
@@ -54,35 +54,35 @@
       const items = res.data || [];
 
       if (items.length === 0) {
-        container.innerHTML = '<div style="text-align:center;padding:3rem;color:#94a3b8;">Không có thông báo nào.</div>';
+        container.innerHTML = '<div style="text-align:center;padding:3rem;color: var(--color-text-muted);">Không có thông báo nào.</div>';
         return;
       }
 
       container.innerHTML = items.map(a => {
         const badgeColors = {
-          'info': 'rgba(59,130,246,.15);color:#60a5fa;border:1px solid #3b82f6;',
-          'warning': 'rgba(245,158,11,.15);color:#f59e0b;border:1px solid #f59e0b;',
-          'success': 'rgba(16,185,129,.15);color:#10b981;border:1px solid #10b981;',
-          'danger': 'rgba(239,68,68,.15);color:#ef4444;border:1px solid #ef4444;'
+          'info': 'rgba(59,130,246,.15);color: var(--color-primary);border: 1px solid var(--color-primary);',
+          'warning': 'rgba(245,158,11,.15);color: #f59e0b;border: 1px solid #f59e0b;',
+          'success': 'rgba(16,185,129,.15);color: #10b981;border: 1px solid #10b981;',
+          'danger': 'rgba(239,68,68,.15);color: #ef4444;border: 1px solid #ef4444;'
         };
         const style = badgeColors[a.badge_type] || badgeColors['info'];
 
         return `
-          <div class="card" style="padding:1.5rem;border-radius:12px;background:var(--color-surface);border:1px solid var(--color-card-border);display:flex;gap:1.25rem;align-items:flex-start;">
-            <div style="font-size:1.75rem;padding:.35rem .75rem;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--color-border-subtle);">
+          <div class="card" style="padding:1.5rem;border-radius:12px;background: var(--color-surface);border: 1px solid var(--color-card-border);display:flex;gap:1.25rem;align-items:flex-start;">
+            <div style="font-size:1.75rem;padding:.35rem .75rem;border-radius:10px;background: rgba(255,255,255,.04);border: 1px solid var(--color-border-subtle);">
               📢
             </div>
             <div style="flex:1;">
               <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:.35rem;flex-wrap:wrap;">
-                <h4 style="font-size:1.15rem;font-weight:800;color:var(--color-text);margin:0;">${a.title}</h4>
-                <span style="font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:4px;background:${style}">
+                <h4 style="font-size:1.15rem;font-weight:800;color: var(--color-text);margin:0;">${a.title}</h4>
+                <span style="font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:4px;background: ${style}">
                   ${a.badge_type.toUpperCase()}
                 </span>
               </div>
-              <p style="font-size:.92rem;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.5rem;white-space:pre-line;">
+              <p style="font-size:.92rem;color: var(--color-text-secondary);line-height:1.6;margin-bottom:.5rem;white-space:pre-line;">
                 ${a.content}
               </p>
-              <div style="font-size:.78rem;color:var(--color-text-muted);">
+              <div style="font-size:.78rem;color: var(--color-text-muted);">
                 Phát hành bởi Ban Quản trị • Ngày ${new Date(a.created_at).toLocaleDateString('vi-VN')} ${new Date(a.created_at).toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})}
               </div>
             </div>

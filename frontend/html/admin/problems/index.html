@@ -29,7 +29,7 @@
         <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#DC2626"/><path d="M12 12L7 20L12 28M24 12L29 20L24 28M19 10L17 30" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
         <div>
           <div class="brand-title">CodeProOJ <span class="brand-badge">ADMIN</span></div>
-          <div style="font-size:.7rem;color:#94a3b8;">CodeProOJ Control Center</div>
+          <div style="font-size:.7rem;color: var(--color-text-muted);">CodeProOJ Control Center</div>
         </div>
       </a>
 
@@ -42,7 +42,7 @@
       </a>
       <a href="/admin/security" class="admin-nav-item">
         <cp-icon name="shield" size="sm"></cp-icon> Bảo mật &amp; WAF
-        <span class="nav-badge" id="navShieldBadge" style="background:#10b981;color:#fff;">WAF ON</span>
+        <span class="nav-badge" id="navShieldBadge" style="background: #10b981;color: #fff;">WAF ON</span>
       </a>
 
       <div class="nav-group-title">Nội dung thi &amp; Đề bài</div>
@@ -89,12 +89,12 @@
       <!-- Filter Row -->
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem;">
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
-          <button onclick="setFilter('all')" id="filterAll" class="btn-act" style="background:#2563eb;color:#fff;">Tất cả (<span id="countAll">0</span>)</button>
+          <button onclick="setFilter('all')" id="filterAll" class="btn-act" style="background: var(--color-primary);color: #fff;">Tất cả (<span id="countAll">0</span>)</button>
           <button onclick="setFilter('published')" id="filterPublished" class="btn-act">Đã xuất bản (<span id="countPub">0</span>)</button>
           <button onclick="setFilter('hidden')" id="filterHidden" class="btn-act">Ẩn tạm thời (<span id="countHidden">0</span>)</button>
           <button onclick="setFilter('draft')" id="filterDraft" class="btn-act">Bản nháp (<span id="countDraft">0</span>)</button>
         </div>
-        <input type="text" id="adminProblemSearch" placeholder="Tìm theo mã bài, tên bài..." style="background:#090d16;border:1px solid #334155;border-radius:8px;color:#fff;padding:.45rem .85rem;font-size:.85rem;width:260px;outline:none;" oninput="renderAdminProblems()">
+        <input type="text" id="adminProblemSearch" placeholder="Tìm theo mã bài, tên bài..." style="background: var(--color-bg);border: 1px solid var(--color-border);border-radius:8px;color: #fff;padding:.45rem .85rem;font-size:.85rem;width:260px;outline: none;" oninput="renderAdminProblems()">
       </div>
 
       <div class="panel-box">
@@ -111,7 +111,7 @@
               </tr>
             </thead>
             <tbody id="adminProblemsTbody">
-              <tr><td colspan="6" style="text-align:center;padding:3rem;color:#64748b;">Đang tải danh sách bài tập...</td></tr>
+              <tr><td colspan="6" style="text-align:center;padding:3rem;color: var(--color-text-dim);">Đang tải danh sách bài tập...</td></tr>
             </tbody>
           </table>
         </div>
@@ -156,7 +156,7 @@
         renderAdminProblems();
       } catch (err) {
         document.getElementById('adminProblemsTbody').innerHTML = `
-          <tr><td colspan="6" style="text-align:center;padding:3rem;color:#ef4444;">⚠ Lỗi tải: ${escapeCell(err.message)}</td></tr>
+          <tr><td colspan="6" style="text-align:center;padding:3rem;color: #ef4444;">⚠ Lỗi tải: ${escapeCell(err.message)}</td></tr>
         `;
       }
     }
@@ -190,7 +190,7 @@
 
       const tbody = document.getElementById('adminProblemsTbody');
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:3rem;color:#64748b;">Không tìm thấy bài tập nào.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:3rem;color: var(--color-text-dim);">Không tìm thấy bài tập nào.</td></tr>';
         return;
       }
 
@@ -199,23 +199,23 @@
         return `
           <tr>
             <td>
-              <a href="/problems/${p.code}" target="_blank" style="color:#60a5fa;font-family:monospace;font-weight:700;text-decoration:none;">
+              <a href="/problems/${p.code}" target="_blank" style="color: var(--color-primary);font-family:monospace;font-weight:700;text-decoration:none;">
                 ${escapeCell(p.code)}
               </a>
             </td>
             <td>
-              <div style="font-weight:700;color:#fff;">${escapeCell(p.title)}</div>
-              <div style="font-size:.78rem;color:#94a3b8;margin-top:2px;">
+              <div style="font-weight:700;color: #fff;">${escapeCell(p.title)}</div>
+              <div style="font-size:.78rem;color: var(--color-text-muted);margin-top:2px;">
                 ${p.types.map(t => escapeCell(typeof t==='string'?t:t.name)).join(', ') || 'Thuật toán'}
               </div>
             </td>
-            <td style="color:#94a3b8;font-size:.82rem;font-family:monospace;">
+            <td style="color: var(--color-text-muted);font-size:.82rem;font-family:monospace;">
               ${p.time_limit}s / ${p.memory_limit}MB
             </td>
             <td style="text-align:center;">
               <span class="badge-v ${isPub ? 'bv-AC' : 'bv-other'}">${isPub ? 'Công khai' : (p.status === 'hidden' ? 'Ẩn tạm thời' : 'Bản nháp')}</span>
             </td>
-            <td style="text-align:center;font-weight:700;color:#f1f5f9;">
+            <td style="text-align:center;font-weight:700;color: var(--color-text);">
               ${p.points}đ
             </td>
             <td style="text-align:right;white-space:nowrap;">

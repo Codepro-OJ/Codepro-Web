@@ -1,0 +1,18 @@
+/* The shared <Modal> renders .modal-overlay; give it the legacy .ca-modal-overlay look. */
+.modal-overlay:has(> .ca-modal-box) {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.ca-modal-close {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 1.3rem;
+  cursor: pointer;
+}

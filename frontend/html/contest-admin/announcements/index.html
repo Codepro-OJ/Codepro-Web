@@ -49,7 +49,7 @@
               </tr>
             </thead>
             <tbody id="annsTbody">
-              <tr><td colspan="6" style="text-align:center;padding:2.5rem;color:#94a3b8;">Đang tải thông báo...</td></tr>
+              <tr><td colspan="6" style="text-align:center;padding:2.5rem;color: var(--color-text-muted);">Đang tải thông báo...</td></tr>
             </tbody>
           </table>
         </div>
@@ -61,8 +61,8 @@
   <div class="ca-modal-overlay" id="createAnnModal">
     <div class="ca-modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
-        <h3 style="margin:0;color:#fff;font-size:1.15rem;">📢 Phát Hành Thông Báo Kỳ Thi</h3>
-        <button onclick="closeCreateAnnModal()" style="background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer;">&times;</button>
+        <h3 style="margin:0;color: var(--color-text);font-size:1.15rem;">📢 Phát Hành Thông Báo Kỳ Thi</h3>
+        <button onclick="closeCreateAnnModal()" style="background: none;border: none;color: var(--color-text-muted);font-size:1.3rem;cursor:pointer;">&times;</button>
       </div>
       <form onsubmit="event.preventDefault(); submitCreateAnn();">
         <div class="ca-form-group">
@@ -76,7 +76,7 @@
         <div class="ca-form-group">
           <label style="display:flex;align-items:center;gap:.6rem;cursor:pointer;">
             <input type="checkbox" id="new_ann_pinned" style="width:16px;height:16px;">
-            <span style="font-size:.88rem;color:#f8fafc;">Ghim thông báo lên đầu trang</span>
+            <span style="font-size:.88rem;color: var(--color-text);">Ghim thông báo lên đầu trang</span>
           </label>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:.75rem;margin-top:1.5rem;">
@@ -101,19 +101,19 @@
       const res = await ContestAdminAPI.getAnnouncements(contestKey);
       const tbody = document.getElementById('annsTbody');
       if (!res.data || res.data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2.5rem;color:#94a3b8;">Chưa có thông báo nào trong kỳ thi.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2.5rem;color: var(--color-text-muted);">Chưa có thông báo nào trong kỳ thi.</td></tr>';
         return;
       }
 
       tbody.innerHTML = res.data.map(a => `
         <tr>
-          <td><strong style="color:#fff;">${a.title}</strong></td>
-          <td style="color:#cbd5e1;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.content}</td>
-          <td style="text-align:center;color:#60a5fa;font-weight:600;">${a.author}</td>
+          <td><strong style="color: #fff;">${a.title}</strong></td>
+          <td style="color: var(--color-text-secondary);max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.content}</td>
+          <td style="text-align:center;color: var(--color-primary);font-weight:600;">${a.author}</td>
           <td style="text-align:center;">
-            ${a.is_pinned ? '<span style="color:#ef4444;font-weight:800;">📌 Ghim</span>' : '<span style="color:#64748b;">—</span>'}
+            ${a.is_pinned ? '<span style="color: #ef4444;font-weight:800;">📌 Ghim</span>' : '<span style="color: var(--color-text-dim);">—</span>'}
           </td>
-          <td style="text-align:center;font-size:.78rem;color:#94a3b8;">${a.created_at}</td>
+          <td style="text-align:center;font-size:.78rem;color: var(--color-text-muted);">${a.created_at}</td>
           <td style="text-align:right;">
             <button onclick="deleteAnn(${a.id}, '${a.title.replace(/'/g, "\\'")}')" class="ca-btn ca-btn-danger" style="padding:.25rem .55rem;font-size:.76rem;">
               Xóa

@@ -36,7 +36,7 @@
     }
     .code-viewer-header .lang-badge {
       background: #1d4ed833;
-      color: #60a5fa;
+      color: var(--color-primary);
       border: 1px solid #1d4ed860;
       border-radius: 5px;
       padding: 0.2rem 0.75rem;
@@ -105,10 +105,10 @@
     .access-denied {
       text-align: center;
       padding: 3rem 1rem;
-      color: #94a3b8;
+      color: var(--color-text-muted);
     }
     .access-denied .icon { font-size: 3rem; margin-bottom: 1rem; }
-    .access-denied h2 { color: #f8fafc; margin-bottom: 0.5rem; }
+    .access-denied h2 { color: var(--color-text); margin-bottom: 0.5rem; }
 
     .info-grid {
       display: grid;
@@ -117,13 +117,13 @@
       margin-bottom: 1.5rem;
     }
     .info-cell {
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
       border-radius: 8px;
       padding: 0.85rem 1.1rem;
     }
-    .info-cell .label { font-size: 0.75rem; color: #64748b; text-transform: uppercase; font-weight: 700; letter-spacing: 0.07em; }
-    .info-cell .value { font-size: 1rem; color: #f8fafc; font-weight: 700; margin-top: 0.2rem; }
+    .info-cell .label { font-size: 0.75rem; color: var(--color-text-dim); text-transform: uppercase; font-weight: 700; letter-spacing: 0.07em; }
+    .info-cell .value { font-size: 1rem; color: var(--color-text); font-weight: 700; margin-top: 0.2rem; }
     .verdict-badge {
       display: inline-block;
       padding: 0.25rem 0.75rem;
@@ -143,7 +143,7 @@
   <main class="container" style="padding-top: 1.5rem; padding-bottom: 4rem;">
     <!-- Breadcrumb -->
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
-      <a id="btnBackToResult" href="#" style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.95rem;">
+      <a id="btnBackToResult" href="#" style="color: var(--color-primary); text-decoration: none; font-weight: 600; font-size: 0.95rem;">
         &larr; Quay lại kết quả bài nộp
       </a>
       <div style="display: flex; gap: 0.75rem;">
@@ -160,8 +160,8 @@
     <div class="contest-hero-card" style="padding: 1.25rem 1.75rem; margin-bottom: 1.5rem;">
       <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem;">
         <div>
-          <div style="font-size: 0.8rem; color: #64748b; font-weight: 700; text-transform: uppercase;">Mã nguồn bài nộp</div>
-          <h1 id="subTitle" style="font-size: 1.4rem; color: #f8fafc; font-weight: 800; margin-top: 0.2rem;">
+          <div style="font-size: 0.8rem; color: var(--color-text-dim); font-weight: 700; text-transform: uppercase;">Mã nguồn bài nộp</div>
+          <h1 id="subTitle" style="font-size: 1.4rem; color: var(--color-text); font-weight: 800; margin-top: 0.2rem;">
             Submission #------
           </h1>
         </div>
@@ -192,7 +192,7 @@
             <tbody id="codeBody">
               <tr>
                 <td class="line-num">⋯</td>
-                <td class="line-code" style="color:#94a3b8;">Đang tải mã nguồn...</td>
+                <td class="line-code" style="color: var(--color-text-muted);">Đang tải mã nguồn...</td>
               </tr>
             </tbody>
           </table>
@@ -304,7 +304,7 @@
 
         const vInfo = VERDICT_MAP[sub.result || sub.status] || { text: sub.result || '—', color: '#94a3b8', bg: '#1e293b' };
         document.getElementById('verdictDisplay').innerHTML = `
-          <span class="verdict-badge" style="background:${vInfo.bg}; color:${vInfo.color}; border:1px solid ${vInfo.color}40;">
+          <span class="verdict-badge" style="background: ${vInfo.bg}; color: ${vInfo.color}; border: 1px solid ${vInfo.color}40;">
             ${vInfo.text}
           </span>`;
 

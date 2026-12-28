@@ -1,0 +1,4 @@
+.user-profile-header { display: flex; align-items: center; gap: 1.5rem; background: var(--color-card); border: 1px solid var(--color-border-subtle); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.user-avatar-lg { width: 72px; height: 72px; border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; border: 3px solid var(--color-border-subtle); }
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media(max-width: 900px) { .action-grid { grid-template-columns: 1fr; } }

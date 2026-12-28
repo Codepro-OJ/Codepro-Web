@@ -27,10 +27,13 @@ class FloatChecker:
                     return False, f"Non-numerical mismatch at token #{i}: expected '{e_tok}', got '{u_tok}'"
                 continue
 
+            if u_val == e_val:  # also covers matching infinities
+                continue
             abs_diff = abs(u_val - e_val)
             rel_diff = abs_diff / max(abs(e_val), 1.0)
 
-            if abs_diff > eps and rel_diff > eps:
+            # Written so that NaN, which fails every comparison, is rejected.
+            if not (abs_diff <= eps or rel_diff <= eps):
                 return False, f"Precision mismatch at token #{i}: expected {e_val:.9g}, got {u_val:.9g} (diff: {abs_diff:.4e} > {eps})"
 
         return True, f"Correct answer within tolerance {eps}"

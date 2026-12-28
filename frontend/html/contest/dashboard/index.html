@@ -33,10 +33,10 @@
         <div class="contest-title-wrap">
           <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.35rem;">
             <span class="contest-badge-status c-status-running" id="dashStatus">ĐANG THI</span>
-            <span style="font-size: 0.8rem; color: #94a3b8;" id="dashKey"></span>
+            <span style="font-size: 0.8rem; color: var(--color-text-muted);" id="dashKey"></span>
           </div>
           <h1 id="dashName">Đang tải cuộc thi...</h1>
-          <p id="dashDesc" style="color: #94a3b8; font-size: 0.95rem; margin-top: 0.25rem;"></p>
+          <p id="dashDesc" style="color: var(--color-text-muted); font-size: 0.95rem; margin-top: 0.25rem;"></p>
         </div>
         <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
           <!-- Participation Status & Action Button -->
@@ -92,10 +92,10 @@
     <!-- Tab View 1: Problems List -->
     <div id="tabProblemsView" class="card" style="padding: 1.5rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-        <h3 style="font-size: 1.25rem; color: #f8fafc; font-weight: 700;">
+        <h3 style="font-size: 1.25rem; color: var(--color-text); font-weight: 700;">
           DANH SÁCH BÀI TẬP
         </h3>
-        <div style="font-size: 0.9rem; color: #94a3b8;">
+        <div style="font-size: 0.9rem; color: var(--color-text-muted);">
           Điểm của bạn: <strong style="color: #34d399; font-size: 1.1rem;" id="userScoreDisplay">0</strong> pts
         </div>
       </div>
@@ -113,7 +113,7 @@
         </thead>
         <tbody id="problemsTableBody">
           <tr>
-            <td colspan="6" style="text-align: center; color: #94a3b8; padding: 2.5rem;">
+            <td colspan="6" style="text-align: center; color: var(--color-text-muted); padding: 2.5rem;">
               Đang tải danh sách bài tập...
             </td>
           </tr>
@@ -124,7 +124,7 @@
     <!-- Tab View 2: Ranking / Scoreboard (Embedded) -->
     <div id="tabRankingView" class="card" style="display: none; padding: 1.5rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-        <h3 style="font-size: 1.25rem; color: #f8fafc; font-weight: 700;">
+        <h3 style="font-size: 1.25rem; color: var(--color-text); font-weight: 700;">
           BẢNG XẾP HẠNG THỜI GIAN THỰC (SCOREBOARD)
         </h3>
         <button id="btnRefreshRank" class="btn btn-secondary" style="font-size: 0.85rem; padding: 0.4rem 0.85rem;">
@@ -132,14 +132,14 @@
         </button>
       </div>
       <div id="rankingTableContainer" style="overflow-x: auto;">
-        <div style="text-align: center; color: #94a3b8; padding: 2rem;">Đang tải bảng điểm...</div>
+        <div style="text-align: center; color: var(--color-text-muted); padding: 2rem;">Đang tải bảng điểm...</div>
       </div>
     </div>
 
     <!-- Tab View 3: Submissions List -->
     <div id="tabSubmissionsView" class="card" style="display: none; padding: 1.5rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-        <h3 style="font-size: 1.25rem; color: #f8fafc; font-weight: 700;">
+        <h3 style="font-size: 1.25rem; color: var(--color-text); font-weight: 700;">
           LỊCH SỬ BÀI NỘP TRONG CUỘC THI
         </h3>
         <button id="btnRefreshSubs" class="btn btn-secondary" style="font-size: 0.85rem; padding: 0.4rem 0.85rem;">
@@ -161,7 +161,7 @@
         </thead>
         <tbody id="submissionsTableBody">
           <tr>
-            <td colspan="8" style="text-align: center; color: #94a3b8; padding: 2rem;">Đang tải bài nộp...</td>
+            <td colspan="8" style="text-align: center; color: var(--color-text-muted); padding: 2rem;">Đang tải bài nộp...</td>
           </tr>
         </tbody>
       </table>
@@ -169,7 +169,7 @@
 
     <!-- Tab View 4: Announcements -->
     <div id="tabAnnouncementsView" class="card" style="display: none; padding: 1.5rem;">
-      <h3 style="font-size: 1.25rem; color: #f8fafc; font-weight: 700; margin-bottom: 1rem;">
+      <h3 style="font-size: 1.25rem; color: var(--color-text); font-weight: 700; margin-bottom: 1rem;">
         THÔNG BÁO TỪ BAN TỔ CHỨC
       </h3>
       <div id="announcementsList" style="display: flex; flex-direction: column; gap: 1rem;"></div>
@@ -178,11 +178,11 @@
     <!-- Tab View 5: Clarifications -->
     <div id="tabClarificationsView" class="card" style="display: none; padding: 1.5rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h3 style="font-size: 1.25rem; color: #f8fafc; font-weight: 700;">HỎI ĐÁP &amp; THẮC MẮC (CLARIFICATIONS)</h3>
+        <h3 style="font-size: 1.25rem; color: var(--color-text); font-weight: 700;">HỎI ĐÁP &amp; THẮC MẮC (CLARIFICATIONS)</h3>
       </div>
       <!-- Ask Form -->
-      <form id="clarificationForm" style="margin-bottom: 2rem; background: #0f172a; padding: 1.25rem; border-radius: 8px; border: 1px solid #1e293b;">
-        <div style="font-weight: 700; margin-bottom: 0.5rem; color: #38bdf8;">Gửi câu hỏi thắc mắc đề bài:</div>
+      <form id="clarificationForm" style="margin-bottom: 2rem; background: var(--color-bg-secondary); padding: 1.25rem; border-radius: 8px; border: 1px solid var(--color-border-subtle);">
+        <div style="font-weight: 700; margin-bottom: 0.5rem; color: var(--color-primary);">Gửi câu hỏi thắc mắc đề bài:</div>
         <div style="display: grid; grid-template-columns: 160px 1fr auto; gap: 0.75rem; align-items: center;">
           <select id="clarProblemSelect" class="btn btn-secondary" style="height: 42px; text-align: left;">
             <option value="">Tất cả bài</option>
@@ -290,12 +290,12 @@
                 <a href="${probUrl}" class="prob-link-title" style="font-size: 1.05rem;">
                   ${p.name}
                 </a>
-                <div style="font-size: 0.8rem; color: #94a3b8; font-family: monospace;">CODE: ${p.code}</div>
+                <div style="font-size: 0.8rem; color: var(--color-text-muted); font-family: monospace;">CODE: ${p.code}</div>
               </td>
-              <td style="text-align: center; font-weight: 700; color: #f8fafc;">
+              <td style="text-align: center; font-weight: 700; color: var(--color-text);">
                 ${p.points}
               </td>
-              <td style="text-align: center; color: #94a3b8; font-size: 0.875rem;">
+              <td style="text-align: center; color: var(--color-text-muted); font-size: 0.875rem;">
                 ${p.solved_count} / ${p.submission_count}
               </td>
               <td style="text-align: center;">
@@ -321,18 +321,18 @@
         const json = await ContestAPI.getRanking(contestKey);
         const data = json.data;
         if (!data || !data.scoreboard) {
-          container.innerHTML = '<div style="text-align: center; color: #94a3b8; padding: 2rem;">Chưa có dữ liệu bảng điểm.</div>';
+          container.innerHTML = '<div style="text-align: center; color: var(--color-text-muted); padding: 2rem;">Chưa có dữ liệu bảng điểm.</div>';
           return;
         }
 
         const probs = data.contest.problems || [];
-        let theadCols = probs.map(p => `<th style="text-align: center; width: 90px;">${p.letter}<br><span style="font-size: 0.7rem; color: #94a3b8;">${p.points}p</span></th>`).join('');
+        let theadCols = probs.map(p => `<th style="text-align: center; width: 90px;">${p.letter}<br><span style="font-size: 0.7rem; color: var(--color-text-muted);">${p.points}p</span></th>`).join('');
 
         let rows = data.scoreboard.map(row => {
           let probCols = probs.map(p => {
             const pInfo = row.problems[p.letter] || { status: 'none', score: 0 };
             if (pInfo.status === 'AC') {
-              return `<td style="text-align: center; background: rgba(16, 185, 129, 0.08); color: #34d399; font-weight: 700;">+${pInfo.tries}<br><span style="font-size: 0.75rem; color: #94a3b8;">${pInfo.time}'</span></td>`;
+              return `<td style="text-align: center; background: rgba(16, 185, 129, 0.08); color: #34d399; font-weight: 700;">+${pInfo.tries}<br><span style="font-size: 0.75rem; color: var(--color-text-muted);">${pInfo.time}'</span></td>`;
             } else if (pInfo.status === 'WA') {
               return `<td style="text-align: center; background: rgba(239, 68, 68, 0.08); color: #f87171; font-weight: 700;">-${pInfo.tries}</td>`;
             }
@@ -343,12 +343,12 @@
             <tr>
               <td style="text-align: center; font-weight: 800; color: ${row.rank <= 3 ? '#fbbf24' : '#f8fafc'}; font-size: 1.1rem;">${row.rank}</td>
               <td>
-                <div style="font-weight: 700; color: #38bdf8;">${row.user}</div>
-                <div style="font-size: 0.75rem; color: #94a3b8;">${row.rank_title || 'Thí sinh'}</div>
+                <div style="font-weight: 700; color: var(--color-primary);">${row.user}</div>
+                <div style="font-size: 0.75rem; color: var(--color-text-muted);">${row.rank_title || 'Thí sinh'}</div>
               </td>
               <td style="text-align: center; font-weight: 800; color: #34d399; font-size: 1.1rem;">${row.solved}</td>
-              <td style="text-align: center; font-weight: 800; color: #f8fafc; font-size: 1.1rem;">${row.total_score}</td>
-              <td style="text-align: center; color: #94a3b8;">${row.penalty}</td>
+              <td style="text-align: center; font-weight: 800; color: var(--color-text); font-size: 1.1rem;">${row.total_score}</td>
+              <td style="text-align: center; color: var(--color-text-muted);">${row.penalty}</td>
               ${probCols}
             </tr>
           `;
@@ -380,7 +380,7 @@
         const json = await ContestAPI.getSubmissionsList(contestKey);
         const subs = json.data || [];
         if (subs.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #94a3b8; padding: 2rem;">Chưa có bài nộp nào trong cuộc thi này.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--color-text-muted); padding: 2rem;">Chưa có bài nộp nào trong cuộc thi này.</td></tr>';
           return;
         }
 
@@ -394,13 +394,13 @@
           return `
             <tr>
               <td>
-                <a href="${resUrl}" style="color: #38bdf8; font-weight: 700; text-decoration: none;">#${s.id}</a>
+                <a href="${resUrl}" style="color: var(--color-primary); font-weight: 700; text-decoration: none;">#${s.id}</a>
               </td>
-              <td style="font-weight: 600; color: #f1f5f9;">${s.user}</td>
+              <td style="font-weight: 600; color: var(--color-text);">${s.user}</td>
               <td style="text-align: center;">
                 <span class="prob-letter-badge" style="width: 26px; height: 26px; font-size: 0.85rem;">${s.problem_letter}</span>
               </td>
-              <td style="font-size: 0.85rem; color: #94a3b8;">${s.language}</td>
+              <td style="font-size: 0.85rem; color: var(--color-text-muted);">${s.language}</td>
               <td style="text-align: center;">
                 <span class="prob-status-pill ${resClass}">
                   ${s.result === 'AC' ? '✓ ACCEPTED' : (s.result || 'JUDGING')}
@@ -409,10 +409,10 @@
               <td style="text-align: center; font-weight: 700; color: ${s.score > 0 ? '#34d399' : '#f87171'};">
                 ${s.score}
               </td>
-              <td style="text-align: center; font-size: 0.85rem; color: #94a3b8;">
+              <td style="text-align: center; font-size: 0.85rem; color: var(--color-text-muted);">
                 ${s.time_ms} ms
               </td>
-              <td style="text-align: right; font-size: 0.8rem; color: #64748b;">
+              <td style="text-align: right; font-size: 0.8rem; color: var(--color-text-dim);">
                 ${s.date}
               </td>
             </tr>
@@ -429,12 +429,12 @@
         const json = await ContestAPI.getAnnouncements(contestKey);
         const notices = json.data || [];
         container.innerHTML = notices.map(n => `
-          <div style="background: #0f172a; border: 1px solid ${n.is_urgent ? '#dc2626' : '#1e293b'}; border-radius: 8px; padding: 1.25rem;">
+          <div style="background: var(--color-bg-secondary); border: 1px solid ${n.is_urgent ? '#dc2626' : '#1e293b'}; border-radius: 8px; padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
               <strong style="color: ${n.is_urgent ? '#f87171' : '#38bdf8'}; font-size: 1.05rem;">${n.title}</strong>
-              <span style="font-size: 0.8rem; color: #94a3b8;">${n.time}</span>
+              <span style="font-size: 0.8rem; color: var(--color-text-muted);">${n.time}</span>
             </div>
-            <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6;">${n.content}</p>
+            <p style="color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6;">${n.content}</p>
           </div>
         `).join('');
       } catch (e) {
@@ -448,17 +448,17 @@
         const json = await ContestAPI.getClarifications(contestKey);
         const clars = json.data || [];
         if (clars.length === 0) {
-          container.innerHTML = '<div style="color: #94a3b8; text-align: center; padding: 1.5rem;">Chưa có thắc mắc nào được công bố.</div>';
+          container.innerHTML = '<div style="color: var(--color-text-muted); text-align: center; padding: 1.5rem;">Chưa có thắc mắc nào được công bố.</div>';
           return;
         }
         container.innerHTML = clars.map(c => `
-          <div style="background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem;">
-            <div style="display: flex; justify-content: space-between; color: #94a3b8; font-size: 0.85rem; margin-bottom: 0.5rem;">
+          <div style="background: var(--color-bg-secondary); border: 1px solid var(--color-border-subtle); border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; color: var(--color-text-muted); font-size: 0.85rem; margin-bottom: 0.5rem;">
               <span><strong>Bài:</strong> ${c.problem_code} • Thí sinh: ${c.asked_by}</span>
               <span>${c.asked_at}</span>
             </div>
-            <div style="color: #f8fafc; font-weight: 600; margin-bottom: 0.5rem;">❓ ${c.question}</div>
-            <div style="background: rgba(56, 189, 248, 0.08); border-left: 3px solid #38bdf8; padding: 0.75rem 1rem; color: #e2e8f0; font-size: 0.95rem; border-radius: 0 4px 4px 0;">
+            <div style="color: var(--color-text); font-weight: 600; margin-bottom: 0.5rem;">❓ ${c.question}</div>
+            <div style="background: rgba(56, 189, 248, 0.08); border-left: 3px solid #38bdf8; padding: 0.75rem 1rem; color: var(--color-text); font-size: 0.95rem; border-radius: 0 4px 4px 0;">
               💡 <strong>Ban Giám khảo:</strong> ${c.answer}
             </div>
           </div>

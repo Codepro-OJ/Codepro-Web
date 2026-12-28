@@ -24,7 +24,7 @@
       .settings-grid { grid-template-columns: 1fr; }
     }
     .settings-nav {
-      background: #1e293b;
+      background: var(--color-card);
       border: 1px solid var(--profile-border);
       border-radius: 10px;
       padding: 0.5rem;
@@ -38,18 +38,18 @@
       border-radius: 6px;
       background: transparent;
       border: none;
-      color: #94a3b8;
+      color: var(--color-text-muted);
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
       box-sizing: border-box;
     }
-    .settings-nav-item:hover { color: #f8fafc; background: rgba(255,255,255,0.04); }
-    .settings-nav-item.active { background: #2563eb; color: #fff; font-weight: 700; }
+    .settings-nav-item:hover { color: var(--color-text); background: rgba(255,255,255,0.04); }
+    .settings-nav-item.active { background: var(--color-primary); color: #fff; font-weight: 700; }
     .toast {
       position: fixed; bottom: 2rem; right: 2rem;
-      background: #1e293b; border: 1px solid #10b981;
+      background: var(--color-card); border: 1px solid #10b981;
       color: #34d399; padding: 0.75rem 1.25rem;
       border-radius: 8px; font-weight: 700; font-size: 0.9rem;
       display: none; z-index: 9999; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
@@ -65,13 +65,13 @@
 
   <main class="profile-container">
     <div id="profileHeaderContainer">
-      <div style="text-align: center; color: #94a3b8; padding: 3rem;">Đang tải cài đặt...</div>
+      <div style="text-align: center; color: var(--color-text-muted); padding: 3rem;">Đang tải cài đặt...</div>
     </div>
 
     <!-- Access Denied Alert -->
     <div id="accessDeniedBox" class="profile-card" style="display: none; text-align: center; padding: 3rem;">
       <h2 style="color: #ef4444; margin-bottom: 0.5rem;"><cp-icon name="lock" size="sm"></cp-icon> Từ chối truy cập</h2>
-      <p style="color: #94a3b8;">Bạn chỉ có quyền xem và chỉnh sửa cài đặt của chính tài khoản của bạn.</p>
+      <p style="color: var(--color-text-muted);">Bạn chỉ có quyền xem và chỉnh sửa cài đặt của chính tài khoản của bạn.</p>
       <a href="/login" class="btn-profile-act primary" style="display: inline-block; margin-top: 1rem;">Đăng nhập lại</a>
     </div>
 
