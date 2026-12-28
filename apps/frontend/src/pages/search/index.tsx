@@ -4,6 +4,7 @@ import { Navbar } from '@/components/Navbar';
 import { useApi } from '@/lib/api';
 import { query } from '@/lib/format';
 import type { PageMeta } from '@/lib/page';
+import { getTier } from '@/lib/rating';
 
 export const meta: PageMeta = {
   title: 'Tìm Kiếm Toàn Sàn | CodeProOJ Search',
@@ -80,7 +81,7 @@ export default function Search() {
                   <span style={{ color: 'var(--color-text-dim)', fontSize: '0.85rem', marginLeft: 6 }}>@{user.username}</span>
                 </div>
               </div>
-              <span className="badge" style={badge('rgba(16,185,129,0.15)', 'var(--color-success)')}>{`Rating: ${user.rating || 'Unrated'}`}</span>
+              <span className="badge" style={badge('color-mix(in srgb, currentColor 10%, transparent)', getTier(user.rating).color)}>{`Rating: ${user.rating || 'Unrated'}`}</span>
             </a>
           ))}
         </Section>

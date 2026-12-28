@@ -2,20 +2,13 @@ import { useState } from 'react';
 import { MessageRow, Pagination, RANKING_CSS, RankBadge, RankingLayout, UserCell } from '@/features/ranking/RankingLayout';
 import { useApi } from '@/lib/api';
 import type { PageMeta } from '@/lib/page';
-import { getTier, TIERS } from '@/lib/rating';
+import { getTier, tierRange, TIERS } from '@/lib/rating';
 
 export const meta: PageMeta = { title: 'Bảng xếp hạng Rating - CodeProOJ / Codeforces', bodyClass: 'ranking-page', css: RANKING_CSS };
 
 interface RatingItem { rank: number; username: string; rating: number; max_rating: number; tier: string; badge: string; contests_count: number }
 
 const PAGE_SIZE = 50;
-// Ranges come from the shared tier table, so the labels always match the backend's tiers.
-const TIER_OPTIONS = TIERS.map((tier, index) => {
-  const next = TIERS[index - 1];
-  const range = !next ? `≥ ${tier.min}` : tier.min <= 1 ? `< ${next.min}` : `${tier.min} - ${next.min - 1}`;
-  return { value: tier.name, label: `${tier.name} (${range})` };
-});
-
 export default function RatingRanking() {
   const [tier, setTier] = useState('');
   const [text, setText] = useState('');
@@ -27,12 +20,12 @@ export default function RatingRanking() {
   const { data, error } = useApi<{ total: number; items: RatingItem[] }>(`/api/v1/rankings/rating/?${params}`);
 
   return (
-    <RankingLayout page="rating" icon="bolt" title="Bảng xếp hạng Elo / Codeforces Rating" subtitle="Bảng phân hạng trình độ lập trình viên theo hệ thống tính điểm Elo & Codeforces chuẩn quốc tế.">
+    <RankingLayout page="rating" icon="bolt" title="Bảng xếp hạng Rating" subtitle="Rating được tính lại sau mỗi kỳ thi có tính rating, theo cách tính tương tự Codeforces.">
       <main className="ranking-card">
         <div className="ranking-controls">
           <select className="ranking-select" aria-label="Lọc theo danh hiệu" value={tier} onChange={event => { setTier(event.target.value); setPage(1); }}>
             <option value="">Tất cả danh hiệu (Tiers)</option>
-            {TIER_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+            {TIERS.map(option => <option key={option.name} value={option.name}>{`${option.name} (${tierRange(option)})`}</option>)}
           </select>
           <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
             <i className="fi fi-rr-search" aria-hidden="true" style={{ position: 'absolute', left: 12, color: 'var(--color-text-muted)' }} />
@@ -59,7 +52,7 @@ export default function RatingRanking() {
                         <td><UserCell username={item.username} rating={item.rating} /></td>
                         <td><strong className={getTier(item.rating).className} style={{ fontSize: 15 }}>{item.rating}</strong></td>
                         <td><span style={{ color: 'var(--color-text-muted)' }}>{item.max_rating}</span></td>
-                        <td><span className={`rating-pill pill-${(item.badge || (item.rating ? 'new' : 'ur')).toLowerCase()}`}>{item.tier || 'Unrated'}</span></td>
+                        <td><span className={`rating-pill ${getTier(item.rating).className}`}>{getTier(item.rating).name}</span></td>
                         <td><strong>{item.contests_count || 0}</strong></td>
                       </tr>
                     ))}

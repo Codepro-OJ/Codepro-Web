@@ -4,6 +4,7 @@ import { useApi } from '@/lib/api';
 import { getUsername } from '@/lib/auth';
 import { query } from '@/lib/format';
 import type { PageMeta } from '@/lib/page';
+import { getTier } from '@/lib/rating';
 
 export const meta: PageMeta = { title: 'Lịch sử Rating - CodeProOJ / Codeforces', bodyClass: 'ranking-page', css: RANKING_CSS_LATE_NAV };
 
@@ -33,10 +34,10 @@ function Chart({ history }: { history: HistoryItem[] }) {
     <svg viewBox={`0 0 ${width} ${height}`} className="chart-svg" style={{ overflow: 'visible' }} role="img" aria-label="Biểu đồ biến động rating">
       <line x1={pad} y1={height - pad} x2={width - pad} y2={height - pad} stroke="#334155" strokeDasharray="4" />
       <line x1={pad} y1={pad} x2={width - pad} y2={pad} stroke="#334155" strokeDasharray="4" />
-      <polyline fill="none" stroke="#3b82f6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" points={points.map(point => `${point.x},${point.y}`).join(' ')} />
+      <polyline fill="none" stroke="var(--color-text-dim)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" points={points.map(point => `${point.x},${point.y}`).join(' ')} />
       {points.map((point, index) => (
         <g key={index}>
-          <circle cx={point.x} cy={point.y} r="6" fill="#fbbf24" stroke="#1e293b" strokeWidth="2"><title>{`${point.contest}: ${point.rating}`}</title></circle>
+          <circle cx={point.x} cy={point.y} r="6" fill={getTier(point.rating).color} stroke="var(--color-surface)" strokeWidth="2"><title>{`${point.contest}: ${point.rating}`}</title></circle>
           <text x={point.x} y={point.y - 12} fill="var(--color-text)" fontSize="12" fontWeight="bold" textAnchor="middle">{point.rating}</text>
         </g>
       ))}
@@ -91,7 +92,7 @@ export default function RatingHistory() {
                           <td><strong>{item.contest_name}</strong></td>
                           <td><span className="rank-badge standard">{item.rank}</span></td>
                           <td style={{ color: 'var(--color-text-muted)' }}>{item.old_rating}</td>
-                          <td><strong>{item.new_rating}</strong></td>
+                          <td><strong className={getTier(item.new_rating).className}>{item.new_rating}</strong></td>
                           <td><span className={item.rating_change > 0 ? 'rating-up' : item.rating_change < 0 ? 'rating-down' : 'rating-neutral'} style={{ fontWeight: 700 }}>
                             {`${item.rating_change > 0 ? '+' : ''}${item.rating_change}`}
                           </span></td>

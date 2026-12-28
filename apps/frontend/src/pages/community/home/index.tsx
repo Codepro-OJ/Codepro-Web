@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { CommunityPage, LINKS, SideMenu, communityCss, dim, muted } from '@/features/community/Layout';
-import { communityId, rankClass } from '@/features/community/links';
+import { communityId } from '@/features/community/links';
 import { COMMUNITY_API, initial, postUrl, profileUrl, shortDate, threadUrl, type CommunityResponse, type Feed, type Post } from '@/features/community/model';
 import { api, useApi } from '@/lib/api';
 import { formatDate } from '@/lib/format';
@@ -16,6 +16,7 @@ const rowLink = { color: 'var(--color-text)', fontSize: '0.88rem', textDecoratio
 function PostCard({ post }: { post: Post }) {
   const id = communityId(post.id);
   const [likes, setLikes] = useState(post.like_count || 0);
+  const tier = getTier(post.author_rating);
   const [liking, setLiking] = useState(false);
   const like = async () => {
     setLiking(true);
@@ -36,7 +37,7 @@ function PostCard({ post }: { post: Post }) {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <a href={profileUrl(post.author_username)} className="comm-author-name" translate="no">{post.author_username}</a>
-              <span className={`comm-rank-badge ${rankClass(post.author_rank)}`}>{post.author_rank || 'Newbie'}</span>
+              <span className={`comm-rank-badge ${tier.className}`}>{tier.name}</span>
             </div>
             <div className="comm-time-meta">{shortDate(post.created_at)} {post.is_pinned && <>· <strong style={{ color: 'var(--color-warning)' }}>Ghim</strong></>}</div>
           </div>
@@ -117,13 +118,13 @@ export default function CommunityHome() {
         <SideCard title="Top Lập Trình Viên">
           {!data ? status('Đang tải bảng xếp hạng...') : !data.top_coders.length ? <div style={dim}>Chưa có dữ liệu xếp hạng.</div>
             : data.top_coders.map((coder, index) => {
-              const color = getTier(coder.rating).color;
+              const { color, name } = getTier(coder.rating);
               return (
                 <div key={coder.username} className="top-coder-row">
                   <div className="top-coder-rank">#{index + 1}</div>
                   <div style={{ flex: 1 }}>
                     <a href={profileUrl(coder.username)} translate="no" style={{ color, fontWeight: 700, fontSize: '0.88rem', textDecoration: 'none' }}>{coder.username}</a>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>{`${coder.display_rank || 'Newbie'} · ${coder.problem_count || 0} bài AC`}</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>{`${name} · ${coder.problem_count || 0} bài AC`}</div>
                   </div>
                   <span style={{ fontSize: '0.8rem', fontWeight: 700, color }}>{coder.rating ?? 0}</span>
                 </div>

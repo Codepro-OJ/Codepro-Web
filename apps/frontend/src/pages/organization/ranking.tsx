@@ -2,21 +2,11 @@ import { OrgLayout, VerifiedIcon } from '@/features/organization/OrgLayout';
 import { orgApi, orgCss, type Envelope, type RankRow } from '@/features/organization/model';
 import { useApi } from '@/lib/api';
 import type { PageMeta } from '@/lib/page';
+import { getTier } from '@/lib/rating';
 
 export const meta: PageMeta = { title: 'Bảng xếp hạng Tổ chức | CodeProOJ', css: orgCss({ table: true }) };
 
 const row = { textAlign: 'center', padding: '2.5rem', color: 'var(--color-text-muted)' } as const;
-
-// The old page's own colour steps, kept so the table looks the same.
-function tierColor(rating: number) {
-  if (rating >= 2600) return 'var(--color-danger)';
-  if (rating >= 2200) return 'var(--color-warning)';
-  if (rating >= 1900) return 'var(--color-accent)';
-  if (rating >= 1600) return 'var(--color-info)';
-  if (rating >= 1400) return 'var(--color-info)';
-  if (rating >= 1200) return 'var(--color-success)';
-  return 'var(--color-text-muted)';
-}
 
 function Ranking({ slug }: { slug: string }) {
   const list = useApi<Envelope<{ objects: RankRow[] }>>(orgApi(slug, 'ranking/'));
@@ -26,7 +16,7 @@ function Ranking({ slug }: { slug: string }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <h3 className="org-panel-title">{`Bảng Xếp Hạng Nội Bộ (${rows?.length ?? 0} thành viên)`}</h3>
-          <p style={{ color: 'var(--color-text-muted)', fontSize: '.85rem', marginTop: 2 }}>Xếp theo điểm xếp hạng Elo quốc tế &amp; số bài toán thuật toán đã giải.</p>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: '.85rem', marginTop: 2 }}>Xếp theo rating, sau đó theo số bài đã giải.</p>
         </div>
       </div>
       <div style={{ overflowX: 'auto' }}>
@@ -34,7 +24,7 @@ function Ranking({ slug }: { slug: string }) {
           <thead>
             <tr>
               <th style={{ width: 70, textAlign: 'center' }}>Hạng</th><th>Thành viên</th><th style={{ textAlign: 'center' }}>Vai trò</th>
-              <th style={{ textAlign: 'center' }}>Elo Rating</th><th style={{ textAlign: 'center' }}>Cấp bậc</th>
+              <th style={{ textAlign: 'center' }}>Rating</th><th style={{ textAlign: 'center' }}>Cấp bậc</th>
               <th style={{ textAlign: 'center' }}>Bài đã giải</th><th style={{ textAlign: 'right' }}>Điểm tổng</th>
             </tr>
           </thead>
@@ -43,7 +33,7 @@ function Ranking({ slug }: { slug: string }) {
               : !rows ? <tr><td colSpan={7} role="status" style={row}>Đang tải bảng xếp hạng...</td></tr>
                 : !rows.length ? <tr><td colSpan={7} style={row}>Chưa có dữ liệu xếp hạng.</td></tr>
                   : rows.map(user => {
-                    const color = tierColor(user.rating);
+                    const { color, name } = getTier(user.rating);
                     const top = user.rank <= 3;
                     return (
                       <tr key={user.username}>
@@ -62,7 +52,7 @@ function Ranking({ slug }: { slug: string }) {
                         </td>
                         <td style={{ textAlign: 'center' }}><span style={{ fontSize: '.76rem', fontWeight: 700, padding: '.2rem .6rem', borderRadius: 6, background: 'rgba(255,255,255,.08)', color: user.role_color }} translate="no">{user.role}</span></td>
                         <td style={{ textAlign: 'center' }}><strong style={{ color, fontSize: '1.05rem' }}>{user.rating}</strong></td>
-                        <td style={{ textAlign: 'center' }}><span style={{ fontSize: '.78rem', fontWeight: 700, color }}>{user.display_rank}</span></td>
+                        <td style={{ textAlign: 'center' }}><span style={{ fontSize: '.78rem', fontWeight: 700, color }}>{name}</span></td>
                         <td style={{ textAlign: 'center', fontWeight: 700, color: 'var(--color-text)' }}>{user.solved_count.toLocaleString()}</td>
                         <td style={{ textAlign: 'right', fontWeight: 700, color: 'var(--color-text-secondary)' }}>{user.points.toLocaleString()}</td>
                       </tr>

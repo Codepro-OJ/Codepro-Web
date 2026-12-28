@@ -5,10 +5,16 @@ from backend.community.models import (
     Notification, Report
 )
 
+# The *_count columns on these models are caches that can drift, so the API counts the rows.
+def count_likes(target_type, obj):
+    return Reaction.objects.filter(target_type=target_type, target_id=obj.id).count()
+
 class PostSerializer(serializers.ModelSerializer):
+    like_count = serializers.SerializerMethodField()
+    comment_count = serializers.SerializerMethodField()
     author_username = serializers.CharField(source='author.user.username', read_only=True)
-    author_rank = serializers.CharField(source='author.display_rank', read_only=True)
-    author_rating = serializers.IntegerField(source='author.rating', read_only=True)
+    author_rank = serializers.CharField(source='author.earned_rank', read_only=True)
+    author_rating = serializers.IntegerField(source='author.earned_rating', read_only=True)
 
     class Meta:
         model = Post
@@ -19,9 +25,16 @@ class PostSerializer(serializers.ModelSerializer):
             'created_at', 'updated_at'
         ]
 
+    def get_like_count(self, obj):
+        return count_likes('post', obj)
+
+    def get_comment_count(self, obj):
+        return obj.comments.filter(is_hidden=False).count()
+
 class CommentSerializer(serializers.ModelSerializer):
+    like_count = serializers.SerializerMethodField()
     author_username = serializers.CharField(source='author.user.username', read_only=True)
-    author_rank = serializers.CharField(source='author.display_rank', read_only=True)
+    author_rank = serializers.CharField(source='author.earned_rank', read_only=True)
 
     class Meta:
         model = Comment
@@ -30,22 +43,39 @@ class CommentSerializer(serializers.ModelSerializer):
             'content', 'parent', 'like_count', 'created_at', 'updated_at'
         ]
 
+    def get_like_count(self, obj):
+        return count_likes('comment', obj)
+
 class ForumCategorySerializer(serializers.ModelSerializer):
+    thread_count = serializers.SerializerMethodField()
+    post_count = serializers.SerializerMethodField()
+
     class Meta:
         model = ForumCategory
         fields = ['id', 'name', 'slug', 'description', 'icon', 'order', 'thread_count', 'post_count']
 
+    def get_thread_count(self, obj):
+        return obj.threads.filter(is_hidden=False).count()
+
+    def get_post_count(self, obj):
+        return ThreadPost.objects.filter(thread__category=obj, thread__is_hidden=False, is_hidden=False).count()
+
 class ThreadPostSerializer(serializers.ModelSerializer):
+    like_count = serializers.SerializerMethodField()
     author_username = serializers.CharField(source='author.user.username', read_only=True)
-    author_rank = serializers.CharField(source='author.display_rank', read_only=True)
+    author_rank = serializers.CharField(source='author.earned_rank', read_only=True)
 
     class Meta:
         model = ThreadPost
         fields = ['id', 'thread', 'author_username', 'author_rank', 'content', 'is_solution', 'like_count', 'created_at']
 
+    def get_like_count(self, obj):
+        return count_likes('thread_post', obj)
+
 class ThreadListSerializer(serializers.ModelSerializer):
+    reply_count = serializers.SerializerMethodField()
     author_username = serializers.CharField(source='author.user.username', read_only=True)
-    author_rank = serializers.CharField(source='author.display_rank', read_only=True)
+    author_rank = serializers.CharField(source='author.earned_rank', read_only=True)
     category_name = serializers.CharField(source='category.name', read_only=True)
     category_slug = serializers.CharField(source='category.slug', read_only=True)
 
@@ -57,9 +87,13 @@ class ThreadListSerializer(serializers.ModelSerializer):
             'last_activity_at', 'created_at'
         ]
 
+    def get_reply_count(self, obj):
+        return obj.posts.filter(is_hidden=False).count()
+
 class ThreadDetailSerializer(serializers.ModelSerializer):
+    reply_count = serializers.SerializerMethodField()
     author_username = serializers.CharField(source='author.user.username', read_only=True)
-    author_rank = serializers.CharField(source='author.display_rank', read_only=True)
+    author_rank = serializers.CharField(source='author.earned_rank', read_only=True)
     category_name = serializers.CharField(source='category.name', read_only=True)
     category_slug = serializers.CharField(source='category.slug', read_only=True)
     posts = ThreadPostSerializer(many=True, read_only=True)
@@ -72,12 +106,18 @@ class ThreadDetailSerializer(serializers.ModelSerializer):
             'posts', 'last_activity_at', 'created_at'
         ]
 
+    get_reply_count = ThreadListSerializer.get_reply_count
+
 class GroupSerializer(serializers.ModelSerializer):
+    member_count = serializers.SerializerMethodField()
     owner_username = serializers.CharField(source='owner.user.username', read_only=True)
 
     class Meta:
         model = Group
         fields = ['id', 'name', 'slug', 'description', 'avatar_url', 'owner_username', 'is_private', 'member_count', 'created_at']
+
+    def get_member_count(self, obj):
+        return obj.members.count()
 
 class NotificationSerializer(serializers.ModelSerializer):
     sender_username = serializers.CharField(source='sender.user.username', read_only=True)

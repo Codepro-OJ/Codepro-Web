@@ -3,6 +3,7 @@ import { OrgLayout, VerifiedIcon } from '@/features/organization/OrgLayout';
 import { FILTER_STYLE, dateVi, orgApi, orgCss, type Envelope, type Member, type Role } from '@/features/organization/model';
 import { useApi } from '@/lib/api';
 import type { PageMeta } from '@/lib/page';
+import { getTier } from '@/lib/rating';
 
 export const meta: PageMeta = { title: 'Thành viên Tổ chức | CodeProOJ', css: orgCss({ table: true }) };
 
@@ -54,7 +55,7 @@ function Members({ slug }: { slug: string }) {
                         </div>
                       </td>
                       <td style={{ textAlign: 'center' }}><span style={{ fontSize: '.78rem', fontWeight: 700, padding: '.25rem .65rem', borderRadius: 6, background: 'rgba(255,255,255,.08)', color: member.role_color }} translate="no">{member.role_name}</span></td>
-                      <td style={{ textAlign: 'center' }}><strong style={{ color: 'var(--color-text)' }}>{member.rating}</strong><div style={{ fontSize: '.75rem', color: 'var(--color-text-muted)' }}>{member.display_rank}</div></td>
+                      <td style={{ textAlign: 'center' }}><strong style={{ color: getTier(member.rating).color }}>{member.rating}</strong><div style={{ fontSize: '.75rem', color: getTier(member.rating).color }}>{getTier(member.rating).name}</div></td>
                       <td style={{ textAlign: 'center', fontWeight: 600 }}>{member.solved_count}</td>
                       <td style={{ textAlign: 'right', color: 'var(--color-text-muted)', fontSize: '.84rem' }}>{dateVi(member.joined_at)}</td>
                     </tr>

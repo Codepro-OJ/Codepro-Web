@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { useApi } from '@/lib/api';
+import { getTier } from '@/lib/rating';
 import { MessageRow, RankBadge, RankingLayout } from './RankingLayout';
 
-export interface Group { name: ReactNode; key: string; members: number; solved: number; rating: number; top: string | null }
+export interface Group { name: ReactNode; key: string; members: number; solved: number; rating: number | null; top: string | null }
 
 /** Country, school and organization tables: one aggregated row per group. */
 export function GroupRanking<T>({ page, icon, title, subtitle, path, pick, toGroup, columns, noun }: {
@@ -34,7 +35,7 @@ export function GroupRanking<T>({ page, icon, title, subtitle, path, pick, toGro
                         <td>{group.name}</td>
                         <td>{group.members}</td>
                         <td><strong style={{ color: 'var(--color-primary)' }}>{group.solved}</strong></td>
-                        <td><strong style={{ color: 'var(--color-success)' }}>{group.rating}</strong></td>
+                        <td><strong style={{ color: getTier(group.rating).color }}>{group.rating ?? '—'}</strong></td>
                         <td>{group.top ? <a href={`/profile/${encodeURIComponent(group.top)}`} style={{ color: 'var(--color-warning)', fontWeight: 600, textDecoration: 'none' }} translate="no">{group.top}</a> : '-'}</td>
                       </tr>
                     ))}

@@ -6,6 +6,7 @@ import { CaModal, MessageRow, small } from '@/features/contest-admin/ui';
 import { api, useApi } from '@/lib/api';
 import { t } from '@/lib/i18n';
 import type { PageMeta } from '@/lib/page';
+import { getTier } from '@/lib/rating';
 
 export const meta: PageMeta = { title: 'Quản Lý Thí Sinh | Contest Admin', css: CA_CSS };
 
@@ -88,7 +89,7 @@ function ParticipantsContent({ contestKey }: { contestKey: string }) {
                         <a href={`/profile/${encodeURIComponent(p.username)}`} target="_blank" rel="noopener" style={{ fontWeight: 700, color: 'var(--color-text)', textDecoration: 'none' }} translate="no">{p.username}</a>
                         <div style={{ fontSize: '.72rem', color: 'var(--color-text-muted)' }} translate="no">{p.display_name}</div>
                       </td>
-                      <td style={{ textAlign: 'center', fontWeight: 700 }}>{p.rating}</td>
+                      <td style={{ textAlign: 'center', fontWeight: 700, color: getTier(p.rating).color }}>{p.rating}</td>
                       <td style={{ textAlign: 'center' }}>
                         {p.status === 'Active' ? <span className="ca-badge ca-badge-running">ACTIVE</span>
                           : <span className="ca-badge ca-badge-frozen" style={{ background: 'rgba(239,68,68,.15)', color: 'var(--color-danger)', borderColor: 'rgba(239,68,68,.3)' }}>BANNED</span>}

@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 from django.utils import timezone
 from backend.judge.models import Problem, Contest, Submission, Profile
 from backend.judge.contest_visibility import visible_contests
-from backend.users.models import UserRating
+from backend.ranking.models.rating import earned_rating_expr
 
 class HomeSummaryAPIView(APIView):
     authentication_classes = []
@@ -29,13 +29,13 @@ class HomeSummaryAPIView(APIView):
             featured_contest = {
                 'key': c.key,
                 'name': c.name,
-                'format': getattr(c, 'format', 'ICPC'),
+                'format': c.get_format_name_display(),
                 'start_time': c.start_time.isoformat() if c.start_time else '',
                 'end_time': c.end_time.isoformat() if c.end_time else '',
                 'status': 'RUNNING' if is_running else ('UPCOMING' if is_upcoming else 'ENDED'),
                 'status_display': 'Đang diễn ra' if is_running else ('Sắp diễn ra' if is_upcoming else 'Đã kết thúc'),
-                'is_rated': getattr(c, 'is_rated', True),
-                'problem_count': c.contest_problems.count() if hasattr(c, 'contest_problems') else 4
+                'is_rated': c.is_rated,
+                'problem_count': c.contest_problems.count()
             }
 
         # Featured Problems
@@ -48,23 +48,21 @@ class HomeSummaryAPIView(APIView):
             prob_list.append({
                 'code': p.code,
                 'name': p.name,
-                'points': p.points or 100,
-                'difficulty': getattr(p, 'difficulty', 1200) or 1200,
+                'points': p.points,
+                'difficulty': p.difficulty,
                 'ac_count': ac_p_subs,
                 'ac_rate': ac_rate
             })
 
         # Top Coders
-        top_profiles = Profile.objects.select_related('user').order_by('-rating')[:5]
+        top_profiles = Profile.objects.select_related('user__rating_profile').order_by(earned_rating_expr().desc(), '-problem_count')[:5]
         top_users = []
         for prof in top_profiles:
-            user_rating = prof.rating if prof.rating is not None else 0
-            user_rank = prof.display_rank or ('Unrated' if user_rating == 0 else 'Newbie')
             top_users.append({
                 'username': prof.user.username,
                 'display_name': prof.user.get_full_name() or prof.user.username,
-                'rating': user_rating,
-                'rank': user_rank,
+                'rating': prof.earned_rating,
+                'rank': prof.earned_rank,
                 'solved_count': prof.problem_count or 0
             })
 
@@ -84,34 +82,6 @@ class HomeSummaryAPIView(APIView):
                 'date': s.date.strftime('%H:%M %d/%m/%Y') if s.date else ''
             })
 
-        # Official Announcements / News
-        announcements = [
-            {
-                'id': 1,
-                'title': 'Kỳ thi HSG Tin học 2026 - Thử thách thuật toán toàn quốc',
-                'summary': 'Kỳ thi chính thức mở cổng tham gia với 4 bài toán đặc sắc từ mức độ Cơ bản đến Olympic.',
-                'date': 'Hôm nay',
-                'tag': 'Contest',
-                'link': '/contests/hsg-tin-2026'
-            },
-            {
-                'id': 2,
-                'title': 'Ra mắt CodePro Wiki 2.0 - Kho tàng thuật toán và cấu trúc dữ liệu',
-                'summary': 'Hệ thống tài liệu chuyên đề chi tiết từ cơ bản C++ đến Quy hoạch động và Đồ thị nâng cao.',
-                'date': 'Mới nhất',
-                'tag': 'Wiki',
-                'link': '/wiki'
-            },
-            {
-                'id': 3,
-                'title': 'Cập nhật hệ thống chấm bài tự động và Live Leaderboard thời gian thực',
-                'summary': 'Cải thiện tốc độ biên dịch và thực thi sandbox sandbox, hỗ trợ chi tiết từng testcase.',
-                'date': 'Tuần này',
-                'tag': 'Hệ thống',
-                'link': '/submissions'
-            }
-        ]
-
         return Response({
             'status': 'success',
             'stats': {
@@ -124,6 +94,5 @@ class HomeSummaryAPIView(APIView):
             'featured_contest': featured_contest,
             'featured_problems': prob_list,
             'top_users': top_users,
-            'recent_submissions': recent_subs,
-            'announcements': announcements
+            'recent_submissions': recent_subs
         })

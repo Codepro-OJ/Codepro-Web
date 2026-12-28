@@ -1,4 +1,3 @@
-import { getTier, getTierByName } from '@/lib/rating';
 
 /** GET /api/v1/users/<username> (backend/users/api/profile/overview.py). */
 export interface Profile {
@@ -56,10 +55,6 @@ export interface Overview {
   rating: RatingInfo;
   recent_submissions: ProfileSubmission[];
 }
-
-/** Same rule as CPRating.getColor(rank, rating): a numeric rating wins, else the rank name. */
-export const rankColor = (rank: string | null | undefined, rating?: number | null) =>
-  typeof rating === 'number' && !Number.isNaN(rating) ? getTier(rating).color : getTierByName(rank).color;
 
 const VERDICT_CLASS: Record<string, string> = { AC: 'verdict-ac', TLE: 'verdict-tle', RTE: 'verdict-rte', CE: 'verdict-ce' };
 export const verdictClass = (verdict: string) => VERDICT_CLASS[verdict] || 'verdict-wa';

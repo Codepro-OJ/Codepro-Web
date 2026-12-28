@@ -13,5 +13,5 @@ class UserRankingDetailSerializer(serializers.Serializer):
     solved = serializers.IntegerField()
     submissions = serializers.IntegerField()
     contests_count = serializers.IntegerField()
-    country = serializers.CharField()
+    country = serializers.CharField(allow_blank=True)
     school = serializers.CharField(allow_blank=True)

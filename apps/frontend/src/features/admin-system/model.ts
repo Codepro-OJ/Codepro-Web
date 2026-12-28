@@ -67,7 +67,6 @@ export interface UserUpdate {
   role?: Role;
   is_active?: boolean;
   password?: string;
-  rating?: number;
   is_verified?: boolean;
   email?: string;
   display_name?: string;

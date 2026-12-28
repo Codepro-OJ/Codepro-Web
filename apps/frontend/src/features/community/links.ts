@@ -19,9 +19,3 @@ export function communityId(value: unknown): number {
   const id = Number(value);
   return Number.isSafeInteger(id) && id > 0 ? id : 0;
 }
-
-/** CSS class for a rank name; anything unexpected falls back to rank-newbie. */
-export function rankClass(rank?: string | null): string {
-  const name = String(rank || '').toLowerCase().replace(/ /g, '-');
-  return /^[a-z0-9-]{1,32}$/.test(name) ? `rank-${name}` : 'rank-newbie';
-}

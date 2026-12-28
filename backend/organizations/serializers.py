@@ -49,8 +49,7 @@ class OrganizationDetailSerializer(serializers.ModelSerializer):
         return None
 
     def get_member_count(self, obj):
-        count = obj.org_members.filter(status='active').count()
-        return max(count, getattr(obj, 'member_count', 0) or 0)
+        return obj.org_members.filter(status='active').count()
 
     def get_problem_count(self, obj):
         return obj.org_problems.count()
@@ -114,11 +113,11 @@ class OrganizationMemberSerializer(serializers.ModelSerializer):
 
     def get_rating(self, obj):
         p = getattr(obj.user, 'profile', None)
-        return p.rating if p and p.rating else 1500
+        return p.earned_rating if p else 0
 
     def get_display_rank(self, obj):
         p = getattr(obj.user, 'profile', None)
-        return p.display_rank if p else 'Pupil'
+        return p.earned_rank if p else 'Unrated'
 
     def get_is_verified(self, obj):
         p = getattr(obj.user, 'profile', None)

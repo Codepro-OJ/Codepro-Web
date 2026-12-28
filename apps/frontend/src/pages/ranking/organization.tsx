@@ -4,7 +4,7 @@ import type { PageMeta } from '@/lib/page';
 
 export const meta: PageMeta = { title: 'Bảng xếp hạng Tổ chức / CLB - CodeProOJ', bodyClass: 'ranking-page', css: RANKING_CSS_LATE_NAV };
 
-interface Organization { id: number; name: string; short_name: string; members_count: number; total_solved: number; avg_rating: number; top_member: string | null }
+interface Organization { id: number; name: string; short_name: string; members_count: number; total_solved: number; avg_rating: number | null; top_member: string | null }
 
 export default function OrganizationRanking() {
   return (

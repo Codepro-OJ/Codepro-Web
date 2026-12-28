@@ -8,7 +8,8 @@ from rest_framework import status
 from django.shortcuts import get_object_or_404
 from django.contrib.auth.models import User
 from django.utils import timezone
-from django.db.models import Q
+from django.db.models import Count, Q
+from backend.ranking.models.rating import earned_rating_expr
 
 from backend.judge.models import Organization, Contest, Problem, Profile, Submission
 from backend.judge.permissions.authentication import BearerTokenAuthentication, JudgeCookieAuthentication
@@ -60,7 +61,9 @@ def log_activity(org, user, action, target_type='', target_id='', target_title='
 class OrganizationListCreateAPIView(OrganizationAPIView):
     def get(self, request):
         search = request.GET.get('search', '').strip()
-        qs = Organization.objects.all().order_by('-member_count', 'name')
+        qs = Organization.objects.annotate(
+            active_members=Count('org_members', filter=Q(org_members__status='active'))
+        ).order_by('-active_members', 'name')
         if search:
             qs = qs.filter(Q(name__icontains=search) | Q(slug__icontains=search) | Q(short_name__icontains=search))
         
@@ -215,13 +218,13 @@ class OrganizationMembersAPIView(OrganizationAPIView):
         search = request.GET.get('search', '').strip()
         role_filter = request.GET.get('role', '').strip()
 
-        members = OrganizationMember.objects.filter(organization=org, status='active').select_related('user', 'role', 'user__profile')
+        members = OrganizationMember.objects.filter(organization=org, status='active').select_related('user__rating_profile', 'role', 'user__profile')
         if search:
             members = members.filter(Q(user__username__icontains=search) | Q(user__first_name__icontains=search) | Q(user__last_name__icontains=search))
         if role_filter and role_filter != 'all':
             members = members.filter(role__name__iexact=role_filter)
 
-        members = members.order_by('-user__profile__rating', 'user__username')
+        members = members.order_by(earned_rating_expr().desc(), 'user__username')
         serializer = OrganizationMemberSerializer(members, many=True)
         return Response({'status': 200, 'data': serializer.data, 'total': members.count()})
 
@@ -602,7 +605,7 @@ class OrganizationRankingAPIView(OrganizationAPIView):
         org = get_object_or_404(Organization, slug=slug)
         members = OrganizationMember.objects.filter(
             organization=org, status='active'
-        ).select_related('user', 'user__profile', 'role').order_by('-user__profile__rating', '-user__profile__problem_count')
+        ).select_related('user__rating_profile', 'user__profile', 'role').order_by(earned_rating_expr().desc(), '-user__profile__problem_count')
 
         rank = 1
         objects = []
@@ -614,8 +617,8 @@ class OrganizationRankingAPIView(OrganizationAPIView):
                 'display_name': m.user.get_full_name() or m.user.username,
                 'role': m.role.name,
                 'role_color': m.role.color,
-                'rating': p.rating if p and p.rating else 1500,
-                'display_rank': p.display_rank if p else 'Pupil',
+                'rating': p.earned_rating if p else 0,
+                'display_rank': p.earned_rank if p else 'Unrated',
                 'is_verified': bool(p.is_verified) if p else False,
                 'solved_count': p.problem_count if p else 0,
                 'points': p.points if p else 0.0

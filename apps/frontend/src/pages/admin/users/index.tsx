@@ -39,19 +39,17 @@ function RoleBadge({ role }: { role: Role }) {
 function EditModal({ user, onClose, onSaved }: { user: AdminUser; onClose: () => void; onSaved: () => void }) {
   const [form, setForm] = useState({
     role: effectiveRole(user), is_active: user.is_active !== false, is_verified: Boolean(user.is_verified),
-    rating: user.rating ? String(user.rating) : '', display_name: user.display_name && user.display_name !== user.username ? user.display_name : '',
+    display_name: user.display_name && user.display_name !== user.username ? user.display_name : '',
     email: user.email || '', about: user.about || '', password: '',
   });
   const [showPassword, setShowPassword] = useState(false);
   const [saving, setSaving] = useState(false);
   const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => setForm(previous => ({ ...previous, [key]: value }));
-  const tier = getTier(form.rating);
 
   async function save() {
     const body: UserUpdate = {
       role: form.role, is_active: form.is_active, is_verified: form.is_verified,
       display_name: form.display_name.trim(), email: form.email.trim(), about: form.about.trim(),
-      ...(form.rating.trim() ? { rating: parseInt(form.rating, 10) } : {}),
       ...(form.password.trim() ? { password: form.password.trim() } : {}),
     };
     setSaving(true);
@@ -102,13 +100,6 @@ function EditModal({ user, onClose, onSaved }: { user: AdminUser; onClose: () =>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-          <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '.35rem' }}>
-              <label htmlFor="modalRating" style={{ ...LABEL, marginBottom: 0 }}>Điểm Elo Rating:</label>
-              <span style={{ fontSize: '.75rem', fontWeight: 800, padding: '.15rem .45rem', borderRadius: 4, background: `color-mix(in srgb, ${tier.color} 13%, transparent)`, color: tier.color, border: `1px solid color-mix(in srgb, ${tier.color} 40%, transparent)` }}>{tier.name}</span>
-            </div>
-            <input id="modalRating" type="number" placeholder="Ví dụ: 1500" style={FIELD} value={form.rating} onChange={event => set('rating', event.target.value)} />
-          </div>
           <div>
             <label htmlFor="modalRole" style={LABEL}>Vai trò trong hệ thống (Role):</label>
             <select id="modalRole" style={FIELD} value={form.role} onChange={event => set('role', event.target.value as Role)}>

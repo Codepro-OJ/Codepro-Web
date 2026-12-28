@@ -542,7 +542,7 @@ class ContestAdminParticipantsView(ContestAdminAPIView):
         if not has_contest_permission(user, c, 'participant.manage'):
             return Response({'status': 403, 'error': 'Từ chối truy cập.'}, status=403)
 
-        parts = ContestParticipation.objects.filter(contest=c).select_related('user', 'user__user').order_by('-score', 'cumulative_time')
+        parts = ContestParticipation.objects.filter(contest=c).select_related('user__user__rating_profile').order_by('-score', 'cumulative_time')
         banned_user_ids = set(ContestBan.objects.filter(contest=c).values_list('user_id', flat=True))
 
         data = []
@@ -555,7 +555,7 @@ class ContestAdminParticipantsView(ContestAdminAPIView):
                 'user_id': u.id,
                 'username': u.username,
                 'display_name': u.get_full_name() or u.username,
-                'rating': p.user.rating or 1500,
+                'rating': p.user.earned_rating,
                 'rank': rank if not is_banned else '-',
                 'score': p.score,
                 'penalty': p.cumulative_time,
@@ -864,21 +864,12 @@ class ContestAdminJuryView(ContestAdminAPIView):
             return Response({'status': 403, 'error': 'Từ chối truy cập.'}, status=403)
 
         online = _judge_server_online()
-        workers = [
-            {'name': 'judge-worker-01', 'status': 'ONLINE' if online else 'OFFLINE', 'jobs': 2 if online else 0, 'cpu': '18%'},
-            {'name': 'judge-worker-02', 'status': 'ONLINE' if online else 'OFFLINE', 'jobs': 1 if online else 0, 'cpu': '12%'},
-            {'name': 'judge-worker-03', 'status': 'ONLINE' if online else 'OFFLINE', 'jobs': 0 if online else 0, 'cpu': '6%'},
-            {'name': 'judge-worker-04', 'status': 'ONLINE' if online else 'OFFLINE', 'jobs': 0 if online else 0, 'cpu': '4%'},
-        ]
-
         queue_subs = Submission.objects.filter(contest=c, status__in=['QU', 'P', 'G', 'queued', 'grading', 'pending'])
         return Response({
             'status': 200,
             'data': {
                 'judge_server_url': JUDGE_SERVER_URL,
                 'overall_health': 'HEALTHY' if online else 'UNAVAILABLE',
-                'active_workers': 4 if online else 0,
-                'workers': workers,
                 'queue_count': queue_subs.count(),
                 'recent_queue': [{
                     'id': s.id,

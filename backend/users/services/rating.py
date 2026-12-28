@@ -1,16 +1,6 @@
 from django.contrib.auth.models import User
 from ..models import UserRating, RatingHistory
 
-def calculate_rank(rating):
-    if rating >= 3000: return 'Legendary Grandmaster'
-    if rating >= 2400: return 'Grandmaster'
-    if rating >= 2100: return 'Master'
-    if rating >= 1900: return 'Candidate Master'
-    if rating >= 1600: return 'Expert'
-    if rating >= 1400: return 'Specialist'
-    if rating >= 1200: return 'Pupil'
-    return 'Newbie'
-
 def get_user_rating(user):
     ur = UserRating.objects.filter(user=user).first()
     if not ur:

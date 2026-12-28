@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from ..models import UserStatistics
+from .rating import get_user_rating
 
 def get_user_statistics(user):
     from backend.judge.models import Submission, ContestParticipation
@@ -18,20 +19,7 @@ def get_user_statistics(user):
 
     contests = ContestParticipation.objects.filter(user__user=user).count()
 
-    # Get rating
-    rating = 0
-    try:
-        from ..models import UserRating
-        ur = UserRating.objects.filter(user=user).first()
-        if ur and getattr(ur, 'contest_count', 0) > 0:
-            rating = ur.current_rating
-        else:
-            from backend.judge.models import Profile as JudgeProfile
-            jp = JudgeProfile.objects.filter(user=user).first()
-            if jp and jp.rating:
-                rating = jp.rating
-    except Exception:
-        pass
+    rating = get_user_rating(user)['rating']
 
     # Public reads must not write a cache row; concurrent profile requests can
     # otherwise contend for the SQLite writer lock.

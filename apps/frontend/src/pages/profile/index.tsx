@@ -1,8 +1,9 @@
 import { Icon } from '@/components/Icon';
 import { ProfileLayout } from '@/features/profile/ProfileLayout';
 import { SubmissionRows } from '@/features/profile/SubmissionRows';
-import { profileCss, rankColor, type Overview } from '@/features/profile/model';
+import { profileCss, type Overview } from '@/features/profile/model';
 import type { PageMeta } from '@/lib/page';
+import { getTier } from '@/lib/rating';
 
 export const meta: PageMeta = { title: 'Hồ sơ người dùng | CodeProOJ', css: profileCss() };
 
@@ -16,7 +17,7 @@ const VERDICTS = [
 
 function Overview({ data, username }: { data: Overview; username: string }) {
   const s = data.statistics;
-  const rating = s.contests > 0 && s.rating !== undefined ? s.rating : Number(data.profile.rating) || 0;
+  const { rating } = data.rating;
   const total = s.total_submissions || 0;
   return (
     <>
@@ -26,7 +27,7 @@ function Overview({ data, username }: { data: Overview; username: string }) {
           <div className="stat-box"><div className="num" style={{ color: 'var(--color-success)' }}>{s.solved_problems ?? 0}</div><div className="desc">Solved (Đã giải)</div></div>
           <div className="stat-box"><div className="num" style={{ color: 'var(--color-primary)' }}>{s.attempted_problems ?? 0}</div><div className="desc">Attempt (Đã thử)</div></div>
           <div className="stat-box"><div className="num" style={{ color: 'var(--color-warning)' }}>{s.contests ?? 0}</div><div className="desc">Contests (Kỳ thi)</div></div>
-          <div className="stat-box"><div className="num" style={{ color: rankColor(data.profile.rank, rating) }}>{rating}</div><div className="desc">Rating hiện tại</div></div>
+          <div className="stat-box"><div className="num" style={{ color: getTier(rating).color }}>{rating}</div><div className="desc">Rating hiện tại</div></div>
         </div>
         <div style={{ marginTop: '1.5rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-text-muted)' }}>
