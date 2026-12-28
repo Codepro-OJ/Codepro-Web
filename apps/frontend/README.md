@@ -6,7 +6,7 @@ npm run build:web                        # build ra frontend/dist/
 node apps/frontend/build.mjs --watch     # tự build lại khi sửa mã
 ```
 
-Gateway (`apps/web/server.js`) phục vụ trang trong `frontend/dist/html/` trước, sau đó mới tới trang HTML cũ trong `frontend/html/`. Địa chỉ trang không đổi.
+Gateway (`apps/web/server.js`) phục vụ trang trong `frontend/dist/html/` trước, sau đó mới tới 12 trang chưa có bản TSX trong `frontend/html/`. Địa chỉ trang không đổi. Các trang khác không còn bản HTML dự phòng, nên phải chạy `npm run build:web` trước khi mở web.
 
 ## Cấu trúc
 

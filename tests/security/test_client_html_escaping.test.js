@@ -1,46 +1,26 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { stripTypeScriptTypes } = require('node:module');
 
-const frontend = path.join(__dirname, '..', '..', 'frontend', 'js');
-const source = file => fs.readFileSync(path.join(frontend, file), 'utf8');
-const attack = '<img src=x onerror=alert(1)>';
+const src = path.join(__dirname, '..', '..', 'apps', 'frontend', 'src');
 
-test('ranking tables escape API text before inserting HTML', () => {
-  const table = { innerHTML: '' };
-  const context = {
-    window: {},
-    document: { getElementById: () => table }
-  };
+test('community links reject other origins and script URLs', () => {
+  const code = stripTypeScriptTypes(fs.readFileSync(path.join(src, 'features/community/links.ts'), 'utf8'));
+  const context = { URL, location: { origin: 'https://oj.example.test' } };
   vm.createContext(context);
-  vm.runInContext(source('ranking/ranking-table.js'), context);
-  context.renderRankingTable([{
-    rank: 1, username: attack, school: attack, country: attack,
-    badge: 'bad" onclick="alert(1)', rating: 1000, solved: 1, score: 2
-  }]);
-  expect(table.innerHTML).not.toContain(attack);
-  expect(table.innerHTML).not.toContain('onclick="alert');
-  expect(table.innerHTML).toContain('&lt;img');
-  expect(context.renderProblemScoreCell({ solved: true, tries: 1, time: attack })).not.toContain(attack);
+  vm.runInContext(code.replace(/^export /gm, ''), context);
+  expect(context.communityLink('javascript:alert(1)')).toBe('');
+  expect(context.communityLink('//evil.example/path')).toBe('');
+  expect(context.communityLink('/profile/user')).toBe('/profile/user');
+  expect(context.communityId('1);alert(1)//')).toBe(0);
 });
 
-test('community cards escape user content and reject unsafe links', () => {
-  const context = {
-    window: { location: { origin: 'https://oj.example.test' } },
-    document: { addEventListener: () => {} },
-    URL
-  };
-  vm.createContext(context);
-  vm.runInContext(source('community/api.js'), context);
-  vm.runInContext(source('community/home.js'), context);
-  const html = context.renderPostCard({
-    id: '1);alert(1)//', author_username: attack, author_rank: 'bad" onclick="alert(1)',
-    title: attack, content: attack, tags: [attack], created_at: '2026-10-25'
-  });
-  expect(html).not.toContain(attack);
-  expect(html).not.toContain('onclick="handleLikePost(1);');
-  expect(html).toContain('&lt;img');
-  expect(context.window.communityLink('javascript:alert(1)')).toBe('');
-  expect(context.window.communityLink('//evil.example/path')).toBe('');
-  expect(context.window.communityLink('/profile/user')).toBe('/profile/user');
+// React escapes text, so user content can only become HTML through these APIs.
+test('only the sanitizing Markdown component injects HTML', () => {
+  const files = fs.readdirSync(src, { recursive: true }).filter(file => /\.tsx?$/.test(file));
+  const raw = files.filter(file => /dangerouslySetInnerHTML|innerHTML|outerHTML|insertAdjacentHTML|document\.write/
+    .test(fs.readFileSync(path.join(src, file), 'utf8')));
+  expect(raw.map(file => path.basename(file))).toEqual(['Markdown.tsx']);
+  expect(fs.readFileSync(path.join(src, raw[0]), 'utf8')).toContain('DOMPurify.sanitize(marked.parse(');
 });
