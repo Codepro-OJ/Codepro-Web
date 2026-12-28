@@ -2,10 +2,9 @@
   "name": "coding-platform",
   "version": "1.0.0",
   "description": "Comprehensive Online Judge and Competitive Programming Learning Platform",
-  "main": "backend/server.js",
+  "main": "apps/web/server.js",
   "scripts": {
-    "start": "node backend/server.js",
-    "dev": "nodemon backend/server.js",
+    "start": "node apps/web/server.js",
     "worker": "node apps/worker/index.js",
     "build:web": "node apps/frontend/build.mjs",
     "typecheck": "tsc -p apps/frontend",

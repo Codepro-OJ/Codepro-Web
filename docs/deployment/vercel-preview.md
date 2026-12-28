@@ -6,7 +6,7 @@ các đường dẫn ngắn như `/`, `/problems`, `/contests` từ bảng tuy�
 Bản xem trước hiển thị thông báo rằng API và máy chấm chưa hoạt động.
 
 Để liên kết, đăng nhập Vercel, tạo **New Project**, chọn repository
-`hongquang699/Codeprooj-online-judge`, giữ **Root Directory** là thư mục gốc
+`Codepro-OJ/Codepro-Web`, giữ **Root Directory** là thư mục gốc
 và triển khai. Cấu hình build trong `vercel.json` được áp dụng từ repository.
 Vercel sẽ tự triển khai lại khi có commit mới trên nhánh được chọn.
 
