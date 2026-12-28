@@ -47,9 +47,11 @@ def check(path):
 
 
 def main():
-    pages = sorted((ROOT / 'frontend' / 'html').rglob('*.html'))
+    # Built TSX pages come first; the gateway serves both folders under /frontend/html.
+    folders = (ROOT / 'frontend' / 'dist' / 'html', ROOT / 'frontend' / 'html')
+    pages = {page.relative_to(folder).as_posix(): page for folder in reversed(folders) for page in folder.rglob('*.html')}
     assets = set()
-    for page in pages:
+    for page in pages.values():
         parser = Resources()
         parser.feed(page.read_text(encoding='utf-8', errors='replace'))
         assets.update(parser.paths)
@@ -58,7 +60,7 @@ def main():
         for value in re.findall(r'''url\(\s*['"]?(/[^)'"\s]+)''', css):
             assets.add(urlsplit(value).path)
 
-    paths = [f'/frontend/html/{page.relative_to(ROOT / "frontend" / "html").as_posix()}' for page in pages]
+    paths = [f'/frontend/html/{page}' for page in sorted(pages)]
     paths.extend(sorted(assets))
     results = []
     with ThreadPoolExecutor(max_workers=8) as pool:
